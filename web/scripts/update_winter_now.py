@@ -1,7 +1,9 @@
 """이번 겨울 지금까지 → web/public/weather/now/{stn}.json
 
 기상청 ASOS 시간자료(공공데이터포털)에서 이번 겨울 12/1 ~ 어제(겨울이 끝났으면 2월 말)까지 받아,
-기존 파일이 있으면 마지막 날 다음 날부터만 받아 이어 붙인다(매일 돌면 관측소당 하루 치·요청 1번).
+기존 파일이 있으면 이어 받는다: 최근 RECENT일은 매일 다시 받아 시각 단위로 합친다(요청은 여전히 관측소당 1번).
+'아직 안 올라온 시각'과 '진짜 결측'을 응답만으로 구분할 수 없어서, 결측은 새 값이 오면 채우고,
+기존에 있던 값은 새 응답이 비어 있어도 지킨다(빈 값으로 덮어쓰지 않는다).
 build_weather.py와 같은 형식(날짜마다 24비트: 영하 7도 이하·영하 15도 이하·결측 시각)으로 저장한다.
 API는 전날 자료까지 준다(12/24 확인). 매일 GitHub Actions에서 돌린다.
 
@@ -17,6 +19,7 @@ WEB = Path(__file__).resolve().parents[1]
 OUT = WEB / "public" / "weather" / "now"
 URL = "https://apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList"
 THRESH, SEVERE = -7.0, -15.0
+RECENT = 3  # 어제 포함 최근 며칠을 매일 다시 받나
 
 
 def key():
@@ -97,6 +100,23 @@ def encode(rows, start, end):
     return cold, miss, severe
 
 
+def merge(p, start, frm, cold, miss, severe):
+    """기존 파일 p 뒤에 frm부터 받은 값을 붙인다. 겹치는 날은 시각마다: 새 값이 있으면 새 값, 없으면 기존 값."""
+    off = (frm - start).days
+    oc, om, osv = p["cold"][:], p["miss"][:], p["severe"][:]
+    full = (1 << 24) - 1
+    for i in range(len(cold)):
+        j = off + i
+        if j >= len(oc):
+            oc.append(cold[i]); om.append(miss[i]); osv.append(severe[i])
+            continue
+        known = full & ~miss[i]  # 이번 응답에 값이 있는 시각
+        oc[j] = (cold[i] & known) | (oc[j] & ~known)
+        osv[j] = (severe[i] & known) | (osv[j] & ~known)
+        om[j] = om[j] & miss[i]
+    return oc, om, osv
+
+
 def load_prev(stn, name, start):
     f = OUT / f"{stn}.json"
     if not f.exists():
@@ -122,7 +142,10 @@ def main():
     ok, fresh, failed, left = 0, 0, [], []
     for n, stn in enumerate(stns, 1):
         p = prev[stn]
-        frm = date.fromisoformat(p["through"]) + timedelta(days=1) if p else start
+        frm = start
+        if p:  # 마지막 날 다음 날부터, 단 최근 RECENT일은 다시
+            recent = max(start, today - timedelta(days=RECENT))
+            frm = min(date.fromisoformat(p["through"]) + timedelta(days=1), recent)
         if frm > end:
             fresh += 1
             continue
@@ -138,8 +161,8 @@ def main():
                 sys.exit("처음 3곳이 모두 실패 → API에 닿지 않는 것으로 보고 중단(이전 파일 유지)")
             continue
         cold, miss, severe = encode(rows, frm, end)
-        if p:  # 이어 붙이기
-            cold, miss, severe = p["cold"] + cold, p["miss"] + miss, p["severe"] + severe
+        if p:
+            cold, miss, severe = merge(p, start, frm, cold, miss, severe)
         print(f"[{n}/{len(stns)}] {stn} {frm}~{end} {len(rows)}행", flush=True)
         out = {"stn": stn, "winter": name, "start": start.isoformat(), "through": end.isoformat(),
                "thresholdC": THRESH, "cold": cold, "miss": miss, "severe": severe}
