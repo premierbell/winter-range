@@ -492,3 +492,12 @@
 - https://github.com/premierbell/winter-range (Public). 화이트리스트 .gitignore: web/, pipeline/(probe/ev 스크립트 복사 + name_overrides.json), docs/DECISION_LOG.md, README.md만.
 - 올리지 않음: .env(키 값이 다른 파일에 박혀 있지 않은지 검사), probe/(GenRank·기상청 원본), app/(이전 치과 앱), 중간 검토 파일(AI 답변 원문이 긴 name_review 등), 개인 메모(docs/PRIVATE_NOTES.md로 분리 — 면접 메모·리더보드 분석·다른 작품 이름).
 - Vercel은 아직 CLI 배포. GitHub 연동(푸시 시 자동 배포)은 다음 단계.
+- 12/24 Vercel ↔ GitHub 연결: 처음엔 "저장소를 찾을 수 없음" → 원인은 Vercel에 저장된 GitHub 인증 만료(GitHub API 401 Bad credentials). 사용자가 GitHub 앱 권한(winter-range만) 부여 + 대시보드에서 재연결 → `vercel git connect` 성공. Root Directory=web, 배포 브랜치 main. 푸시(02d4771) → git 배포 READY 확인.
+  - 이제부터 배포는 main 푸시로. CLI 배포를 하려면 저장소 루트에서 실행(Root Directory가 web이라 web/ 안에서 하면 경로가 꼬임).
+
+## 12/24 — 이번 겨울 지금까지 + 매일 자동 갱신
+- 기상청 ASOS 시간자료 API는 **전날 자료까지** 제공(12/24 17시 확인: 12/23 23시까지 552행, 오늘 날짜는 "전날 자료까지 제공" 오류).
+- `web/scripts/update_winter_now.py`: 관측소 93곳 × 이번 겨울 12/1~어제를 매번 통째로 다시 받음(누적 파일 관리 대신 단순·복구 쉬움, 2월 말 기준 하루 최대 약 280회). → `web/public/weather/now/{stn}.json`(지난 겨울 파일과 같은 24비트 형식). 실패한 관측소는 이전 파일 유지, 전부 실패면 종료코드 1. 응답에 없는 시각은 결측 처리.
+- 화면: "올겨울 지금까지 · 12/1–어제 N일 · 지난겨울 같은 기간 M일"(같은 시간대 기준). 12/24 첫 실행: 서울 0 vs 2, 춘천 1 vs 5 → 올겨울이 지금까지 덜 추움.
+- GitHub Actions(`.github/workflows/update-data.yml`): 매일 03:00 KST 기온, 월요일엔 충전소도(수동 실행 가능). 바뀐 게 있을 때만 커밋·푸시 → Vercel 자동 배포. 빌드 실패 시 이전 버전 유지(Vercel 원자적 배포).
+- 키: GitHub 저장소 Secret `DATA_GO_KR_KEY`(스크립트는 환경변수 우선, 없으면 로컬 .env).

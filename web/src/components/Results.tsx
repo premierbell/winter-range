@@ -7,7 +7,7 @@ import type { Quote } from "@/lib/quotes";
 import CarCard from "./CarCard";
 import ChargerMap from "./ChargerMap";
 import type { Road } from "./KmQuestion";
-import { coldDays, DEFAULT_HOURS, loadStation, type StationWeather } from "@/lib/weather";
+import { coldDays, DEFAULT_HOURS, loadNow, loadStation, nowVsLast, type NowWeather, type StationWeather } from "@/lib/weather";
 import { regionLabel } from "./RegionQuestion";
 import type { Pick } from "./Comparator";
 
@@ -25,6 +25,7 @@ export default function Results({ cars, picks, region, km, road, quotes }: Props
   const [useAlt, setUseAlt] = useState(false);
   const [win, setWin] = useState(WINDOWS[0]);
   const [got, setGot] = useState<{ stn: number; w?: StationWeather; err?: string } | null>(null);
+  const [nowGot, setNowGot] = useState<{ stn: number; n: NowWeather | null } | null>(null);
   const stn = useAlt && region.alt ? region.alt : region.stn;
 
   useEffect(() => {
@@ -33,12 +34,16 @@ export default function Results({ cars, picks, region, km, road, quotes }: Props
       (w) => alive && setGot({ stn, w }),
       (e: Error) => alive && setGot({ stn, err: e.message }),
     );
+    loadNow(stn).then((n) => alive && setNowGot({ stn, n }));
     return () => { alive = false; };
   }, [stn]);
   const cur = got?.stn === stn ? got : null; // 관측소를 바꾸면 새 자료가 올 때까지 비움
   const w = cur?.w ?? null, err = cur?.err ?? null;
 
   const counts = w ? coldDays(w, win.hours) : null;
+  const nowData = nowGot?.stn === stn ? nowGot.n : null;
+  const now = w && nowData ? nowVsLast(nowData, w, win.hours) : null;
+  const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
   const dist = useAlt ? region.altKm : region.km;
 
   return (
@@ -50,6 +55,20 @@ export default function Results({ cars, picks, region, km, road, quotes }: Props
           {regionLabel(region)} · {win.label} 기온이 <strong className="text-white">영하 7도 이하</strong>였던 날
         </p>
         {err && <p className="text-sm">{err} 잠시 뒤 다시 열어 주세요.</p>}
+        {now && (
+          <div className="rounded-2xl bg-white/10 px-4 py-3">
+            <span className="text-xs text-white/70">올겨울 지금까지 · 12/1–{md(now.through)}</span>
+            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
+              <span className="text-[26px] leading-tight font-bold">{now.days}일</span>
+              {now.prevDays !== null && (
+                <span className="text-[13px] text-white/80">지난겨울 같은 기간 {now.prevDays}일</span>
+              )}
+              {now.severe > 0 && <span className="text-[12px] text-[#9cc8ff]">그중 −15도 이하 {now.severe}일</span>}
+              {now.missing > 0 && <span className="text-[11px] text-white/50">기록 빠진 날 {now.missing}일</span>}
+            </div>
+            <span className="text-[11px] text-white/50">매일 새벽 전날까지 기록으로 갱신</span>
+          </div>
+        )}
         {!err && (
           <div className="grid grid-cols-3 gap-2" aria-busy={!counts}>
             {(counts ?? [0, 1, 2].map(() => null)).map((c, i) => (

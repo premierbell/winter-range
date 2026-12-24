@@ -7,7 +7,7 @@
   '이용이 불가할 수 있습니다' 같은 일반 안내문은 제한으로 보지 않는다.
 - 충전기를 충전소(statId) 단위로 묶는다: 급속(50kW 이상)·완속 대수, 최대 출력, 지하 여부.
 - 실시간 상태는 넣지 않는다(목록 API의 stat은 실시간이 아님).
-실행: python3 -I scripts/build_chargers.py  (~/genrank/.env 의 DATA_GO_KR_KEY 사용, 키는 출력하지 않음)
+실행: python3 -I scripts/build_chargers.py  (환경변수 DATA_GO_KR_KEY, 없으면 ~/genrank/.env. 키는 출력하지 않음)
 """
 import json, os, re, subprocess, sys, time, urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -27,8 +27,12 @@ def restricted(i):
     text = f"{i.get('limitDetail') or ''} {i.get('note') or ''}"
     return bool(RESTRICT.search(text)) and '수 있' not in text
 
-env = dict(l.strip().split("=", 1) for l in open(ENV) if "=" in l)
-KEY = urllib.parse.quote(env["DATA_GO_KR_KEY"], safe="")
+_k = os.environ.get("DATA_GO_KR_KEY")
+if not _k and os.path.exists(ENV):
+    _k = dict(l.strip().split("=", 1) for l in open(ENV) if "=" in l).get("DATA_GO_KR_KEY")
+if not _k:
+    sys.exit("DATA_GO_KR_KEY 없음")
+KEY = urllib.parse.quote(_k, safe="")
 regions = json.load(open(os.path.join(WEB, "src", "data", "regions.json")))
 os.makedirs(OUT, exist_ok=True)
 

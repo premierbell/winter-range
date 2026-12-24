@@ -1,0 +1,127 @@
+"""이번 겨울 지금까지 → web/public/weather/now/{stn}.json
+
+기상청 ASOS 시간자료(공공데이터포털)에서 이번 겨울 12/1 ~ 어제(겨울이 끝났으면 2월 말)까지 받아,
+build_weather.py와 같은 형식(날짜마다 24비트: 영하 7도 이하·영하 15도 이하·결측 시각)으로 저장한다.
+API는 전날 자료까지 준다(12/24 확인). 매일 GitHub Actions에서 돌린다.
+
+- 키: 환경변수 DATA_GO_KR_KEY, 없으면 ~/genrank/.env (출력하지 않음)
+- 관측소: web/src/data/regions.json 의 1·2순위 관측소
+- 실패한 관측소는 이전 파일을 그대로 둔다. 전부 실패하면 종료코드 1.
+"""
+import json, os, subprocess, sys, time, urllib.parse
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+WEB = Path(__file__).resolve().parents[1]
+OUT = WEB / "public" / "weather" / "now"
+URL = "https://apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList"
+THRESH, SEVERE = -7.0, -15.0
+
+
+def key():
+    k = os.environ.get("DATA_GO_KR_KEY")
+    if not k:
+        env = WEB.parent / ".env"
+        if env.exists():
+            k = next((l.split("=", 1)[1].strip() for l in open(env) if l.startswith("DATA_GO_KR_KEY=")), None)
+    if not k:
+        sys.exit("DATA_GO_KR_KEY 없음")
+    return urllib.parse.quote(k, safe="")
+
+
+def winter_range(today):
+    """(겨울 이름, 시작일, 마지막 날). 3~11월이면 막 끝난 겨울."""
+    y = today.year if today.month == 12 else today.year - 1
+    start = date(y, 12, 1)
+    feb_end = date(y + 1, 3, 1) - timedelta(days=1)
+    return f"{y}-{(y + 1) % 100:02d}", start, min(today - timedelta(days=1), feb_end)
+
+
+def call(k, stn, s, e, page):
+    q = (f"serviceKey={k}&pageNo={page}&numOfRows=900&dataType=JSON&dataCd=ASOS&dateCd=HR"
+         f"&startDt={s:%Y%m%d}&startHh=00&endDt={e:%Y%m%d}&endHh=23&stnIds={stn}")
+    for attempt in range(4):
+        r = subprocess.run(["curl", "-s", "-m", "40", f"{URL}?{q}"], capture_output=True, text=True).stdout
+        try:
+            body = json.loads(r)["response"]
+            code = body["header"]["resultCode"]
+            if code == "00":
+                b = body["body"]
+                return (b["items"]["item"] if b.get("items") else []), int(b["totalCount"])
+            if code == "03":
+                return [], 0
+            if code in ("22", "30", "31", "32", "33"):  # 한도 초과·키 문제
+                sys.exit(f"중단: 응답코드 {code}")
+        except (ValueError, KeyError):
+            pass
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"{stn} p{page} 실패")
+
+
+def fetch(k, stn, s, e):
+    rows, total = call(k, stn, s, e, 1)
+    page = 1
+    while len(rows) < total:
+        page += 1
+        more, _ = call(k, stn, s, e, page)
+        if not more:
+            break
+        rows += more
+        time.sleep(0.2)
+    return rows
+
+
+def encode(rows, start, end):
+    n = (end - start).days + 1
+    cold, miss, severe = [0] * n, [0] * n, [0] * n
+    seen = [0] * n
+    for r in rows:
+        d = datetime.strptime(r["tm"][:10], "%Y-%m-%d").date()
+        i, h = (d - start).days, int(r["tm"][11:13])
+        if not 0 <= i < n:
+            continue
+        seen[i] |= 1 << h
+        ta = (r.get("ta") or "").strip()
+        if ta == "":
+            miss[i] |= 1 << h
+        elif float(ta) <= THRESH:
+            cold[i] |= 1 << h
+            if float(ta) <= SEVERE:
+                severe[i] |= 1 << h
+    full = (1 << 24) - 1
+    miss = [m | (full & ~s) for m, s in zip(miss, seen)]  # 응답에 아예 없는 시각도 결측
+    return cold, miss, severe
+
+
+def main():
+    today = datetime.now(timezone(timedelta(hours=9))).date()
+    name, start, end = winter_range(today)
+    if end < start:
+        print("이번 겨울 자료 없음(12/1 당일)")
+        return
+    regions = json.load(open(WEB / "src" / "data" / "regions.json"))
+    stns = sorted({r["stn"] for r in regions} | {r["alt"] for r in regions if r.get("alt")})
+    OUT.mkdir(parents=True, exist_ok=True)
+    k = key()
+    ok, failed = 0, []
+    for stn in stns:
+        try:
+            rows = fetch(k, stn, start, end)
+        except RuntimeError:
+            failed.append(stn)
+            continue
+        cold, miss, severe = encode(rows, start, end)
+        out = {"stn": stn, "winter": name, "start": start.isoformat(), "through": end.isoformat(),
+               "thresholdC": THRESH, "cold": cold, "miss": miss, "severe": severe}
+        tmp = OUT / f".{stn}.tmp"
+        tmp.write_text(json.dumps(out, separators=(",", ":")))
+        tmp.rename(OUT / f"{stn}.json")
+        ok += 1
+        time.sleep(0.2)
+    print(f"{name} 겨울 {start}~{end} | 관측소 {ok}/{len(stns)} 갱신 | 실패 {failed}")
+    if ok == 0:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
