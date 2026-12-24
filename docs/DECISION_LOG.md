@@ -487,3 +487,8 @@
 - 12/24 배포: Vercel production env에 NEXT_PUBLIC_KAKAO_JS_KEY를 config(공개) 타입으로 등록(값은 .env에서 파이프, 출력 안 함). 재배포 후 공개 사이트에서 강남구 지도 확인(공용 573·급속 144·지하 365).
 - 12/24 사용자 지적: "아파트 입주민 전용은 뺐다는데 아파트가 많이 나온다" → 확인 결과 API의 limitYn=N(제한 없음)인데도 춘천 공용 425곳 중 90곳이 아파트(H001), 설명칸엔 '외부인 사용불가' 등(같은 단지 안에서 Y/N 섞인 곳 30). 아파트 아닌 곳도 17곳에 '외부인 사용불가'·'관계자 외 사용금지'.
   - 기준 변경: 아파트(H001 또는 이름 '아파트/APT') 전부 제외 + limitDetail·note에 분명한 제한 문구 있으면 제외. '~수 있습니다' 일반 안내문은 제외 안 함. 춘천 425→317, 지하 94→38(지하 충전소 대부분이 아파트였음).
+
+## 12/24 — GitHub 공개 저장소
+- https://github.com/premierbell/winter-range (Public). 화이트리스트 .gitignore: web/, pipeline/(probe/ev 스크립트 복사 + name_overrides.json), docs/DECISION_LOG.md, README.md만.
+- 올리지 않음: .env(키 값이 다른 파일에 박혀 있지 않은지 검사), probe/(GenRank·기상청 원본), app/(이전 치과 앱), 중간 검토 파일(AI 답변 원문이 긴 name_review 등), 개인 메모(docs/PRIVATE_NOTES.md로 분리 — 면접 메모·리더보드 분석·다른 작품 이름).
+- Vercel은 아직 CLI 배포. GitHub 연동(푸시 시 자동 배포)은 다음 단계.
