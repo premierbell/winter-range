@@ -1,6 +1,7 @@
 """이번 겨울 지금까지 → web/public/weather/now/{stn}.json
 
 기상청 ASOS 시간자료(공공데이터포털)에서 이번 겨울 12/1 ~ 어제(겨울이 끝났으면 2월 말)까지 받아,
+기존 파일이 있으면 마지막 날 다음 날부터만 받아 이어 붙인다(매일 돌면 관측소당 하루 치·요청 1번).
 build_weather.py와 같은 형식(날짜마다 24비트: 영하 7도 이하·영하 15도 이하·결측 시각)으로 저장한다.
 API는 전날 자료까지 준다(12/24 확인). 매일 GitHub Actions에서 돌린다.
 
@@ -96,6 +97,14 @@ def encode(rows, start, end):
     return cold, miss, severe
 
 
+def load_prev(stn, name, start):
+    f = OUT / f"{stn}.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text())
+    return d if d.get("winter") == name and d.get("start") == start.isoformat() else None
+
+
 def main():
     today = datetime.now(timezone(timedelta(hours=9))).date()
     name, start, end = winter_range(today)
@@ -106,18 +115,32 @@ def main():
     stns = sorted({r["stn"] for r in regions} | {r["alt"] for r in regions if r.get("alt")})
     OUT.mkdir(parents=True, exist_ok=True)
     k = key()
-    ok, failed = 0, []
+    budget = time.time() + float(os.environ.get("MAX_SECONDS", "1e9"))  # 시간 제한 전에 멈추고 받은 것까지 저장
+    prev = {stn: load_prev(stn, name, start) for stn in stns}
+    # 가장 뒤처진 관측소부터: 중간에 멈춰도 다음 실행이 이어서 받는다
+    stns.sort(key=lambda s: prev[s]["through"] if prev[s] else "")
+    ok, fresh, failed, left = 0, 0, [], []
     for n, stn in enumerate(stns, 1):
+        p = prev[stn]
+        frm = date.fromisoformat(p["through"]) + timedelta(days=1) if p else start
+        if frm > end:
+            fresh += 1
+            continue
+        if time.time() > budget:
+            left.append(stn)
+            continue
         try:
-            rows = fetch(k, stn, start, end)
+            rows = fetch(k, stn, frm, end)
         except RuntimeError:
             failed.append(stn)
             print(f"[{n}/{len(stns)}] {stn} 실패", flush=True)
             if ok == 0 and len(failed) >= 3:
                 sys.exit("처음 3곳이 모두 실패 → API에 닿지 않는 것으로 보고 중단(이전 파일 유지)")
             continue
-        print(f"[{n}/{len(stns)}] {stn} {len(rows)}행", flush=True)
-        cold, miss, severe = encode(rows, start, end)
+        cold, miss, severe = encode(rows, frm, end)
+        if p:  # 이어 붙이기
+            cold, miss, severe = p["cold"] + cold, p["miss"] + miss, p["severe"] + severe
+        print(f"[{n}/{len(stns)}] {stn} {frm}~{end} {len(rows)}행", flush=True)
         out = {"stn": stn, "winter": name, "start": start.isoformat(), "through": end.isoformat(),
                "thresholdC": THRESH, "cold": cold, "miss": miss, "severe": severe}
         tmp = OUT / f".{stn}.tmp"
@@ -125,8 +148,8 @@ def main():
         tmp.rename(OUT / f"{stn}.json")
         ok += 1
         time.sleep(0.2)
-    print(f"{name} 겨울 {start}~{end} | 관측소 {ok}/{len(stns)} 갱신 | 실패 {failed}")
-    if ok == 0:
+    print(f"{name} 겨울 ~{end} | 갱신 {ok} · 이미 최신 {fresh} · 시간 부족으로 다음에 {len(left)} · 실패 {failed}")
+    if ok == 0 and fresh == 0:
         sys.exit(1)
 
 

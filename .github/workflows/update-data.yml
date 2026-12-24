@@ -22,13 +22,14 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
-      - name: 이번 겨울 기온
+      - name: 이번 겨울 기온 (이어 받기, 20분 넘으면 멈추고 받은 것까지 저장)
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          MAX_SECONDS: "1200"
         run: python3 web/scripts/update_winter_now.py
 
       - name: 충전소 (월요일 또는 수동)
@@ -43,6 +44,7 @@ jobs:
           fi
 
       - name: 바뀐 데이터 올리기 (main에 올라가면 Vercel이 배포)
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
