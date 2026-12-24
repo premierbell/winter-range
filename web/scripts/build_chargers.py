@@ -1,0 +1,103 @@
+"""시군구별 공용 충전소 → web/public/chargers/{code}.json
+
+출처: 한국환경공단 전기자동차 충전소 정보(getChargerInfo). 시군구 하나에 호출 1번(230회, 일일 한도 1,000회 안).
+- 운영 중(delYn=N)이고 누구나 쓸 수 있는(limitYn=N) 충전기만.
+  단, limitYn=N이어도 실제로는 제한된 곳이 섞여 있어(춘천 실측: 아파트 90곳, 설명에 '외부인 사용불가' 등)
+  아파트(kindDetail H001 또는 이름에 '아파트')와 설명(limitDetail·note)에 분명한 제한 문구가 있는 충전기는 뺀다.
+  '이용이 불가할 수 있습니다' 같은 일반 안내문은 제한으로 보지 않는다.
+- 충전기를 충전소(statId) 단위로 묶는다: 급속(50kW 이상)·완속 대수, 최대 출력, 지하 여부.
+- 실시간 상태는 넣지 않는다(목록 API의 stat은 실시간이 아님).
+실행: python3 -I scripts/build_chargers.py  (~/genrank/.env 의 DATA_GO_KR_KEY 사용, 키는 출력하지 않음)
+"""
+import json, os, re, subprocess, sys, time, urllib.parse
+from datetime import datetime, timezone, timedelta
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.dirname(HERE)
+ENV = os.path.join(os.path.dirname(WEB), ".env")
+OUT = os.path.join(WEB, "public", "chargers")
+FAST_KW = 50
+RESTRICT = re.compile(r'외부인|거주자|입주민|입주자|주민\s*전용|출입\s*(제한|불가)|(사용|이용)\s*(불가|금지)|관계자\s*외|직원\s*전용')
+APT_NAME = re.compile(r'아파트|APT', re.I)
+
+
+def restricted(i):
+    if i.get('kindDetail') == 'H001' or APT_NAME.search(i.get('statNm') or ''):
+        return True
+    text = f"{i.get('limitDetail') or ''} {i.get('note') or ''}"
+    return bool(RESTRICT.search(text)) and '수 있' not in text
+
+env = dict(l.strip().split("=", 1) for l in open(ENV) if "=" in l)
+KEY = urllib.parse.quote(env["DATA_GO_KR_KEY"], safe="")
+regions = json.load(open(os.path.join(WEB, "src", "data", "regions.json")))
+os.makedirs(OUT, exist_ok=True)
+
+
+def fetch(code, page):
+    u = (f"https://apis.data.go.kr/B552584/EvCharger/getChargerInfo?serviceKey={KEY}"
+         f"&pageNo={page}&numOfRows=9999&dataType=JSON&zcode={code[:2]}&zscode={code}")
+    for attempt in range(3):
+        r = subprocess.run(["curl", "-s", "-m", "60", u], capture_output=True, text=True).stdout
+        try:
+            d = json.loads(r)
+            return d.get("totalCount", 0), (d.get("items") or {}).get("item") or []
+        except ValueError:
+            time.sleep(2 + attempt * 3)
+    raise RuntimeError(f"{code} p{page}: {r[:120]!r}")
+
+
+def kw(x):
+    try:
+        return int(float(x))
+    except (TypeError, ValueError):
+        return 0
+
+
+only = set(sys.argv[1:])
+KST = timezone(timedelta(hours=9))
+stamp = datetime.now(KST).strftime("%Y-%m-%d")
+summary = []
+for reg in regions:
+    code = reg["code"]
+    if only and code not in only:
+        continue
+    total, items = fetch(code, 1)
+    page = 1
+    while len(items) < total:
+        page += 1
+        _, more = fetch(code, page)
+        if not more:
+            break
+        items += more
+    st = {}
+    for i in items:
+        if i.get("delYn") != "N" or i.get("limitYn") != "N" or restricted(i):
+            continue
+        try:
+            lat, lng = float(i["lat"]), float(i["lng"])
+        except (TypeError, ValueError):
+            continue
+        s = st.setdefault(i["statId"], {
+            "id": i["statId"], "name": (i.get("statNm") or "").strip(), "addr": (i.get("addr") or "").strip(),
+            "lat": round(lat, 5), "lng": round(lng, 5), "fast": 0, "slow": 0, "maxKw": 0, "under": False,
+            "time": (i.get("useTime") or "").strip(), "op": (i.get("busiNm") or "").strip(),
+        })
+        k = kw(i.get("output"))
+        if k >= FAST_KW:
+            s["fast"] += 1
+        else:
+            s["slow"] += 1
+        s["maxKw"] = max(s["maxKw"], k)
+        if i.get("floorType") == "B":
+            s["under"] = True
+    stations = sorted(st.values(), key=lambda s: (-s["fast"], -s["maxKw"], s["name"]))
+    json.dump({"code": code, "date": stamp, "fastKw": FAST_KW, "stations": stations},
+              open(os.path.join(OUT, f"{code}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    summary.append((reg["full"], len(items), len(stations), sum(1 for s in stations if s["fast"]),
+                    sum(1 for s in stations if s["under"])))
+    time.sleep(0.2)
+
+print("시군구", len(summary), "| 충전기(원본)", sum(x[1] for x in summary), "| 공용 충전소", sum(x[2] for x in summary))
+for row in sorted(summary, key=lambda x: x[2])[:3] + sorted(summary, key=lambda x: -x[2])[:3]:
+    print(row)
+print("공용 충전소 0곳:", [x[0] for x in summary if x[2] == 0])

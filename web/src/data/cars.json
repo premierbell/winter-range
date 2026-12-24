@@ -1,0 +1,7952 @@
+{
+ "sources": {
+  "range": "국립환경과학원 전기차 1회충전주행거리 인증정보 (공공데이터포털 15119895, 공공누리 1유형)",
+  "label": "한국에너지공단 자동차 표시연비 목록 (공공데이터포털 15139827, 이용허락 제한 없음) — 제조사·라벨 표기 주행거리, 저온값 없음",
+  "price": "행정안전부 차량 시가표준액 2026 (서울 열린데이터광장 OA-22864) — 세금 기준가, 실제 판매가·보조금과 다름"
+ },
+ "cars": [
+  {
+   "key": "bmw-i4",
+   "name": "BMW i4",
+   "segment": "중형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 47310000,
+    "max": 73570000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "BMW i4 M50",
+     "roomKm": 385,
+     "lowKm": 295,
+     "label": null,
+     "roomCityKm": 382,
+     "roomHwyKm": 389,
+     "lowCityKm": 252,
+     "lowHwyKm": 347,
+     "certDate": "2021-11-05",
+     "certNo": "MMY-BK-21-25",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "BMW i4 M50 xDrive",
+     "roomKm": 406,
+     "lowKm": 318,
+     "label": {
+      "min": 387,
+      "max": 387,
+      "year": "2024",
+      "names": [
+       "BMW i4 M50 xDrive"
+      ]
+     },
+     "roomCityKm": 403,
+     "roomHwyKm": 410,
+     "lowCityKm": 273,
+     "lowHwyKm": 373,
+     "certDate": "2024-12-30",
+     "certNo": "RMY-BK-21-38",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW i4 M60 xDrive",
+     "roomKm": 415,
+     "lowKm": 315,
+     "label": {
+      "min": 391,
+      "max": 391,
+      "year": "2025",
+      "names": [
+       "BMW i4 M60 xDrive"
+      ]
+     },
+     "roomCityKm": 419,
+     "roomHwyKm": 410,
+     "lowCityKm": 268,
+     "lowHwyKm": 372,
+     "certDate": "2025-08-01",
+     "certNo": "SMY-BK-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW i4 eDrive40",
+     "roomKm": 464,
+     "lowKm": 337,
+     "label": {
+      "min": 432,
+      "max": 432,
+      "year": "2025",
+      "names": [
+       "BMW i4 eDrive40"
+      ]
+     },
+     "roomCityKm": 480,
+     "roomHwyKm": 444,
+     "lowCityKm": 289,
+     "lowHwyKm": 395,
+     "certDate": "2025-08-01",
+     "certNo": "SMY-BK-21-12",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "bmw-i5",
+   "name": "BMW i5",
+   "segment": "준대형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 73880000,
+    "max": 103270000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "BMW i5 M60 xDrive",
+     "roomKm": 405,
+     "lowKm": 325,
+     "label": {
+      "min": 371,
+      "max": 371,
+      "year": "2025",
+      "names": [
+       "BMW i5 M60 xDrive"
+      ]
+     },
+     "roomCityKm": 412,
+     "roomHwyKm": 396,
+     "lowCityKm": 285,
+     "lowHwyKm": 373,
+     "certDate": "2025-04-18",
+     "certNo": "SMY-BK-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW i5 eDrive40",
+     "roomKm": 497,
+     "lowKm": 356,
+     "label": {
+      "min": 453,
+      "max": 453,
+      "year": "2025",
+      "names": [
+       "BMW i5 eDrive40"
+      ]
+     },
+     "roomCityKm": 513,
+     "roomHwyKm": 478,
+     "lowCityKm": 310,
+     "lowHwyKm": 413,
+     "certDate": "2025-04-02",
+     "certNo": "SMY-BK-21-7",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW i5 xDrive40",
+     "roomKm": 445,
+     "lowKm": 344,
+     "label": {
+      "min": 412,
+      "max": 412,
+      "year": "2025",
+      "names": [
+       "BMW i5 xDrive40"
+      ]
+     },
+     "roomCityKm": 450,
+     "roomHwyKm": 439,
+     "lowCityKm": 296,
+     "lowHwyKm": 402,
+     "certDate": "2025-04-02",
+     "certNo": "SMY-BK-21-6",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "bmw-ix",
+   "name": "BMW iX",
+   "segment": "대형 SUV",
+   "group": "대형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 109410000,
+    "max": 120690000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "BMW iX M60",
+     "roomKm": 460,
+     "lowKm": 310,
+     "label": {
+      "min": 421,
+      "max": 421,
+      "year": "2023",
+      "names": [
+       "BMW iX M60"
+      ]
+     },
+     "roomCityKm": 450,
+     "roomHwyKm": 473,
+     "lowCityKm": 256,
+     "lowHwyKm": 377,
+     "certDate": "2023-01-03",
+     "certNo": "NMY-BK-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX M70 xDrive",
+     "roomKm": 448,
+     "lowKm": 411,
+     "label": {
+      "min": 421,
+      "max": 421,
+      "year": "2025",
+      "names": [
+       "BMW iX M70 xDrive"
+      ]
+     },
+     "roomCityKm": 434,
+     "roomHwyKm": 465,
+     "lowCityKm": 364,
+     "lowHwyKm": 468,
+     "certDate": "2025-04-16",
+     "certNo": "SMY-BK-21-8",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX xDrive40",
+     "roomKm": 353,
+     "lowKm": 218,
+     "label": null,
+     "roomCityKm": 357,
+     "roomHwyKm": 349,
+     "lowCityKm": 180,
+     "lowHwyKm": 265,
+     "certDate": "2022-11-15",
+     "certNo": "MMY-BK-21-19",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "BMW iX xDrive45",
+     "roomKm": 491,
+     "lowKm": 396,
+     "label": {
+      "min": 446,
+      "max": 446,
+      "year": "2025",
+      "names": [
+       "BMW iX xDrive45"
+      ]
+     },
+     "roomCityKm": 506,
+     "roomHwyKm": 472,
+     "lowCityKm": 355,
+     "lowHwyKm": 445,
+     "certDate": "2025-05-07",
+     "certNo": "SMY-BK-21-11",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX xDrive50",
+     "roomKm": 486,
+     "lowKm": 329,
+     "label": {
+      "min": 464,
+      "max": 464,
+      "year": "2022",
+      "names": [
+       "BMW iX xDrive50"
+      ]
+     },
+     "roomCityKm": 487,
+     "roomHwyKm": 485,
+     "lowCityKm": 272,
+     "lowHwyKm": 399,
+     "certDate": "2023-01-03",
+     "certNo": "MMY-BK-21-22",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX xDrive60",
+     "roomKm": 543,
+     "lowKm": 438,
+     "label": {
+      "min": 509,
+      "max": 509,
+      "year": "2025",
+      "names": [
+       "BMW iX xDrive60"
+      ]
+     },
+     "roomCityKm": 553,
+     "roomHwyKm": 530,
+     "lowCityKm": 397,
+     "lowHwyKm": 489,
+     "certDate": "2025-04-30",
+     "certNo": "SMY-BK-21-10",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "bmw-ix1",
+   "name": "BMW iX1",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 53550000,
+    "max": 53550000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "BMW iX1 eDrive20",
+     "roomKm": 392,
+     "lowKm": 328,
+     "label": {
+      "min": 369,
+      "max": 369,
+      "year": "2026",
+      "names": [
+       "BMW iX1 eDrive20"
+      ]
+     },
+     "roomCityKm": 416,
+     "roomHwyKm": 362,
+     "lowCityKm": 315,
+     "lowHwyKm": 344,
+     "certDate": "2026-03-30",
+     "certNo": "TMY-BK-11-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX1 xDrive30",
+     "roomKm": 313,
+     "lowKm": 268,
+     "label": null,
+     "roomCityKm": 318,
+     "roomHwyKm": 307,
+     "lowCityKm": 245,
+     "lowHwyKm": 296,
+     "certDate": "2022-12-19",
+     "certNo": "NMY-BK-21-23",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    }
+   ]
+  },
+  {
+   "key": "bmw-ix3",
+   "name": "BMW iX3",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "BMW iX3 40 xDrive",
+     "roomKm": 472,
+     "lowKm": 444,
+     "label": {
+      "min": 447,
+      "max": 447,
+      "year": "2026",
+      "names": [
+       "BMW iX3 40 xDrive"
+      ]
+     },
+     "roomCityKm": 500,
+     "roomHwyKm": 439,
+     "lowCityKm": 436,
+     "lowHwyKm": 455,
+     "certDate": "2026-11-26",
+     "certNo": "TMY-BK-11-11",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX3 50 xDrive",
+     "roomKm": 615,
+     "lowKm": 568,
+     "label": {
+      "min": 588,
+      "max": 588,
+      "year": "2026",
+      "names": [
+       "BMW iX3 50 xDrive"
+      ]
+     },
+     "roomCityKm": 648,
+     "roomHwyKm": 574,
+     "lowCityKm": 554,
+     "lowHwyKm": 585,
+     "certDate": "2026-03-26",
+     "certNo": "TMY-BK-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX3 50 xDrive SE",
+     "roomKm": 653,
+     "lowKm": 606,
+     "label": {
+      "min": 611,
+      "max": 611,
+      "year": "2026",
+      "names": [
+       "BMW iX3 50 xDrive SE"
+      ]
+     },
+     "roomCityKm": 691,
+     "roomHwyKm": 608,
+     "lowCityKm": 597,
+     "lowHwyKm": 618,
+     "certDate": "2026-06-08",
+     "certNo": "TMY-BK-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BMW iX3 M Sport",
+     "roomKm": 357,
+     "lowKm": 255,
+     "label": null,
+     "roomCityKm": 370,
+     "roomHwyKm": 341,
+     "lowCityKm": 214,
+     "lowHwyKm": 305,
+     "certDate": "2021-09-24",
+     "certNo": "MMY-BK-21-23",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    }
+   ]
+  },
+  {
+   "key": "byd-dolphin",
+   "name": "BYD 돌핀",
+   "segment": "소형 해치백",
+   "group": "경·소형",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "BYD DOLPHIN",
+     "roomKm": 307,
+     "lowKm": 255,
+     "label": {
+      "min": 307,
+      "max": 307,
+      "year": "2026",
+      "names": [
+       "BYD DOLPHIN"
+      ]
+     },
+     "roomCityKm": 336,
+     "roomHwyKm": 272,
+     "lowCityKm": 234,
+     "lowHwyKm": 279,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-6",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BYD DOLPHIN Active",
+     "roomKm": 354,
+     "lowKm": 282,
+     "label": {
+      "min": 354,
+      "max": 354,
+      "year": "2026",
+      "names": [
+       "BYD DOLPHIN Active"
+      ]
+     },
+     "roomCityKm": 388,
+     "roomHwyKm": 312,
+     "lowCityKm": 262,
+     "lowHwyKm": 306,
+     "certDate": "2026-10-02",
+     "certNo": "SMY-BD-21-5",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "byd-sealion7",
+   "name": "BYD 씨라이언 7",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "BYD SEALION 7",
+     "roomKm": 398,
+     "lowKm": 385,
+     "label": {
+      "min": 405,
+      "max": 405,
+      "year": "2025",
+      "names": [
+       "BYD SEALION 7"
+      ]
+     },
+     "roomCityKm": 422,
+     "roomHwyKm": 368,
+     "lowCityKm": 373,
+     "lowHwyKm": 400,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BYD SEALION 7 Dynamic AWD",
+     "roomKm": 384,
+     "lowKm": 357,
+     "label": {
+      "min": 369,
+      "max": 369,
+      "year": "2026",
+      "names": [
+       "BYD SEALION 7 Dynamic AWD"
+      ]
+     },
+     "roomCityKm": 413,
+     "roomHwyKm": 347,
+     "lowCityKm": 349,
+     "lowHwyKm": 366,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-7",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "byd-seal",
+   "name": "BYD 씰",
+   "segment": "중형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 31670000,
+    "max": 31670000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "BYD SEAL",
+     "roomKm": 449,
+     "lowKm": 400,
+     "label": {
+      "min": 449,
+      "max": 449,
+      "year": "2026",
+      "names": [
+       "BYD SEAL"
+      ]
+     },
+     "roomCityKm": 467,
+     "roomHwyKm": 426,
+     "lowCityKm": 373,
+     "lowHwyKm": 433,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BYD SEAL Dynamic AWD",
+     "roomKm": 407,
+     "lowKm": 371,
+     "label": {
+      "min": 404,
+      "max": 404,
+      "year": "2025",
+      "names": [
+       "BYD SEAL Dynamic AWD"
+      ]
+     },
+     "roomCityKm": 427,
+     "roomHwyKm": 383,
+     "lowCityKm": 353,
+     "lowHwyKm": 392,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BYD SEALION 7",
+     "roomKm": 398,
+     "lowKm": 385,
+     "label": {
+      "min": 405,
+      "max": 405,
+      "year": "2025",
+      "names": [
+       "BYD SEALION 7"
+      ]
+     },
+     "roomCityKm": 422,
+     "roomHwyKm": 368,
+     "lowCityKm": 373,
+     "lowHwyKm": 400,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "BYD SEALION 7 Dynamic AWD",
+     "roomKm": 384,
+     "lowKm": 357,
+     "label": {
+      "min": 369,
+      "max": 369,
+      "year": "2026",
+      "names": [
+       "BYD SEALION 7 Dynamic AWD"
+      ]
+     },
+     "roomCityKm": 413,
+     "roomHwyKm": 347,
+     "lowCityKm": 349,
+     "lowHwyKm": 366,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-7",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "byd-atto3",
+   "name": "BYD 아토 3",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 29670000,
+    "max": 29670000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "BYD ATTO3",
+     "roomKm": 321,
+     "lowKm": 309,
+     "label": {
+      "min": 321,
+      "max": 321,
+      "year": "2025",
+      "names": [
+       "BYD ATTO3"
+      ]
+     },
+     "roomCityKm": 349,
+     "roomHwyKm": 287,
+     "lowCityKm": 306,
+     "lowHwyKm": 311,
+     "certDate": "2026-11-26",
+     "certNo": "SMY-BD-21-1",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "gmc-hummer-ev",
+   "name": "GMC 허머 EV",
+   "segment": "대형 SUV",
+   "group": "대형 SUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "지엠씨 허머 EV SUV",
+     "roomKm": 512,
+     "lowKm": 477,
+     "label": {
+      "min": 512,
+      "max": 512,
+      "year": "2026",
+      "names": [
+       "지엠씨 허머 EV SUV"
+      ]
+     },
+     "roomCityKm": 567,
+     "roomHwyKm": 445,
+     "lowCityKm": 482,
+     "lowHwyKm": 471,
+     "certDate": "2026-02-19",
+     "certNo": "TMY-GK-11-1",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kgm-musso-ev",
+   "name": "KGM 무쏘 EV",
+   "segment": "픽업(화물)",
+   "group": "픽업",
+   "origin": "국산",
+   "price": {
+    "min": 42090000,
+    "max": 48920000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "MUSSO EV 2WD 17인치",
+     "roomKm": 401,
+     "lowKm": 357,
+     "label": {
+      "min": 400,
+      "max": 400,
+      "year": "2025",
+      "names": [
+       "MUSSO EV 2WD 17인치"
+      ]
+     },
+     "roomCityKm": 435,
+     "roomHwyKm": 359,
+     "lowCityKm": 333,
+     "lowHwyKm": 386,
+     "certDate": "2024-12-24",
+     "certNo": "RMY-SY-21-43",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "MUSSO EV AWD 17인치",
+     "roomKm": 341,
+     "lowKm": 286,
+     "label": {
+      "min": 340,
+      "max": 340,
+      "year": "2026",
+      "names": [
+       "MUSSO EV AWD 17인치"
+      ]
+     },
+     "roomCityKm": 372,
+     "roomHwyKm": 303,
+     "lowCityKm": 280,
+     "lowHwyKm": 293,
+     "certDate": "2026-04-24",
+     "certNo": "SMY-SY-21-12",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kgm-torres-evx",
+   "name": "KGM 토레스 EVX",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "국산",
+   "price": {
+    "min": 42700000,
+    "max": 44390000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "토레스 EVX 18인치",
+     "roomKm": 448,
+     "lowKm": 407,
+     "label": {
+      "min": 448,
+      "max": 448,
+      "year": "2026",
+      "names": [
+       "토레스 EVX 18인치"
+      ]
+     },
+     "roomCityKm": 478,
+     "roomHwyKm": 412,
+     "lowCityKm": 401,
+     "lowHwyKm": 415,
+     "certDate": "2025-10-29",
+     "certNo": "RMY-SY-21-34",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "토레스 EVX 20인치",
+     "roomKm": 433,
+     "lowKm": 399,
+     "label": {
+      "min": 436,
+      "max": 436,
+      "year": "2025",
+      "names": [
+       "토레스 EVX 20인치"
+      ]
+     },
+     "roomCityKm": 460,
+     "roomHwyKm": 399,
+     "lowCityKm": 392,
+     "lowHwyKm": 407,
+     "certDate": "2025-09-23",
+     "certNo": "RMY-SY-21-35",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "토레스 EVX 2WD 18인치",
+     "roomKm": 433,
+     "lowKm": 333,
+     "label": {
+      "min": 448,
+      "max": 448,
+      "year": "2026",
+      "names": [
+       "토레스 EVX 18인치"
+      ]
+     },
+     "roomCityKm": 473,
+     "roomHwyKm": 385,
+     "lowCityKm": 310,
+     "lowHwyKm": 361,
+     "certDate": "2023-06-21",
+     "certNo": "PMY-SY-21-19",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "토레스 EVX 2WD 20인치",
+     "roomKm": 405,
+     "lowKm": 284,
+     "label": {
+      "min": 436,
+      "max": 436,
+      "year": "2025",
+      "names": [
+       "토레스 EVX 20인치"
+      ]
+     },
+     "roomCityKm": 438,
+     "roomHwyKm": 366,
+     "lowCityKm": 254,
+     "lowHwyKm": 321,
+     "certDate": "2023-09-13",
+     "certNo": "PMY-SY-21-25",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "토레스 EVX VAN 18인치",
+     "roomKm": 411,
+     "lowKm": 280,
+     "label": null,
+     "roomCityKm": 439,
+     "roomHwyKm": 376,
+     "lowCityKm": 248,
+     "lowHwyKm": 319,
+     "certDate": "2024-03-13",
+     "certNo": "RMY-SY-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "토레스 EVX VAN 20인치",
+     "roomKm": 400,
+     "lowKm": 286,
+     "label": null,
+     "roomCityKm": 430,
+     "roomHwyKm": 364,
+     "lowCityKm": 253,
+     "lowHwyKm": 327,
+     "certDate": "2024-03-13",
+     "certNo": "RMY-SY-21-5",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "mini-aceman",
+   "name": "MINI 에이스맨",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 42020000,
+    "max": 48670000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "MINI Aceman E",
+     "roomKm": 322,
+     "lowKm": 243,
+     "label": {
+      "min": 312,
+      "max": 312,
+      "year": "2024",
+      "names": [
+       "MINI Aceman E"
+      ]
+     },
+     "roomCityKm": 341,
+     "roomHwyKm": 300,
+     "lowCityKm": 223,
+     "lowHwyKm": 267,
+     "certDate": "2024-12-27",
+     "certNo": "RMY-BK-21-36",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "MINI Aceman SE",
+     "roomKm": 322,
+     "lowKm": 243,
+     "label": {
+      "min": 312,
+      "max": 312,
+      "year": "2024",
+      "names": [
+       "MINI Aceman SE"
+      ]
+     },
+     "roomCityKm": 341,
+     "roomHwyKm": 300,
+     "lowCityKm": 223,
+     "lowHwyKm": 267,
+     "certDate": "2024-12-27",
+     "certNo": "RMY-BK-21-36",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "MINI John Cooper Works Aceman E",
+     "roomKm": 315,
+     "lowKm": 249,
+     "label": {
+      "min": 309,
+      "max": 309,
+      "year": "2025",
+      "names": [
+       "MINI John Cooper Works Aceman E"
+      ]
+     },
+     "roomCityKm": 333,
+     "roomHwyKm": 294,
+     "lowCityKm": 228,
+     "lowHwyKm": 275,
+     "certDate": "2025-02-07",
+     "certNo": "SMY-BK-21-4",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "mini-cooper-se",
+   "name": "MINI 쿠퍼 SE",
+   "segment": "소형 해치백",
+   "group": "경·소형",
+   "origin": "수입",
+   "price": {
+    "min": 42270000,
+    "max": 43600000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "MINI Cooper SE",
+     "roomKm": 320,
+     "lowKm": 241,
+     "label": {
+      "min": 300,
+      "max": 300,
+      "year": "2024",
+      "names": [
+       "MINI Cooper SE"
+      ]
+     },
+     "roomCityKm": 345,
+     "roomHwyKm": 288,
+     "lowCityKm": 226,
+     "lowHwyKm": 259,
+     "certDate": "2025-03-15",
+     "certNo": "SMY-BK-21-5",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kia-ev3",
+   "name": "기아 EV3",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "국산",
+   "price": {
+    "min": 37250000,
+    "max": 46520000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "EV3 GT",
+     "roomKm": 414,
+     "lowKm": 354,
+     "label": {
+      "min": 410,
+      "max": 410,
+      "year": "2026",
+      "names": [
+       "EV3(SV1) GT 20인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 428,
+     "roomHwyKm": 396,
+     "lowCityKm": 335,
+     "lowHwyKm": 378,
+     "certDate": "2026-01-05",
+     "certNo": "TMY-KM-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV3 기본형 2WD",
+     "roomKm": 347,
+     "lowKm": 292,
+     "label": {
+      "min": 347,
+      "max": 350,
+      "year": "2024",
+      "names": [
+       "EV3 기본형 2WD 17인치",
+       "EV3 기본형 2WD 19인치"
+      ]
+     },
+     "roomCityKm": 374,
+     "roomHwyKm": 314,
+     "lowCityKm": 277,
+     "lowHwyKm": 311,
+     "certDate": "2024-06-05",
+     "certNo": "RMY-KM-21-17",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV3 항속형 2WD 17인치",
+     "roomKm": 510,
+     "lowKm": 401,
+     "label": {
+      "min": 500,
+      "max": 501,
+      "year": "2024",
+      "names": [
+       "EV3 항속형 2WD 17인치(nC)",
+       "EV3 항속형 2WD 17인치(C)"
+      ]
+     },
+     "roomCityKm": 556,
+     "roomHwyKm": 455,
+     "lowCityKm": 381,
+     "lowHwyKm": 424,
+     "certDate": "2024-05-27",
+     "certNo": "RMY-KM-21-16",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV3 항속형 2WD 19인치",
+     "roomKm": 485,
+     "lowKm": 382,
+     "label": {
+      "min": 478,
+      "max": 478,
+      "year": "2024",
+      "names": [
+       "EV3 항속형 2WD 19인치"
+      ]
+     },
+     "roomCityKm": 526,
+     "roomHwyKm": 434,
+     "lowCityKm": 370,
+     "lowHwyKm": 396,
+     "certDate": "2024-05-27",
+     "certNo": "RMY-KM-21-16",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV3 항속형 4WD",
+     "roomKm": 457,
+     "lowKm": 372,
+     "label": {
+      "min": 450,
+      "max": 450,
+      "year": "2026",
+      "names": [
+       "EV3(SV1) 항속형 4WD 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 491,
+     "roomHwyKm": 414,
+     "lowCityKm": 352,
+     "lowHwyKm": 396,
+     "certDate": "2026-01-05",
+     "certNo": "TMY-KM-11-2",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kia-ev4",
+   "name": "기아 EV4",
+   "segment": "준중형",
+   "group": "세단",
+   "origin": "국산",
+   "price": {
+    "min": 38370000,
+    "max": 46250000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "EV4 GT",
+     "roomKm": 431,
+     "lowKm": 349,
+     "label": {
+      "min": 425,
+      "max": 425,
+      "year": "2026",
+      "names": [
+       "EV4(CT1) GT 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 447,
+     "roomHwyKm": 413,
+     "lowCityKm": 322,
+     "lowHwyKm": 383,
+     "certDate": "2026-01-05",
+     "certNo": "TMY-KM-11-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV4 기본형 2WD 17인치",
+     "roomKm": 391,
+     "lowKm": 305,
+     "label": {
+      "min": 382,
+      "max": 382,
+      "year": "2025",
+      "names": [
+       "EV4(CT1) 기본형 2WD 17인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 417,
+     "roomHwyKm": 358,
+     "lowCityKm": 282,
+     "lowHwyKm": 334,
+     "certDate": "2025-03-11",
+     "certNo": "SMY-KM-21-8",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV4 기본형 2WD 19인치",
+     "roomKm": 362,
+     "lowKm": 291,
+     "label": {
+      "min": 354,
+      "max": 354,
+      "year": "2025",
+      "names": [
+       "EV4(CT1) 기본형 2WD 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 385,
+     "roomHwyKm": 334,
+     "lowCityKm": 272,
+     "lowHwyKm": 314,
+     "certDate": "2025-03-11",
+     "certNo": "SMY-KM-21-8",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV4 항속형 2WD 17인치",
+     "roomKm": 549,
+     "lowKm": 440,
+     "label": {
+      "min": 533,
+      "max": 533,
+      "year": "2025",
+      "names": [
+       "EV4(CT1) 항속형 2WD 17인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 584,
+     "roomHwyKm": 507,
+     "lowCityKm": 408,
+     "lowHwyKm": 479,
+     "certDate": "2025-03-11",
+     "certNo": "SMY-KM-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV4 항속형 2WD 19인치",
+     "roomKm": 514,
+     "lowKm": 410,
+     "label": {
+      "min": 502,
+      "max": 502,
+      "year": "2025",
+      "names": [
+       "EV4(CT1) 항속형 2WD 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 551,
+     "roomHwyKm": 469,
+     "lowCityKm": 385,
+     "lowHwyKm": 440,
+     "certDate": "2025-03-11",
+     "certNo": "SMY-KM-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV4 항속형 2WD 19인치 GT-Line",
+     "roomKm": 509,
+     "lowKm": 421,
+     "label": {
+      "min": 495,
+      "max": 495,
+      "year": "2025",
+      "names": [
+       "EV4(CT1) GT-Line 항속형 2WD 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 545,
+     "roomHwyKm": 464,
+     "lowCityKm": 397,
+     "lowHwyKm": 451,
+     "certDate": "2025-03-11",
+     "certNo": "SMY-KM-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV4 항속형 4WD 19인치",
+     "roomKm": 484,
+     "lowKm": 376,
+     "label": {
+      "min": 475,
+      "max": 475,
+      "year": "2026",
+      "names": [
+       "EV4(CT1) 항속형 4WD 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 507,
+     "roomHwyKm": 456,
+     "lowCityKm": 356,
+     "lowHwyKm": 401,
+     "certDate": "2026-01-05",
+     "certNo": "TMY-KM-11-4",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kia-ev5",
+   "name": "기아 EV5",
+   "segment": "준중형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "국산",
+   "price": null,
+   "trims": [
+    {
+     "name": "EV5 GT",
+     "roomKm": 376,
+     "lowKm": 308,
+     "label": {
+      "min": 376,
+      "max": 376,
+      "year": "2026",
+      "names": [
+       "EV5(OV1) GT 20인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 406,
+     "roomHwyKm": 339,
+     "lowCityKm": 295,
+     "lowHwyKm": 323,
+     "certDate": "2025-12-31",
+     "certNo": "SMY-KM-11-56",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV5 기본형 2WD 18인치",
+     "roomKm": 351,
+     "lowKm": 279,
+     "label": {
+      "min": 351,
+      "max": 351,
+      "year": "2026",
+      "names": [
+       "EV5(OV1) 기본형 2WD 5인 18인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 391,
+     "roomHwyKm": 301,
+     "lowCityKm": 271,
+     "lowHwyKm": 288,
+     "certDate": "2026-05-26",
+     "certNo": "TMY-KM-11-19",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV5 기본형 2WD 19인치",
+     "roomKm": 342,
+     "lowKm": 272,
+     "label": {
+      "min": 342,
+      "max": 342,
+      "year": "2026",
+      "names": [
+       "EV5(OV1) 기본형 2WD 5인 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 380,
+     "roomHwyKm": 297,
+     "lowCityKm": 266,
+     "lowHwyKm": 279,
+     "certDate": "2026-05-26",
+     "certNo": "TMY-KM-11-19",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV5 항속형 2WD",
+     "roomKm": 460,
+     "lowKm": 374,
+     "label": {
+      "min": 460,
+      "max": 460,
+      "year": "2025",
+      "names": [
+       "EV5(OV1) 항속형 2WD 18인치 빌트인캠 통합",
+       "EV5(OV1) 항속형 2WD 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 507,
+     "roomHwyKm": 402,
+     "lowCityKm": 361,
+     "lowHwyKm": 389,
+     "certDate": "2025-07-24",
+     "certNo": "SMY-KM-21-30",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV5 항속형 4WD 18인치",
+     "roomKm": 420,
+     "lowKm": 330,
+     "label": {
+      "min": 420,
+      "max": 420,
+      "year": "2026",
+      "names": [
+       "EV5(OV1) 항속형 4WD 5인 18인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 456,
+     "roomHwyKm": 377,
+     "lowCityKm": 315,
+     "lowHwyKm": 349,
+     "certDate": "2026-01-20",
+     "certNo": "TMY-KM-11-10",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV5 항속형 4WD 19인치",
+     "roomKm": 406,
+     "lowKm": 320,
+     "label": {
+      "min": 406,
+      "max": 406,
+      "year": "2026",
+      "names": [
+       "EV5(OV1) 항속형 4WD 5인 19인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 439,
+     "roomHwyKm": 365,
+     "lowCityKm": 308,
+     "lowHwyKm": 335,
+     "certDate": "2026-01-20",
+     "certNo": "TMY-KM-11-10",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kia-ev6",
+   "name": "기아 EV6",
+   "segment": "중형 CUV",
+   "group": "중형 SUV·CUV",
+   "origin": "국산",
+   "price": {
+    "min": 41500000,
+    "max": 59190000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "EV6 GT",
+     "roomKm": 342,
+     "lowKm": 311,
+     "label": null,
+     "roomCityKm": 365,
+     "roomHwyKm": 312,
+     "lowCityKm": 300,
+     "lowHwyKm": 326,
+     "certDate": "2022-07-05",
+     "certNo": "NMY-KM-21-31",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "EV6 GT 개조차",
+     "roomKm": 361,
+     "lowKm": 324,
+     "label": {
+      "min": 355,
+      "max": 355,
+      "year": "2024",
+      "names": [
+       "EV6 GT 개조차"
+      ]
+     },
+     "roomCityKm": 382,
+     "roomHwyKm": 336,
+     "lowCityKm": 309,
+     "lowHwyKm": 343,
+     "certDate": "2026-06-29",
+     "certNo": "RMY-KM-21-27",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV6 기본형 2WD 개조차 19인치",
+     "roomKm": 405,
+     "lowKm": 316,
+     "label": {
+      "min": 382,
+      "max": 382,
+      "year": "2024",
+      "names": [
+       "EV6 기본형 2WD 개조차 19인치"
+      ]
+     },
+     "roomCityKm": 452,
+     "roomHwyKm": 348,
+     "lowCityKm": 307,
+     "lowHwyKm": 327,
+     "certDate": "2026-08-05",
+     "certNo": "RMY-KM-21-28",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV6 기본형 4WD 19인치",
+     "roomKm": 362,
+     "lowKm": 324,
+     "label": null,
+     "roomCityKm": 403,
+     "roomHwyKm": 312,
+     "lowCityKm": 322,
+     "lowHwyKm": 328,
+     "certDate": "2021-08-06",
+     "certNo": "MMY-KM-21-48",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "EV6 기본형 RWD 19인치",
+     "roomKm": 377,
+     "lowKm": 347,
+     "label": null,
+     "roomCityKm": 423,
+     "roomHwyKm": 322,
+     "lowCityKm": 352,
+     "lowHwyKm": 342,
+     "certDate": "2021-06-07",
+     "certNo": "MMY-KM-21-38",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "EV6 항속형 2WD 개조차 19인치",
+     "roomKm": 459,
+     "lowKm": 381,
+     "label": {
+      "min": 492,
+      "max": 494,
+      "year": "2024",
+      "names": [
+       "EV6 항속형 2WD 개조차 19인치(C)",
+       "EV6 항속형 2WD 개조차 19인치(nC)"
+      ]
+     },
+     "roomCityKm": 507,
+     "roomHwyKm": 401,
+     "lowCityKm": 369,
+     "lowHwyKm": 395,
+     "certDate": "2026-07-01",
+     "certNo": "RMY-KM-21-12",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV6 항속형 2WD 개조차 20인치",
+     "roomKm": 459,
+     "lowKm": 381,
+     "label": {
+      "min": 456,
+      "max": 456,
+      "year": "2024",
+      "names": [
+       "EV6 항속형 2WD 개조차 20인치"
+      ]
+     },
+     "roomCityKm": 507,
+     "roomHwyKm": 401,
+     "lowCityKm": 369,
+     "lowHwyKm": 395,
+     "certDate": "2026-07-01",
+     "certNo": "RMY-KM-21-12",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV6 항속형 4WD 19인치",
+     "roomKm": 458,
+     "lowKm": 414,
+     "label": null,
+     "roomCityKm": 503,
+     "roomHwyKm": 403,
+     "lowCityKm": 414,
+     "lowHwyKm": 414,
+     "certDate": "2021-06-07",
+     "certNo": "MMY-KM-21-39",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "EV6 항속형 4WD 20인치",
+     "roomKm": 407,
+     "lowKm": 380,
+     "label": null,
+     "roomCityKm": 450,
+     "roomHwyKm": 355,
+     "lowCityKm": 384,
+     "lowHwyKm": 375,
+     "certDate": "2021-06-07",
+     "certNo": "MMY-KM-21-39",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "EV6 항속형 4WD 개조차 19인치",
+     "roomKm": 431,
+     "lowKm": 355,
+     "label": {
+      "min": 461,
+      "max": 461,
+      "year": "2024",
+      "names": [
+       "EV6 항속형 4WD 개조차 19인치"
+      ]
+     },
+     "roomCityKm": 464,
+     "roomHwyKm": 391,
+     "lowCityKm": 343,
+     "lowHwyKm": 371,
+     "certDate": "2026-07-01",
+     "certNo": "RMY-KM-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV6 항속형 4WD 개조차 20인치",
+     "roomKm": 431,
+     "lowKm": 355,
+     "label": {
+      "min": 432,
+      "max": 432,
+      "year": "2024",
+      "names": [
+       "EV6 항속형 4WD 개조차 20인치"
+      ]
+     },
+     "roomCityKm": 464,
+     "roomHwyKm": 391,
+     "lowCityKm": 343,
+     "lowHwyKm": 371,
+     "certDate": "2026-07-01",
+     "certNo": "RMY-KM-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV6 항속형 RWD 19인치",
+     "roomKm": 483,
+     "lowKm": 446,
+     "label": null,
+     "roomCityKm": 535,
+     "roomHwyKm": 418,
+     "lowCityKm": 449,
+     "lowHwyKm": 443,
+     "certDate": "2021-06-07",
+     "certNo": "MMY-KM-21-37",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "EV6 항속형 RWD 20인치",
+     "roomKm": 445,
+     "lowKm": 411,
+     "label": null,
+     "roomCityKm": 491,
+     "roomHwyKm": 390,
+     "lowCityKm": 413,
+     "lowHwyKm": 408,
+     "certDate": "2021-06-07",
+     "certNo": "MMY-KM-21-37",
+     "current": false,
+     "oldReason": "부분변경 전"
+    }
+   ]
+  },
+  {
+   "key": "kia-ev9",
+   "name": "기아 EV9",
+   "segment": "대형 SUV",
+   "group": "대형 SUV",
+   "origin": "국산",
+   "price": {
+    "min": 52490000,
+    "max": 79330000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "EV9 2WD 19인치 6인",
+     "roomKm": 508,
+     "lowKm": 368,
+     "label": {
+      "min": 501,
+      "max": 501,
+      "year": "2024",
+      "names": [
+       "EV9 2WD 19인치 6인 (25MY)"
+      ]
+     },
+     "roomCityKm": 567,
+     "roomHwyKm": 435,
+     "lowCityKm": 345,
+     "lowHwyKm": 395,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-14",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 2WD 19인치 7인",
+     "roomKm": 508,
+     "lowKm": 368,
+     "label": {
+      "min": 501,
+      "max": 501,
+      "year": "2024",
+      "names": [
+       "EV9 2WD 19인치 7인 (25MY)"
+      ]
+     },
+     "roomCityKm": 567,
+     "roomHwyKm": 435,
+     "lowCityKm": 345,
+     "lowHwyKm": 395,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-14",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 2WD 20인치 6인",
+     "roomKm": 490,
+     "lowKm": 370,
+     "label": {
+      "min": 480,
+      "max": 480,
+      "year": "2024",
+      "names": [
+       "EV9 2WD 20인치 6인 (25MY)"
+      ]
+     },
+     "roomCityKm": 550,
+     "roomHwyKm": 417,
+     "lowCityKm": 351,
+     "lowHwyKm": 394,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-14",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 2WD 20인치 7인",
+     "roomKm": 490,
+     "lowKm": 370,
+     "label": {
+      "min": 480,
+      "max": 480,
+      "year": "2024",
+      "names": [
+       "EV9 2WD 20인치 7인 (25MY)"
+      ]
+     },
+     "roomCityKm": 550,
+     "roomHwyKm": 417,
+     "lowCityKm": 351,
+     "lowHwyKm": 394,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-14",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 4WD 19인치 6인",
+     "roomKm": 453,
+     "lowKm": 337,
+     "label": {
+      "min": 445,
+      "max": 445,
+      "year": "2024",
+      "names": [
+       "EV9 4WD 19인치 6인 (25MY)"
+      ]
+     },
+     "roomCityKm": 499,
+     "roomHwyKm": 396,
+     "lowCityKm": 314,
+     "lowHwyKm": 365,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 4WD 19인치 7인",
+     "roomKm": 453,
+     "lowKm": 337,
+     "label": {
+      "min": 445,
+      "max": 445,
+      "year": "2024",
+      "names": [
+       "EV9 4WD 19인치 7인 (25MY)"
+      ]
+     },
+     "roomCityKm": 499,
+     "roomHwyKm": 396,
+     "lowCityKm": 314,
+     "lowHwyKm": 365,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 4WD 21인치 6인",
+     "roomKm": 461,
+     "lowKm": 352,
+     "label": {
+      "min": 454,
+      "max": 454,
+      "year": "2024",
+      "names": [
+       "EV9 4WD 21인치 6인 (25MY)"
+      ]
+     },
+     "roomCityKm": 510,
+     "roomHwyKm": 401,
+     "lowCityKm": 331,
+     "lowHwyKm": 378,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 4WD 21인치 7인",
+     "roomKm": 461,
+     "lowKm": 352,
+     "label": {
+      "min": 454,
+      "max": 454,
+      "year": "2024",
+      "names": [
+       "EV9 4WD 21인치 7인 (25MY)"
+      ]
+     },
+     "roomCityKm": 510,
+     "roomHwyKm": 401,
+     "lowCityKm": 331,
+     "lowHwyKm": 378,
+     "certDate": "2023-05-04",
+     "certNo": "PMY-KM-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 GT 21인치",
+     "roomKm": 421,
+     "lowKm": 359,
+     "label": null,
+     "roomCityKm": 445,
+     "roomHwyKm": 392,
+     "lowCityKm": 343,
+     "lowHwyKm": 379,
+     "certDate": "2024-12-24",
+     "certNo": "RMY-KM-21-44",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 GTL 4WD 21인치 6인",
+     "roomKm": 452,
+     "lowKm": 321,
+     "label": {
+      "min": 443,
+      "max": 443,
+      "year": "2024",
+      "names": [
+       "EV9 GTL 4WD 21인치 6인 (25MY)"
+      ]
+     },
+     "roomCityKm": 492,
+     "roomHwyKm": 402,
+     "lowCityKm": 293,
+     "lowHwyKm": 356,
+     "certDate": "2023-05-17",
+     "certNo": "PMY-KM-21-15",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 GTL 4WD 21인치 7인",
+     "roomKm": 452,
+     "lowKm": 321,
+     "label": {
+      "min": 443,
+      "max": 443,
+      "year": "2024",
+      "names": [
+       "EV9 GTL 4WD 21인치 7인 (25MY)"
+      ]
+     },
+     "roomCityKm": 492,
+     "roomHwyKm": 402,
+     "lowCityKm": 293,
+     "lowHwyKm": 356,
+     "certDate": "2023-05-17",
+     "certNo": "PMY-KM-21-15",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 기본형 2WD 19인치 6인",
+     "roomKm": 385,
+     "lowKm": 307,
+     "label": {
+      "min": 374,
+      "max": 374,
+      "year": "2025",
+      "names": [
+       "EV9 (MV1) 기본형 2WD 6인 19인치"
+      ]
+     },
+     "roomCityKm": 429,
+     "roomHwyKm": 332,
+     "lowCityKm": 304,
+     "lowHwyKm": 311,
+     "certDate": "2024-10-14",
+     "certNo": "RMY-KM-21-31",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "EV9 기본형 2WD 19인치 7인",
+     "roomKm": 385,
+     "lowKm": 307,
+     "label": {
+      "min": 374,
+      "max": 374,
+      "year": "2025",
+      "names": [
+       "EV9 (MV1) 기본형 2WD 7인 19인치"
+      ]
+     },
+     "roomCityKm": 429,
+     "roomHwyKm": 332,
+     "lowCityKm": 304,
+     "lowHwyKm": 311,
+     "certDate": "2024-10-14",
+     "certNo": "RMY-KM-21-31",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kia-niro-ev",
+   "name": "기아 니로 EV",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "국산",
+   "price": {
+    "min": 38720000,
+    "max": 47540000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "니로 EV 17인치",
+     "roomKm": 404,
+     "lowKm": 303,
+     "label": {
+      "min": 401,
+      "max": 401,
+      "year": "2022",
+      "names": [
+       "니로 EV 17인치"
+      ]
+     },
+     "roomCityKm": 440,
+     "roomHwyKm": 359,
+     "lowCityKm": 291,
+     "lowHwyKm": 317,
+     "certDate": "2022-04-18",
+     "certNo": "NMY-KM-21-17",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "니로 플러스 EV 항속형 2WD 17인치",
+     "roomKm": 393,
+     "lowKm": 353,
+     "label": {
+      "min": 392,
+      "max": 392,
+      "year": "2022",
+      "names": [
+       "니로 플러스 EV 항속형 2WD 17인치"
+      ]
+     },
+     "roomCityKm": 434,
+     "roomHwyKm": 343,
+     "lowCityKm": 349,
+     "lowHwyKm": 359,
+     "certDate": "2022-04-18",
+     "certNo": "NMY-KM-21-16",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "kia-ray-ev",
+   "name": "기아 레이 EV",
+   "segment": "경차",
+   "group": "경·소형",
+   "origin": "국산",
+   "price": {
+    "min": 24210000,
+    "max": 27740000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "레이 EV",
+     "roomKm": 211,
+     "lowKm": 176,
+     "label": {
+      "min": 205,
+      "max": 205,
+      "year": "2023",
+      "names": [
+       "레이 EV"
+      ]
+     },
+     "roomCityKm": 239,
+     "roomHwyKm": 177,
+     "lowCityKm": 172,
+     "lowHwyKm": 181,
+     "certDate": "2025-04-16",
+     "certNo": "PMY-KM-21-21",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "lotus-eletre",
+   "name": "로터스 엘레트라",
+   "segment": "대형 SUV",
+   "group": "대형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 189120000,
+    "max": 201550000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "ELETRE",
+     "roomKm": 463,
+     "lowKm": 320,
+     "label": {
+      "min": 460,
+      "max": 460,
+      "year": "2025",
+      "names": [
+       "ELETRE"
+      ]
+     },
+     "roomCityKm": 442,
+     "roomHwyKm": 489,
+     "lowCityKm": 264,
+     "lowHwyKm": 389,
+     "certDate": "2024-07-03",
+     "certNo": "RMY-LC-21-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "ELETRE R",
+     "roomKm": 442,
+     "lowKm": 301,
+     "label": {
+      "min": 375,
+      "max": 375,
+      "year": "2024",
+      "names": [
+       "ELETRE R"
+      ]
+     },
+     "roomCityKm": 452,
+     "roomHwyKm": 429,
+     "lowCityKm": 260,
+     "lowHwyKm": 353,
+     "certDate": "2024-10-10",
+     "certNo": "RMY-LC-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "ELETRE S",
+     "roomKm": 453,
+     "lowKm": 338,
+     "label": {
+      "min": 460,
+      "max": 460,
+      "year": "2025",
+      "names": [
+       "ELETRE S"
+      ]
+     },
+     "roomCityKm": 459,
+     "roomHwyKm": 445,
+     "lowCityKm": 300,
+     "lowHwyKm": 386,
+     "certDate": "2024-08-08",
+     "certNo": "RMY-LC-21-2",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "maserati-gt-folgore",
+   "name": "마세라티 그란투리스모 폴고레",
+   "segment": "스포츠 쿠페",
+   "group": "세단",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "Maserati GranTurismo Folgore",
+     "roomKm": 331,
+     "lowKm": 216,
+     "label": {
+      "min": 341,
+      "max": 341,
+      "year": "2024",
+      "names": [
+       "Maserati GranTurismo Folgore"
+      ]
+     },
+     "roomCityKm": 328,
+     "roomHwyKm": 335,
+     "lowCityKm": 180,
+     "lowHwyKm": 261,
+     "certDate": "2025-02-06",
+     "certNo": "SMY-DK-21-1",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "benz-eqa",
+   "name": "벤츠 EQA",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 56640000,
+    "max": 56640000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Mercedes-Benz EQA 250",
+     "roomKm": 367,
+     "lowKm": 298,
+     "label": {
+      "min": 367,
+      "max": 367,
+      "year": "2024",
+      "names": [
+       "Mercedes-Benz EQA 250"
+      ]
+     },
+     "roomCityKm": 393,
+     "roomHwyKm": 336,
+     "lowCityKm": 274,
+     "lowHwyKm": 327,
+     "certDate": "2024-04-15",
+     "certNo": "RMY-MK-21-6",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "benz-eqb",
+   "name": "벤츠 EQB",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 67400000,
+    "max": 67400000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Mercedes-Benz EQB 300 4MATIC",
+     "roomKm": 318,
+     "lowKm": 279,
+     "label": {
+      "min": 319,
+      "max": 319,
+      "year": "2025",
+      "names": [
+       "Mercedes-Benz EQB 300 4MATIC"
+      ]
+     },
+     "roomCityKm": 332,
+     "roomHwyKm": 301,
+     "lowCityKm": 251,
+     "lowHwyKm": 313,
+     "certDate": "2025-11-18",
+     "certNo": "SMY-MK-21-7",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "benz-eqe",
+   "name": "벤츠 EQE",
+   "segment": "준대형",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 76750000,
+    "max": 101980000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Mercedes-Benz EQE 350 4MATIC",
+     "roomKm": 449,
+     "lowKm": 283,
+     "label": {
+      "min": 449,
+      "max": 449,
+      "year": "2024",
+      "names": [
+       "Mercedes-Benz EQE 350 4MATIC"
+      ]
+     },
+     "roomCityKm": 459,
+     "roomHwyKm": 435,
+     "lowCityKm": 239,
+     "lowHwyKm": 337,
+     "certDate": "2025-11-18",
+     "certNo": "SMY-MK-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQE 350 4MATIC SUV",
+     "roomKm": 445,
+     "lowKm": 261,
+     "label": {
+      "min": 445,
+      "max": 445,
+      "year": "2024",
+      "names": [
+       "Mercedes-Benz EQE 350 4MATIC SUV"
+      ]
+     },
+     "roomCityKm": 464,
+     "roomHwyKm": 421,
+     "lowCityKm": 217,
+     "lowHwyKm": 315,
+     "certDate": "2024-07-25",
+     "certNo": "RMY-MK-21-16",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQE 350+",
+     "roomKm": 497,
+     "lowKm": 360,
+     "label": null,
+     "roomCityKm": 515,
+     "roomHwyKm": 477,
+     "lowCityKm": 311,
+     "lowHwyKm": 421,
+     "certDate": "2025-11-16",
+     "certNo": "SMY-MK-21-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQE 350+ SUV",
+     "roomKm": 475,
+     "lowKm": 350,
+     "label": {
+      "min": 467,
+      "max": 467,
+      "year": "2026",
+      "names": [
+       "Mercedes-Benz EQE 350+ SUV"
+      ]
+     },
+     "roomCityKm": 494,
+     "roomHwyKm": 452,
+     "lowCityKm": 313,
+     "lowHwyKm": 394,
+     "certDate": "2025-12-29",
+     "certNo": "SMY-MK-21-10",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQE 500 4MATIC SUV",
+     "roomKm": 450,
+     "lowKm": 341,
+     "label": {
+      "min": 440,
+      "max": 440,
+      "year": "2025",
+      "names": [
+       "Mercedes-Benz EQE 500 4MATIC SUV"
+      ]
+     },
+     "roomCityKm": 466,
+     "roomHwyKm": 430,
+     "lowCityKm": 307,
+     "lowHwyKm": 381,
+     "certDate": "2025-12-29",
+     "certNo": "SMY-MK-21-13",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQE300",
+     "roomKm": 440,
+     "lowKm": 254,
+     "label": null,
+     "roomCityKm": 448,
+     "roomHwyKm": 430,
+     "lowCityKm": 211,
+     "lowHwyKm": 307,
+     "certDate": "2022-09-06",
+     "certNo": "NMY-MK-21-16",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    }
+   ]
+  },
+  {
+   "key": "benz-eqs",
+   "name": "벤츠 EQS",
+   "segment": "대형",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 118500000,
+    "max": 176900000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Mercedes-Benz EQS 350",
+     "roomKm": 464,
+     "lowKm": 265,
+     "label": {
+      "min": 464,
+      "max": 464,
+      "year": "2024",
+      "names": [
+       "Mercedes-Benz EQS 350"
+      ]
+     },
+     "roomCityKm": 477,
+     "roomHwyKm": 449,
+     "lowCityKm": 213,
+     "lowHwyKm": 328,
+     "certDate": "2025-02-19",
+     "certNo": "SMY-MK-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQS 400",
+     "roomKm": 620,
+     "lowKm": 432,
+     "label": {
+      "min": 620,
+      "max": 620,
+      "year": "2026",
+      "names": [
+       "Mercedes-Benz EQS 400"
+      ]
+     },
+     "roomCityKm": 621,
+     "roomHwyKm": 618,
+     "lowCityKm": 361,
+     "lowHwyKm": 520,
+     "certDate": "2026-10-02",
+     "certNo": "TMY-MK-21-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQS 450 +",
+     "roomKm": 526,
+     "lowKm": 334,
+     "label": {
+      "min": 529,
+      "max": 529,
+      "year": "2023",
+      "names": [
+       "Mercedes-Benz EQS 450 +"
+      ]
+     },
+     "roomCityKm": 520,
+     "roomHwyKm": 532,
+     "lowCityKm": 269,
+     "lowHwyKm": 413,
+     "certDate": "2023-09-12",
+     "certNo": "PMY-MK-21-23",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQS 450 4MATIC",
+     "roomKm": 565,
+     "lowKm": 337,
+     "label": {
+      "min": 565,
+      "max": 565,
+      "year": "2024",
+      "names": [
+       "Mercedes-Benz EQS 450 4MATIC"
+      ]
+     },
+     "roomCityKm": 564,
+     "roomHwyKm": 567,
+     "lowCityKm": 271,
+     "lowHwyKm": 417,
+     "certDate": "2025-05-01",
+     "certNo": "SMY-MK-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQS 450 4MATIC SUV",
+     "roomKm": 503,
+     "lowKm": 398,
+     "label": {
+      "min": 503,
+      "max": 503,
+      "year": "2025",
+      "names": [
+       "Mercedes-Benz EQS 450 4MATIC SUV"
+      ]
+     },
+     "roomCityKm": 517,
+     "roomHwyKm": 486,
+     "lowCityKm": 355,
+     "lowHwyKm": 450,
+     "certDate": "2025-12-29",
+     "certNo": "SMY-MK-21-12",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Mercedes-Benz EQS 580 4MATIC SUV",
+     "roomKm": 483,
+     "lowKm": 324,
+     "label": {
+      "min": 483,
+      "max": 483,
+      "year": "2025",
+      "names": [
+       "Mercedes-Benz EQS 580 4MATIC SUV"
+      ]
+     },
+     "roomCityKm": 492,
+     "roomHwyKm": 472,
+     "lowCityKm": 262,
+     "lowHwyKm": 401,
+     "certDate": "2025-11-18",
+     "certNo": "SMY-MK-21-8",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "benz-glb-ev",
+   "name": "벤츠 GLB 일렉트릭",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "Mercedes-Benz GLB 250+",
+     "roomKm": 454,
+     "lowKm": 340,
+     "label": {
+      "min": 435,
+      "max": 435,
+      "year": "2026",
+      "names": [
+       "Mercedes-Benz GLB 250+"
+      ]
+     },
+     "roomCityKm": 480,
+     "roomHwyKm": 422,
+     "lowCityKm": 305,
+     "lowHwyKm": 384,
+     "certDate": "2026-10-26",
+     "certNo": "TMY-MK-21-6",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "volvo-es90",
+   "name": "볼보 ES90",
+   "segment": "대형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "볼보 ES90 Single Motor ER",
+     "roomKm": 462,
+     "lowKm": 369,
+     "label": {
+      "min": 462,
+      "max": 462,
+      "year": "2026",
+      "names": [
+       "볼보 ES90 Single Motor ER"
+      ]
+     },
+     "roomCityKm": 487,
+     "roomHwyKm": 431,
+     "lowCityKm": 333,
+     "lowHwyKm": 412,
+     "certDate": "2026-09-11",
+     "certNo": "TMY-PA-11-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 ES90 Twin Motor",
+     "roomKm": 520,
+     "lowKm": 469,
+     "label": {
+      "min": 520,
+      "max": 520,
+      "year": "2026",
+      "names": [
+       "볼보 ES90 Twin Motor"
+      ]
+     },
+     "roomCityKm": 548,
+     "roomHwyKm": 486,
+     "lowCityKm": 451,
+     "lowHwyKm": 491,
+     "certDate": "2026-08-26",
+     "certNo": "TMY-PA-11-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 ES90 Twin Motor Perf",
+     "roomKm": 493,
+     "lowKm": 414,
+     "label": null,
+     "roomCityKm": 515,
+     "roomHwyKm": 467,
+     "lowCityKm": 382,
+     "lowHwyKm": 454,
+     "certDate": "2026-11-20",
+     "certNo": "TMY-PA-11-7",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "volvo-ex30",
+   "name": "볼보 EX30",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 46020000,
+    "max": 46020000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "볼보 EX30 P5 LR",
+     "roomKm": 372,
+     "lowKm": 309,
+     "label": {
+      "min": 372,
+      "max": 372,
+      "year": "2026",
+      "names": [
+       "볼보 EX30 P5 LR"
+      ]
+     },
+     "roomCityKm": 397,
+     "roomHwyKm": 342,
+     "lowCityKm": 296,
+     "lowHwyKm": 324,
+     "certDate": "2026-10-02",
+     "certNo": "TMY-PA-11-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 EX30 Single Motor ER",
+     "roomKm": 351,
+     "lowKm": 302,
+     "label": {
+      "min": 351,
+      "max": 351,
+      "year": "2025",
+      "names": [
+       "볼보 EX30 Single Motor ER"
+      ]
+     },
+     "roomCityKm": 378,
+     "roomHwyKm": 318,
+     "lowCityKm": 287,
+     "lowHwyKm": 320,
+     "certDate": "2024-11-29",
+     "certNo": "RMY-PA-21-17",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 EX30CC P8 AWD",
+     "roomKm": 318,
+     "lowKm": 286,
+     "label": null,
+     "roomCityKm": 338,
+     "roomHwyKm": 293,
+     "lowCityKm": 273,
+     "lowHwyKm": 301,
+     "certDate": "2026-11-12",
+     "certNo": "TMY-PA-11-6",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 EX30CC Twin Motor Perf",
+     "roomKm": 338,
+     "lowKm": 280,
+     "label": {
+      "min": 329,
+      "max": 329,
+      "year": "2025",
+      "names": [
+       "볼보 EX30CC Twin Motor Perf"
+      ]
+     },
+     "roomCityKm": 364,
+     "roomHwyKm": 308,
+     "lowCityKm": 255,
+     "lowHwyKm": 312,
+     "certDate": "2025-07-02",
+     "certNo": "SMY-PA-21-2",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "volvo-ex40",
+   "name": "볼보 EX40 (XC40·C40 리차지)",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 44200000,
+    "max": 54900000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "볼보 C40 Recharge Twin",
+     "roomKm": 407,
+     "lowKm": 305,
+     "label": {
+      "min": 407,
+      "max": 407,
+      "year": "2023",
+      "names": [
+       "볼보 C40 Recharge Twin"
+      ]
+     },
+     "roomCityKm": 440,
+     "roomHwyKm": 367,
+     "lowCityKm": 275,
+     "lowHwyKm": 342,
+     "certDate": "2023-07-14",
+     "certNo": "PMY-PA-21-7",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 EX40 Single Motor ER",
+     "roomKm": 434,
+     "lowKm": 306,
+     "label": {
+      "min": 434,
+      "max": 434,
+      "year": "2025",
+      "names": [
+       "볼보 EX40 Single Motor ER"
+      ]
+     },
+     "roomCityKm": 473,
+     "roomHwyKm": 387,
+     "lowCityKm": 279,
+     "lowHwyKm": 339,
+     "certDate": "2025-02-11",
+     "certNo": "SMY-PA-21-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 XC40 Recharge Twin",
+     "roomKm": 389,
+     "lowKm": 296,
+     "label": {
+      "min": 389,
+      "max": 389,
+      "year": "2023",
+      "names": [
+       "볼보 XC40 Recharge Twin"
+      ]
+     },
+     "roomCityKm": 418,
+     "roomHwyKm": 353,
+     "lowCityKm": 266,
+     "lowHwyKm": 332,
+     "certDate": "2023-08-03",
+     "certNo": "PMY-PA-21-13",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "volvo-ex90",
+   "name": "볼보 EX90",
+   "segment": "대형 SUV",
+   "group": "대형 SUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "볼보 EX90 Twin Motor 6s",
+     "roomKm": 454,
+     "lowKm": 371,
+     "label": {
+      "min": 454,
+      "max": 454,
+      "year": "2026",
+      "names": [
+       "볼보 EX90 Twin Motor 6s"
+      ]
+     },
+     "roomCityKm": 485,
+     "roomHwyKm": 417,
+     "lowCityKm": 343,
+     "lowHwyKm": 405,
+     "certDate": "2026-09-01",
+     "certNo": "TMY-PA-11-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 EX90 Twin Motor 7s",
+     "roomKm": 454,
+     "lowKm": 371,
+     "label": {
+      "min": 454,
+      "max": 454,
+      "year": "2026",
+      "names": [
+       "볼보 EX90 Twin Motor 7s"
+      ]
+     },
+     "roomCityKm": 485,
+     "roomHwyKm": 417,
+     "lowCityKm": 343,
+     "lowHwyKm": 405,
+     "certDate": "2026-09-01",
+     "certNo": "TMY-PA-11-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 EX90 Twin Motor Perf 6s",
+     "roomKm": 448,
+     "lowKm": 387,
+     "label": {
+      "min": 448,
+      "max": 448,
+      "year": "2026",
+      "names": [
+       "볼보 EX90 Twin Motor Perf 6s"
+      ]
+     },
+     "roomCityKm": 471,
+     "roomHwyKm": 419,
+     "lowCityKm": 364,
+     "lowHwyKm": 415,
+     "certDate": "2026-07-31",
+     "certNo": "TMY-PA-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "볼보 EX90 Twin Motor Perf 7s",
+     "roomKm": 448,
+     "lowKm": 387,
+     "label": {
+      "min": 448,
+      "max": 448,
+      "year": "2026",
+      "names": [
+       "볼보 EX90 Twin Motor  Perf 7s"
+      ]
+     },
+     "roomCityKm": 471,
+     "roomHwyKm": 419,
+     "lowCityKm": 364,
+     "lowHwyKm": 415,
+     "certDate": "2026-07-31",
+     "certNo": "TMY-PA-11-1",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "audi-a6e",
+   "name": "아우디 A6 e-tron",
+   "segment": "준대형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "A6 e-tron",
+     "roomKm": 413,
+     "lowKm": 325,
+     "label": {
+      "min": 413,
+      "max": 413,
+      "year": "2026",
+      "names": [
+       "A6 e-tron"
+      ]
+     },
+     "roomCityKm": 439,
+     "roomHwyKm": 381,
+     "lowCityKm": 304,
+     "lowHwyKm": 351,
+     "certDate": "2026-01-20",
+     "certNo": "TMY-AD-11-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "A6 e-tron performance",
+     "roomKm": 504,
+     "lowKm": 391,
+     "label": {
+      "min": 504,
+      "max": 504,
+      "year": "2026",
+      "names": [
+       "A6 e-tron performance"
+      ]
+     },
+     "roomCityKm": 542,
+     "roomHwyKm": 459,
+     "lowCityKm": 374,
+     "lowHwyKm": 413,
+     "certDate": "2026-01-08",
+     "certNo": "TMY-AD-11-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "A6 e-tron performance Range",
+     "roomKm": 563,
+     "lowKm": 454,
+     "label": {
+      "min": 563,
+      "max": 563,
+      "year": "2026",
+      "names": [
+       "A6 e-tron performance Range"
+      ]
+     },
+     "roomCityKm": 591,
+     "roomHwyKm": 528,
+     "lowCityKm": 428,
+     "lowHwyKm": 487,
+     "certDate": "2026-01-08",
+     "certNo": "TMY-AD-11-3",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "audi-q4",
+   "name": "아우디 Q4 e-tron",
+   "segment": "준중형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 49380000,
+    "max": 62580000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Q4 40 e-tron",
+     "roomKm": 411,
+     "lowKm": 268,
+     "label": {
+      "min": 365,
+      "max": 411,
+      "year": "2023",
+      "names": [
+       "Q4 40 e-tron",
+       "Q4 e-tron 40"
+      ]
+     },
+     "roomCityKm": 437,
+     "roomHwyKm": 380,
+     "lowCityKm": 228,
+     "lowHwyKm": 318,
+     "certDate": "2023-06-28",
+     "certNo": "PMY-AD-21-12",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q4 45 e-tron",
+     "roomKm": 406,
+     "lowKm": 285,
+     "label": {
+      "min": 406,
+      "max": 406,
+      "year": "2024",
+      "names": [
+       "Q4 45 e-tron"
+      ]
+     },
+     "roomCityKm": 434,
+     "roomHwyKm": 371,
+     "lowCityKm": 248,
+     "lowHwyKm": 330,
+     "certDate": "2023-11-30",
+     "certNo": "PMY-AD-21-20",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q4 Sportback 40 e-tron",
+     "roomKm": 409,
+     "lowKm": 269,
+     "label": {
+      "min": 362,
+      "max": 409,
+      "year": "2023",
+      "names": [
+       "Q4 Sportback 40 e-tron",
+       "Q4 Sportback e-tron 40"
+      ]
+     },
+     "roomCityKm": 436,
+     "roomHwyKm": 377,
+     "lowCityKm": 232,
+     "lowHwyKm": 314,
+     "certDate": "2023-06-28",
+     "certNo": "PMY-AD-21-14",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q4 Sportback 45 e-tron",
+     "roomKm": 406,
+     "lowKm": 285,
+     "label": {
+      "min": 406,
+      "max": 406,
+      "year": "2024",
+      "names": [
+       "Q4 Sportback 45 e-tron"
+      ]
+     },
+     "roomCityKm": 434,
+     "roomHwyKm": 371,
+     "lowCityKm": 248,
+     "lowHwyKm": 330,
+     "certDate": "2023-11-30",
+     "certNo": "PMY-AD-21-20",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q4 Sportback e-tron 40",
+     "roomKm": 362,
+     "lowKm": 249,
+     "label": null,
+     "roomCityKm": 383,
+     "roomHwyKm": 336,
+     "lowCityKm": 214,
+     "lowHwyKm": 291,
+     "certDate": "2022-10-14",
+     "certNo": "NMY-AD-21-26",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "Q4 e-tron 40",
+     "roomKm": 365,
+     "lowKm": 251,
+     "label": null,
+     "roomCityKm": 388,
+     "roomHwyKm": 335,
+     "lowCityKm": 220,
+     "lowHwyKm": 290,
+     "certDate": "2022-10-14",
+     "certNo": "NMY-AD-21-25",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    }
+   ]
+  },
+  {
+   "key": "audi-q6",
+   "name": "아우디 Q6 e-tron",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": {
+    "min": 73510000,
+    "max": 93710000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Q6 Sportback e-tron",
+     "roomKm": 379,
+     "lowKm": 253,
+     "label": {
+      "min": 379,
+      "max": 379,
+      "year": "2025",
+      "names": [
+       "Q6 Sportback e-tron"
+      ]
+     },
+     "roomCityKm": 408,
+     "roomHwyKm": 344,
+     "lowCityKm": 226,
+     "lowHwyKm": 285,
+     "certDate": "2024-12-20",
+     "certNo": "RMY-AD-21-25",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q6 Sportback e-tron performance",
+     "roomKm": 444,
+     "lowKm": 318,
+     "label": {
+      "min": 444,
+      "max": 444,
+      "year": "2025",
+      "names": [
+       "Q6 Sportback e-tron performance"
+      ]
+     },
+     "roomCityKm": 483,
+     "roomHwyKm": 398,
+     "lowCityKm": 288,
+     "lowHwyKm": 354,
+     "certDate": "2024-12-13",
+     "certNo": "RMY-AD-21-24",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q6 Sportback e-tron quattro",
+     "roomKm": 395,
+     "lowKm": 291,
+     "label": {
+      "min": 395,
+      "max": 395,
+      "year": "2025",
+      "names": [
+       "Q6 Sportback e-tron quattro"
+      ]
+     },
+     "roomCityKm": 414,
+     "roomHwyKm": 370,
+     "lowCityKm": 262,
+     "lowHwyKm": 326,
+     "certDate": "2024-12-13",
+     "certNo": "RMY-AD-21-22",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q6 e-tron",
+     "roomKm": 358,
+     "lowKm": 293,
+     "label": {
+      "min": 358,
+      "max": 358,
+      "year": "2026",
+      "names": [
+       "Q6 e-tron"
+      ]
+     },
+     "roomCityKm": 389,
+     "roomHwyKm": 321,
+     "lowCityKm": 286,
+     "lowHwyKm": 300,
+     "certDate": "2026-01-20",
+     "certNo": "TMY-AD-11-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q6 e-tron performance",
+     "roomKm": 436,
+     "lowKm": 353,
+     "label": {
+      "min": 436,
+      "max": 436,
+      "year": "2026",
+      "names": [
+       "Q6 e-tron performance"
+      ]
+     },
+     "roomCityKm": 461,
+     "roomHwyKm": 406,
+     "lowCityKm": 331,
+     "lowHwyKm": 379,
+     "certDate": "2026-01-08",
+     "certNo": "TMY-AD-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q6 e-tron performance range",
+     "roomKm": 507,
+     "lowKm": 331,
+     "label": {
+      "min": 507,
+      "max": 507,
+      "year": "2025",
+      "names": [
+       "Q6 e-tron performance range"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 459,
+     "lowCityKm": 294,
+     "lowHwyKm": 378,
+     "certDate": "2024-12-20",
+     "certNo": "RMY-AD-21-26",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Q6 e-tron quattro",
+     "roomKm": 400,
+     "lowKm": 300,
+     "label": {
+      "min": 400,
+      "max": 400,
+      "year": "2025",
+      "names": [
+       "Q6 e-tron quattro"
+      ]
+     },
+     "roomCityKm": 441,
+     "roomHwyKm": 350,
+     "lowCityKm": 269,
+     "lowHwyKm": 338,
+     "certDate": "2024-08-27",
+     "certNo": "RMY-AD-21-8",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "genesis-g80e",
+   "name": "제네시스 G80 전동화",
+   "segment": "대형 세단",
+   "group": "세단",
+   "origin": "국산",
+   "price": {
+    "min": 79240000,
+    "max": 86300000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "G80 Electrified",
+     "roomKm": 489,
+     "lowKm": 380,
+     "label": {
+      "min": 427,
+      "max": 427,
+      "year": "2023",
+      "names": [
+       "G80 Electrified 24MY"
+      ]
+     },
+     "roomCityKm": 507,
+     "roomHwyKm": 468,
+     "lowCityKm": 345,
+     "lowHwyKm": 422,
+     "certDate": "2024-07-19",
+     "certNo": "RMY-HD-21-21",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "genesis-gv60",
+   "name": "제네시스 GV60",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "국산",
+   "price": {
+    "min": 58610000,
+    "max": 76690000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "GV60 4WD 19인치",
+     "roomKm": 445,
+     "lowKm": 382,
+     "label": {
+      "min": 437,
+      "max": 437,
+      "year": "2025",
+      "names": [
+       "GV60(JW FL) 4WD 19인치"
+      ]
+     },
+     "roomCityKm": 476,
+     "roomHwyKm": 407,
+     "lowCityKm": 363,
+     "lowHwyKm": 406,
+     "certDate": "2025-01-13",
+     "certNo": "SMY-HD-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "GV60 4WD 20인치",
+     "roomKm": 424,
+     "lowKm": 366,
+     "label": {
+      "min": 415,
+      "max": 415,
+      "year": "2025",
+      "names": [
+       "GV60(JW FL) 4WD 20인치"
+      ]
+     },
+     "roomCityKm": 453,
+     "roomHwyKm": 389,
+     "lowCityKm": 351,
+     "lowHwyKm": 384,
+     "certDate": "2025-01-13",
+     "certNo": "SMY-HD-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "GV60 4WD 무선충전",
+     "roomKm": 365,
+     "lowKm": 348,
+     "label": null,
+     "roomCityKm": 387,
+     "roomHwyKm": 338,
+     "lowCityKm": 348,
+     "lowHwyKm": 349,
+     "certDate": "2021-10-05",
+     "certNo": "MMY-HD-21-46",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "GV60 RWD 19인치",
+     "roomKm": 491,
+     "lowKm": 401,
+     "label": {
+      "min": 481,
+      "max": 481,
+      "year": "2025",
+      "names": [
+       "GV60(JW FL) RWD 19인치"
+      ]
+     },
+     "roomCityKm": 531,
+     "roomHwyKm": 441,
+     "lowCityKm": 383,
+     "lowHwyKm": 423,
+     "certDate": "2025-01-10",
+     "certNo": "SMY-HD-21-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "GV60 마그마",
+     "roomKm": 346,
+     "lowKm": 285,
+     "label": {
+      "min": 346,
+      "max": 346,
+      "year": "2026",
+      "names": [
+       "GV60 (JW FL) 마그마 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 367,
+     "roomHwyKm": 321,
+     "lowCityKm": 273,
+     "lowHwyKm": 299,
+     "certDate": "2025-12-16",
+     "certNo": "SMY-HD-11-53",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "GV60 성능형 4WD 21인치",
+     "roomKm": 385,
+     "lowKm": 351,
+     "label": {
+      "min": 382,
+      "max": 382,
+      "year": "2025",
+      "names": [
+       "GV60(JW FL) 성능형 4WD 21인치"
+      ]
+     },
+     "roomCityKm": 414,
+     "roomHwyKm": 350,
+     "lowCityKm": 339,
+     "lowHwyKm": 366,
+     "certDate": "2025-01-13",
+     "certNo": "SMY-HD-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "GV60 성능형 4WD 무선충전",
+     "roomKm": 356,
+     "lowKm": 306,
+     "label": null,
+     "roomCityKm": 378,
+     "roomHwyKm": 328,
+     "lowCityKm": 292,
+     "lowHwyKm": 323,
+     "certDate": "2021-10-05",
+     "certNo": "MMY-HD-21-47",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    }
+   ]
+  },
+  {
+   "key": "genesis-gv70e",
+   "name": "제네시스 GV70 전동화",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "국산",
+   "price": {
+    "min": 69870000,
+    "max": 73960000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "GV70 Electrified 19인치",
+     "roomKm": 423,
+     "lowKm": 371,
+     "label": {
+      "min": 400,
+      "max": 400,
+      "year": "2022",
+      "names": [
+       "GV70 Electrified 19인치"
+      ]
+     },
+     "roomCityKm": 448,
+     "roomHwyKm": 393,
+     "lowCityKm": 347,
+     "lowHwyKm": 400,
+     "certDate": "2024-09-12",
+     "certNo": "RMY-HD-21-28",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "GV70 Electrified 20인치",
+     "roomKm": 405,
+     "lowKm": 322,
+     "label": {
+      "min": 373,
+      "max": 373,
+      "year": "2022",
+      "names": [
+       "GV70 Electrified 20인치"
+      ]
+     },
+     "roomCityKm": 432,
+     "roomHwyKm": 372,
+     "lowCityKm": 303,
+     "lowHwyKm": 346,
+     "certDate": "2024-09-12",
+     "certNo": "RMY-HD-21-28",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "GV70 Electrified 무선충전",
+     "roomKm": 376,
+     "lowKm": 328,
+     "label": null,
+     "roomCityKm": 409,
+     "roomHwyKm": 335,
+     "lowCityKm": 320,
+     "lowHwyKm": 337,
+     "certDate": "2022-02-10",
+     "certNo": "MMY-HD-21-61",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    }
+   ]
+  },
+  {
+   "key": "zeekr-7x",
+   "name": "지커 7X",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "7X Long Range",
+     "roomKm": 483,
+     "lowKm": 411,
+     "label": {
+      "min": 483,
+      "max": 483,
+      "year": "2026",
+      "names": [
+       "7X Long Range"
+      ]
+     },
+     "roomCityKm": 504,
+     "roomHwyKm": 456,
+     "lowCityKm": 366,
+     "lowHwyKm": 466,
+     "certDate": "2026-05-28",
+     "certNo": "TMY-ZK-11-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "7X Performance",
+     "roomKm": 440,
+     "lowKm": 356,
+     "label": {
+      "min": 440,
+      "max": 440,
+      "year": "2026",
+      "names": [
+       "7X Performance"
+      ]
+     },
+     "roomCityKm": 453,
+     "roomHwyKm": 423,
+     "lowCityKm": 313,
+     "lowHwyKm": 408,
+     "certDate": "2026-05-28",
+     "certNo": "TMY-ZK-11-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "7X Standard",
+     "roomKm": 375,
+     "lowKm": 315,
+     "label": {
+      "min": 375,
+      "max": 375,
+      "year": "2026",
+      "names": [
+       "7X Standard"
+      ]
+     },
+     "roomCityKm": 391,
+     "roomHwyKm": 356,
+     "lowCityKm": 266,
+     "lowHwyKm": 375,
+     "certDate": "2026-05-28",
+     "certNo": "TMY-ZK-11-1",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "tesla-model-3",
+   "name": "테슬라 모델 3",
+   "segment": "중형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 48130000,
+    "max": 66980000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Model 3 Long Range",
+     "roomKm": 517,
+     "lowKm": 406,
+     "label": {
+      "min": 508,
+      "max": 508,
+      "year": "2025",
+      "names": [
+       "Model 3 Long Range"
+      ]
+     },
+     "roomCityKm": 538,
+     "roomHwyKm": 490,
+     "lowCityKm": 367,
+     "lowHwyKm": 454,
+     "certDate": "2025-08-06",
+     "certNo": "SMY-TK-21-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model 3 Performance",
+     "roomKm": 477,
+     "lowKm": 413,
+     "label": {
+      "min": 458,
+      "max": 458,
+      "year": "2026",
+      "names": [
+       "Model 3 Performance"
+      ]
+     },
+     "roomCityKm": 498,
+     "roomHwyKm": 451,
+     "lowCityKm": 389,
+     "lowHwyKm": 443,
+     "certDate": "2026-09-03",
+     "certNo": "TMY-TK-11-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model 3 Premium Long Range RWD",
+     "roomKm": 551,
+     "lowKm": 419,
+     "label": {
+      "min": 538,
+      "max": 538,
+      "year": "2026",
+      "names": [
+       "Model 3 Premium Long Range RWD"
+      ]
+     },
+     "roomCityKm": 588,
+     "roomHwyKm": 506,
+     "lowCityKm": 381,
+     "lowHwyKm": 465,
+     "certDate": "2025-12-05",
+     "certNo": "SMY-TK-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model 3 RWD",
+     "roomKm": 452,
+     "lowKm": 373,
+     "label": {
+      "min": 430,
+      "max": 430,
+      "year": "2026",
+      "names": [
+       "Model 3 RWD"
+      ]
+     },
+     "roomCityKm": 471,
+     "roomHwyKm": 429,
+     "lowCityKm": 348,
+     "lowHwyKm": 404,
+     "certDate": "2026-07-31",
+     "certNo": "TMY-TK-11-4",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "tesla-model-s",
+   "name": "테슬라 모델 S",
+   "segment": "대형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 114730000,
+    "max": 117850000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Model S AWD",
+     "roomKm": 555,
+     "lowKm": 411,
+     "label": {
+      "min": 555,
+      "max": 555,
+      "year": "2023",
+      "names": [
+       "Model S AWD"
+      ]
+     },
+     "roomCityKm": 578,
+     "roomHwyKm": 527,
+     "lowCityKm": 359,
+     "lowHwyKm": 475,
+     "certDate": "2023-04-17",
+     "certNo": "NMY-TK-21-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model S Plaid",
+     "roomKm": 476,
+     "lowKm": 367,
+     "label": {
+      "min": 474,
+      "max": 474,
+      "year": "2026",
+      "names": [
+       "Model S Plaid"
+      ]
+     },
+     "roomCityKm": 496,
+     "roomHwyKm": 452,
+     "lowCityKm": 323,
+     "lowHwyKm": 421,
+     "certDate": "2025-10-29",
+     "certNo": "NMY-TK-21-2",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "tesla-model-x",
+   "name": "테슬라 모델 X",
+   "segment": "대형 SUV",
+   "group": "대형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 89150000,
+    "max": 130390000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Model X",
+     "roomKm": 499,
+     "lowKm": 421,
+     "label": null,
+     "roomCityKm": 521,
+     "roomHwyKm": 472,
+     "lowCityKm": 381,
+     "lowHwyKm": 470,
+     "certDate": "2022-07-05",
+     "certNo": "NMY-TK-21-3",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "Model X AWD",
+     "roomKm": 478,
+     "lowKm": 357,
+     "label": {
+      "min": 478,
+      "max": 478,
+      "year": "2023",
+      "names": [
+       "Model X AWD"
+      ]
+     },
+     "roomCityKm": 493,
+     "roomHwyKm": 460,
+     "lowCityKm": 314,
+     "lowHwyKm": 411,
+     "certDate": "2023-04-17",
+     "certNo": "NMY-TK-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model X Plaid",
+     "roomKm": 439,
+     "lowKm": 320,
+     "label": {
+      "min": 439,
+      "max": 439,
+      "year": "2023",
+      "names": [
+       "Model X Plaid"
+      ]
+     },
+     "roomCityKm": 452,
+     "roomHwyKm": 423,
+     "lowCityKm": 278,
+     "lowHwyKm": 372,
+     "certDate": "2023-04-17",
+     "certNo": "NMY-TK-21-4",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "tesla-model-y",
+   "name": "테슬라 모델 Y",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": {
+    "min": 53030000,
+    "max": 76500000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Model Y Long Range",
+     "roomKm": 500,
+     "lowKm": 376,
+     "label": null,
+     "roomCityKm": 522,
+     "roomHwyKm": 474,
+     "lowCityKm": 333,
+     "lowHwyKm": 429,
+     "certDate": "2025-02-03",
+     "certNo": "SMY-TK-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model Y Performance",
+     "roomKm": 449,
+     "lowKm": 346,
+     "label": {
+      "min": 449,
+      "max": 449,
+      "year": "2024",
+      "names": [
+       "Model Y Performance"
+      ]
+     },
+     "roomCityKm": 469,
+     "roomHwyKm": 424,
+     "lowCityKm": 308,
+     "lowHwyKm": 392,
+     "certDate": "2024-03-12",
+     "certNo": "RMY-TK-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model Y Premium Long Range AWD",
+     "roomKm": 514,
+     "lowKm": 443,
+     "label": {
+      "min": 505,
+      "max": 505,
+      "year": "2026",
+      "names": [
+       "Model Y Premium Long Range AWD"
+      ]
+     },
+     "roomCityKm": 534,
+     "roomHwyKm": 489,
+     "lowCityKm": 412,
+     "lowHwyKm": 481,
+     "certDate": "2026-09-08",
+     "certNo": "TMY-TK-11-6",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model Y Premium RWD",
+     "roomKm": 400,
+     "lowKm": 302,
+     "label": {
+      "min": 400,
+      "max": 400,
+      "year": "2025",
+      "names": [
+       "Model Y Premium RWD"
+      ]
+     },
+     "roomCityKm": 414,
+     "roomHwyKm": 384,
+     "lowCityKm": 267,
+     "lowHwyKm": 344,
+     "certDate": "2025-02-03",
+     "certNo": "SMY-TK-21-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model Y RWD",
+     "roomKm": 356,
+     "lowKm": 277,
+     "label": null,
+     "roomCityKm": 373,
+     "roomHwyKm": 334,
+     "lowCityKm": 250,
+     "lowHwyKm": 310,
+     "certDate": "2024-03-12",
+     "certNo": "RMY-TK-21-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model Y Standard Range",
+     "roomKm": 349,
+     "lowKm": 279,
+     "label": null,
+     "roomCityKm": 365,
+     "roomHwyKm": 329,
+     "lowCityKm": 242,
+     "lowHwyKm": 325,
+     "certDate": "2021-03-31",
+     "certNo": "MMY-TK-21-3",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    }
+   ]
+  },
+  {
+   "key": "tesla-model-y-l",
+   "name": "테슬라 모델 Y L",
+   "segment": "중형 SUV(6인승)",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "Model Y L",
+     "roomKm": 553,
+     "lowKm": 454,
+     "label": {
+      "min": 543,
+      "max": 543,
+      "year": "2026",
+      "names": [
+       "Model Y L"
+      ]
+     },
+     "roomCityKm": 568,
+     "roomHwyKm": 535,
+     "lowCityKm": 423,
+     "lowHwyKm": 493,
+     "certDate": "2026-01-16",
+     "certNo": "TMY-TK-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Model Y L Premium AWD",
+     "roomKm": 560,
+     "lowKm": 478,
+     "label": {
+      "min": 543,
+      "max": 543,
+      "year": "2026",
+      "names": [
+       "Model Y L Premium AWD"
+      ]
+     },
+     "roomCityKm": 577,
+     "roomHwyKm": 539,
+     "lowCityKm": 442,
+     "lowHwyKm": 522,
+     "certDate": "2026-07-20",
+     "certNo": "TMY-TK-11-3",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "porsche-macan-ev",
+   "name": "포르쉐 마칸 EV",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": {
+    "min": 96990000,
+    "max": 136710000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "마칸",
+     "roomKm": 478,
+     "lowKm": 262,
+     "label": {
+      "min": 474,
+      "max": 474,
+      "year": "2025",
+      "names": [
+       "마칸"
+      ]
+     },
+     "roomCityKm": 524,
+     "roomHwyKm": 423,
+     "lowCityKm": 235,
+     "lowHwyKm": 294,
+     "certDate": "2024-10-31",
+     "certNo": "RMY-SG-21-19",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "마칸 4",
+     "roomKm": 450,
+     "lowKm": 369,
+     "label": {
+      "min": 450,
+      "max": 450,
+      "year": "2026",
+      "names": [
+       "마칸 4"
+      ]
+     },
+     "roomCityKm": 488,
+     "roomHwyKm": 404,
+     "lowCityKm": 364,
+     "lowHwyKm": 374,
+     "certDate": "2025-11-17",
+     "certNo": "SMY-SG-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "마칸 4S",
+     "roomKm": 461,
+     "lowKm": 389,
+     "label": {
+      "min": 461,
+      "max": 461,
+      "year": "2026",
+      "names": [
+       "마칸 4S"
+      ]
+     },
+     "roomCityKm": 501,
+     "roomHwyKm": 413,
+     "lowCityKm": 386,
+     "lowHwyKm": 393,
+     "certDate": "2025-12-22",
+     "certNo": "SMY-SG-11-3",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "마칸 GTS",
+     "roomKm": 437,
+     "lowKm": 392,
+     "label": {
+      "min": 437,
+      "max": 437,
+      "year": "2026",
+      "names": [
+       "마칸 GTS"
+      ]
+     },
+     "roomCityKm": 470,
+     "roomHwyKm": 397,
+     "lowCityKm": 390,
+     "lowHwyKm": 394,
+     "certDate": "2026-03-17",
+     "certNo": "TMY-SG-11-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "마칸 터보",
+     "roomKm": 440,
+     "lowKm": 372,
+     "label": {
+      "min": 440,
+      "max": 440,
+      "year": "2026",
+      "names": [
+       "마칸 터보"
+      ]
+     },
+     "roomCityKm": 474,
+     "roomHwyKm": 398,
+     "lowCityKm": 369,
+     "lowHwyKm": 376,
+     "certDate": "2025-11-17",
+     "certNo": "SMY-SG-11-2",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "porsche-taycan",
+   "name": "포르쉐 타이칸",
+   "segment": "스포츠 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 112180000,
+    "max": 213660000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "타이칸",
+     "roomKm": 471,
+     "lowKm": 307,
+     "label": {
+      "min": 458,
+      "max": 458,
+      "year": "2024",
+      "names": [
+       "타이칸"
+      ]
+     },
+     "roomCityKm": 483,
+     "roomHwyKm": 458,
+     "lowCityKm": 254,
+     "lowHwyKm": 371,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-6",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 (5인승)",
+     "roomKm": 471,
+     "lowKm": 307,
+     "label": {
+      "min": 458,
+      "max": 458,
+      "year": "2024",
+      "names": [
+       "타이칸 (5인승)"
+      ]
+     },
+     "roomCityKm": 483,
+     "roomHwyKm": 458,
+     "lowCityKm": 254,
+     "lowHwyKm": 371,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-6",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 (High)",
+     "roomKm": 515,
+     "lowKm": 354,
+     "label": {
+      "min": 500,
+      "max": 500,
+      "year": "2024",
+      "names": [
+       "타이칸 (High)"
+      ]
+     },
+     "roomCityKm": 520,
+     "roomHwyKm": 509,
+     "lowCityKm": 294,
+     "lowHwyKm": 428,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-7",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 (High, 5인승)",
+     "roomKm": 515,
+     "lowKm": 354,
+     "label": {
+      "min": 500,
+      "max": 500,
+      "year": "2024",
+      "names": [
+       "타이칸 (High, 5인승)"
+      ]
+     },
+     "roomCityKm": 520,
+     "roomHwyKm": 509,
+     "lowCityKm": 294,
+     "lowHwyKm": 428,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-7",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 4 (5인승)",
+     "roomKm": 427,
+     "lowKm": 294,
+     "label": {
+      "min": 422,
+      "max": 422,
+      "year": "2025",
+      "names": [
+       "타이칸 4 (5인승)"
+      ]
+     },
+     "roomCityKm": 430,
+     "roomHwyKm": 422,
+     "lowCityKm": 243,
+     "lowHwyKm": 357,
+     "certDate": "2024-11-27",
+     "certNo": "RMY-SG-21-23",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 4 (High, 5인승)",
+     "roomKm": 494,
+     "lowKm": 361,
+     "label": {
+      "min": 483,
+      "max": 483,
+      "year": "2026",
+      "names": [
+       "타이칸 4 (High, 5인승)"
+      ]
+     },
+     "roomCityKm": 496,
+     "roomHwyKm": 492,
+     "lowCityKm": 303,
+     "lowHwyKm": 431,
+     "certDate": "2024-11-27",
+     "certNo": "RMY-SG-21-24",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 4S",
+     "roomKm": 278,
+     "lowKm": 179,
+     "label": null,
+     "roomCityKm": 280,
+     "roomHwyKm": 275,
+     "lowCityKm": 142,
+     "lowHwyKm": 223,
+     "certDate": "2021-12-08",
+     "certNo": "MMY-SG-21-17",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "타이칸 4S (5인승)",
+     "roomKm": 278,
+     "lowKm": 179,
+     "label": null,
+     "roomCityKm": 280,
+     "roomHwyKm": 275,
+     "lowCityKm": 142,
+     "lowHwyKm": 223,
+     "certDate": "2021-12-08",
+     "certNo": "MMY-SG-21-17",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "타이칸 4S (High)",
+     "roomKm": 491,
+     "lowKm": 352,
+     "label": {
+      "min": 477,
+      "max": 477,
+      "year": "2024",
+      "names": [
+       "타이칸 4S (High)"
+      ]
+     },
+     "roomCityKm": 494,
+     "roomHwyKm": 488,
+     "lowCityKm": 300,
+     "lowHwyKm": 415,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-8",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 4S (High, 5인승)",
+     "roomKm": 491,
+     "lowKm": 352,
+     "label": {
+      "min": 492,
+      "max": 492,
+      "year": "2026",
+      "names": [
+       "타이칸 4S (High, 5인승)"
+      ]
+     },
+     "roomCityKm": 494,
+     "roomHwyKm": 488,
+     "lowCityKm": 300,
+     "lowHwyKm": 415,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-8",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 GTS",
+     "roomKm": 338,
+     "lowKm": 207,
+     "label": null,
+     "roomCityKm": 344,
+     "roomHwyKm": 329,
+     "lowCityKm": 167,
+     "lowHwyKm": 256,
+     "certDate": "2022-06-15",
+     "certNo": "NMY-SG-21-8",
+     "current": false,
+     "oldReason": "이전 버전(2022년 이전 인증)"
+    },
+    {
+     "name": "타이칸 GTS (5인승)",
+     "roomKm": 430,
+     "lowKm": 324,
+     "label": {
+      "min": 425,
+      "max": 425,
+      "year": "2025",
+      "names": [
+       "타이칸 GTS (5인승)"
+      ]
+     },
+     "roomCityKm": 433,
+     "roomHwyKm": 425,
+     "lowCityKm": 280,
+     "lowHwyKm": 379,
+     "certDate": "2024-12-10",
+     "certNo": "RMY-SG-21-25",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 터보",
+     "roomKm": 441,
+     "lowKm": 333,
+     "label": {
+      "min": 430,
+      "max": 430,
+      "year": "2024",
+      "names": [
+       "타이칸 터보"
+      ]
+     },
+     "roomCityKm": 445,
+     "roomHwyKm": 435,
+     "lowCityKm": 280,
+     "lowHwyKm": 399,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 터보 (5인승)",
+     "roomKm": 441,
+     "lowKm": 333,
+     "label": {
+      "min": 430,
+      "max": 430,
+      "year": "2024",
+      "names": [
+       "타이칸 터보 (5인승)"
+      ]
+     },
+     "roomCityKm": 445,
+     "roomHwyKm": 435,
+     "lowCityKm": 280,
+     "lowHwyKm": 399,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 터보 GT",
+     "roomKm": 423,
+     "lowKm": 320,
+     "label": {
+      "min": 419,
+      "max": 419,
+      "year": "2025",
+      "names": [
+       "타이칸 터보 GT"
+      ]
+     },
+     "roomCityKm": 444,
+     "roomHwyKm": 397,
+     "lowCityKm": 281,
+     "lowHwyKm": 366,
+     "certDate": "2024-11-15",
+     "certNo": "RMY-SG-21-21",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 터보 GT 바이작 패키지",
+     "roomKm": 439,
+     "lowKm": 358,
+     "label": {
+      "min": 426,
+      "max": 426,
+      "year": "2024",
+      "names": [
+       "타이칸 터보 GT 바이작 패키지"
+      ]
+     },
+     "roomCityKm": 467,
+     "roomHwyKm": 404,
+     "lowCityKm": 325,
+     "lowHwyKm": 398,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-11",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 터보 S",
+     "roomKm": 438,
+     "lowKm": 340,
+     "label": {
+      "min": 425,
+      "max": 425,
+      "year": "2024",
+      "names": [
+       "타이칸 터보 S"
+      ]
+     },
+     "roomCityKm": 441,
+     "roomHwyKm": 435,
+     "lowCityKm": 294,
+     "lowHwyKm": 396,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "타이칸 터보 S (5인승)",
+     "roomKm": 438,
+     "lowKm": 340,
+     "label": {
+      "min": 425,
+      "max": 425,
+      "year": "2024",
+      "names": [
+       "타이칸 터보 S (5인승)"
+      ]
+     },
+     "roomCityKm": 441,
+     "roomHwyKm": 435,
+     "lowCityKm": 294,
+     "lowHwyKm": 396,
+     "certDate": "2024-09-09",
+     "certNo": "RMY-SG-21-4",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "vw-id4",
+   "name": "폭스바겐 ID.4",
+   "segment": "준중형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": {
+    "min": 48550000,
+    "max": 48550000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "ID.4 Pro",
+     "roomKm": 446,
+     "lowKm": 348,
+     "label": {
+      "min": 424,
+      "max": 424,
+      "year": "2024",
+      "names": [
+       "ID.4 Pro"
+      ]
+     },
+     "roomCityKm": 481,
+     "roomHwyKm": 403,
+     "lowCityKm": 335,
+     "lowHwyKm": 364,
+     "certDate": "2026-12-01",
+     "certNo": "TMY-AD-11-8",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "vw-id5",
+   "name": "폭스바겐 ID.5",
+   "segment": "준중형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "수입",
+   "price": null,
+   "trims": [
+    {
+     "name": "ID.5 Pro",
+     "roomKm": 442,
+     "lowKm": 366,
+     "label": {
+      "min": 451,
+      "max": 451,
+      "year": "2026",
+      "names": [
+       "ID.5 Pro"
+      ]
+     },
+     "roomCityKm": 470,
+     "roomHwyKm": 408,
+     "lowCityKm": 334,
+     "lowHwyKm": 404,
+     "certDate": "2026-12-01",
+     "certNo": "TMY-AD-11-7",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "polestar-2",
+   "name": "폴스타 2",
+   "segment": "중형 세단",
+   "group": "세단",
+   "origin": "수입",
+   "price": {
+    "min": 42370000,
+    "max": 49570000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Polestar 2 Long Range Dual Motor",
+     "roomKm": 379,
+     "lowKm": 286,
+     "label": {
+      "min": 379,
+      "max": 379,
+      "year": "2023",
+      "names": [
+       "Polestar 2 Long Range Dual Motor"
+      ]
+     },
+     "roomCityKm": 399,
+     "roomHwyKm": 355,
+     "lowCityKm": 255,
+     "lowHwyKm": 325,
+     "certDate": "2023-06-15",
+     "certNo": "PMY-PS-21-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Polestar 2 Long Range Single Motor",
+     "roomKm": 449,
+     "lowKm": 332,
+     "label": {
+      "min": 449,
+      "max": 449,
+      "year": "2023",
+      "names": [
+       "Polestar 2 Long Range Single Motor"
+      ]
+     },
+     "roomCityKm": 483,
+     "roomHwyKm": 406,
+     "lowCityKm": 296,
+     "lowHwyKm": 375,
+     "certDate": "2023-06-15",
+     "certNo": "PMY-PS-21-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Polestar 2 Standard Range Single Motor",
+     "roomKm": 409,
+     "lowKm": 298,
+     "label": {
+      "min": 409,
+      "max": 409,
+      "year": "2024",
+      "names": [
+       "Polestar 2 Standard Range Single Motor"
+      ]
+     },
+     "roomCityKm": 446,
+     "roomHwyKm": 364,
+     "lowCityKm": 267,
+     "lowHwyKm": 336,
+     "certDate": "2023-10-13",
+     "certNo": "PMY-PS-21-3",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "polestar-4",
+   "name": "폴스타 4",
+   "segment": "중형 SUV",
+   "group": "중형 SUV·CUV",
+   "origin": "수입",
+   "price": {
+    "min": 54840000,
+    "max": 72690000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "Polestar 4 Coupe Dual Motor",
+     "roomKm": 481,
+     "lowKm": 402,
+     "label": {
+      "min": 481,
+      "max": 481,
+      "year": "2026",
+      "names": [
+       "Polestar 4 Coupe Dual Motor"
+      ]
+     },
+     "roomCityKm": 501,
+     "roomHwyKm": 456,
+     "lowCityKm": 377,
+     "lowHwyKm": 434,
+     "certDate": "2026-10-21",
+     "certNo": "TMY-PS-11-5",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Polestar 4 Coupe Performance",
+     "roomKm": 430,
+     "lowKm": 359,
+     "label": {
+      "min": 430,
+      "max": 430,
+      "year": "2026",
+      "names": [
+       "Polestar 4 Coupe Performance"
+      ]
+     },
+     "roomCityKm": 449,
+     "roomHwyKm": 408,
+     "lowCityKm": 333,
+     "lowHwyKm": 390,
+     "certDate": "2026-10-21",
+     "certNo": "TMY-PS-11-6",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Polestar 4 Coupe Rear Motor",
+     "roomKm": 511,
+     "lowKm": 427,
+     "label": {
+      "min": 511,
+      "max": 511,
+      "year": "2026",
+      "names": [
+       "Polestar 4 Coupe Rear Motor"
+      ]
+     },
+     "roomCityKm": 535,
+     "roomHwyKm": 482,
+     "lowCityKm": 403,
+     "lowHwyKm": 457,
+     "certDate": "2026-10-21",
+     "certNo": "TMY-PS-11-4",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Polestar 4 Long Range Dual Motor",
+     "roomKm": 395,
+     "lowKm": 371,
+     "label": null,
+     "roomCityKm": 401,
+     "roomHwyKm": 389,
+     "lowCityKm": 343,
+     "lowHwyKm": 405,
+     "certDate": "2025-08-11",
+     "certNo": "RMY-PS-21-2",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Polestar 4 Long Range Dual Motor 20 21인치",
+     "roomKm": 455,
+     "lowKm": 402,
+     "label": null,
+     "roomCityKm": 464,
+     "roomHwyKm": 443,
+     "lowCityKm": 371,
+     "lowHwyKm": 440,
+     "certDate": "2025-08-11",
+     "certNo": "SMY-PS-21-1",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "Polestar 4 Long Range Single Motor",
+     "roomKm": 511,
+     "lowKm": 431,
+     "label": null,
+     "roomCityKm": 530,
+     "roomHwyKm": 488,
+     "lowCityKm": 402,
+     "lowHwyKm": 466,
+     "certDate": "2025-08-11",
+     "certNo": "RMY-PS-21-1",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "hyundai-ioniq5",
+   "name": "현대 아이오닉 5",
+   "segment": "중형 CUV",
+   "group": "중형 SUV·CUV",
+   "origin": "국산",
+   "price": {
+    "min": 35750000,
+    "max": 58840000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "아이오닉5 N-line AWD",
+     "roomKm": 411,
+     "lowKm": 343,
+     "label": {
+      "min": 411,
+      "max": 411,
+      "year": "2024",
+      "names": [
+       "아이오닉5 N-line AWD"
+      ]
+     },
+     "roomCityKm": 447,
+     "roomHwyKm": 367,
+     "lowCityKm": 332,
+     "lowHwyKm": 357,
+     "certDate": "2024-04-08",
+     "certNo": "RMY-HD-21-11",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉5 N-line RWD",
+     "roomKm": 448,
+     "lowKm": 354,
+     "label": {
+      "min": 441,
+      "max": 441,
+      "year": "2024",
+      "names": [
+       "아이오닉5 N-line RWD"
+      ]
+     },
+     "roomCityKm": 495,
+     "roomHwyKm": 392,
+     "lowCityKm": 344,
+     "lowHwyKm": 367,
+     "certDate": "2024-04-08",
+     "certNo": "RMY-HD-21-10",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉5 기본형 4WD 19인치",
+     "roomKm": 319,
+     "lowKm": 280,
+     "label": null,
+     "roomCityKm": 353,
+     "roomHwyKm": 278,
+     "lowCityKm": 276,
+     "lowHwyKm": 284,
+     "certDate": "2021-04-06",
+     "certNo": "MMY-HD-21-29",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 기본형 RWD 19인치",
+     "roomKm": 342,
+     "lowKm": 292,
+     "label": null,
+     "roomCityKm": 381,
+     "roomHwyKm": 295,
+     "lowCityKm": 295,
+     "lowHwyKm": 288,
+     "certDate": "2021-04-06",
+     "certNo": "MMY-HD-21-30",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 기본형 RWD 개조차",
+     "roomKm": 368,
+     "lowKm": 297,
+     "label": {
+      "min": 368,
+      "max": 368,
+      "year": "2024",
+      "names": [
+       "아이오닉5 개조 기본형 RWD"
+      ]
+     },
+     "roomCityKm": 405,
+     "roomHwyKm": 322,
+     "lowCityKm": 288,
+     "lowHwyKm": 309,
+     "certDate": "2024-07-15",
+     "certNo": "RMY-HD-21-20",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉5 항속형 4WD 19인치",
+     "roomKm": 390,
+     "lowKm": 340,
+     "label": null,
+     "roomCityKm": 430,
+     "roomHwyKm": 340,
+     "lowCityKm": 342,
+     "lowHwyKm": 338,
+     "certDate": "2021-03-30",
+     "certNo": "MMY-HD-21-22",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 4WD 19인치(77.4kWh)",
+     "roomKm": 418,
+     "lowKm": 386,
+     "label": null,
+     "roomCityKm": 465,
+     "roomHwyKm": 362,
+     "lowCityKm": 383,
+     "lowHwyKm": 390,
+     "certDate": "2022-02-11",
+     "certNo": "NMY-HD-21-6",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 4WD 20인치",
+     "roomKm": 370,
+     "lowKm": 344,
+     "label": null,
+     "roomCityKm": 406,
+     "roomHwyKm": 326,
+     "lowCityKm": 348,
+     "lowHwyKm": 339,
+     "certDate": "2021-03-30",
+     "certNo": "MMY-HD-21-22",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 4WD 20인치(77.4kWh)",
+     "roomKm": 397,
+     "lowKm": 342,
+     "label": null,
+     "roomCityKm": 440,
+     "roomHwyKm": 343,
+     "lowCityKm": 339,
+     "lowHwyKm": 346,
+     "certDate": "2022-02-11",
+     "certNo": "NMY-HD-21-6",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 AWD 개조차 19인치",
+     "roomKm": 467,
+     "lowKm": 379,
+     "label": {
+      "min": 451,
+      "max": 451,
+      "year": "2024",
+      "names": [
+       "아이오닉5 개조 항속형 AWD 19인치"
+      ]
+     },
+     "roomCityKm": 505,
+     "roomHwyKm": 421,
+     "lowCityKm": 363,
+     "lowHwyKm": 399,
+     "certDate": "2024-04-08",
+     "certNo": "RMY-HD-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉5 항속형 AWD 개조차 20인치",
+     "roomKm": 434,
+     "lowKm": 368,
+     "label": {
+      "min": 425,
+      "max": 425,
+      "year": "2024",
+      "names": [
+       "아이오닉5 개조 항속형 AWD 20인치"
+      ]
+     },
+     "roomCityKm": 471,
+     "roomHwyKm": 388,
+     "lowCityKm": 355,
+     "lowHwyKm": 383,
+     "certDate": "2024-04-08",
+     "certNo": "RMY-HD-21-9",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉5 항속형 RWD 19인치",
+     "roomKm": 429,
+     "lowKm": 364,
+     "label": null,
+     "roomCityKm": 481,
+     "roomHwyKm": 365,
+     "lowCityKm": 366,
+     "lowHwyKm": 362,
+     "certDate": "2021-03-04",
+     "certNo": "MMY-HD-21-10",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 RWD 19인치 빌트인캠",
+     "roomKm": 423,
+     "lowKm": 345,
+     "label": null,
+     "roomCityKm": 471,
+     "roomHwyKm": 364,
+     "lowCityKm": 337,
+     "lowHwyKm": 354,
+     "certDate": "2021-03-04",
+     "certNo": "MMY-HD-21-10",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 RWD 19인치 빌트인캠(77.4kWh)",
+     "roomKm": 469,
+     "lowKm": 389,
+     "label": null,
+     "roomCityKm": 520,
+     "roomHwyKm": 407,
+     "lowCityKm": 383,
+     "lowHwyKm": 396,
+     "certDate": "2022-02-11",
+     "certNo": "NMY-HD-21-5",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 RWD 19인치(77.4kWh)",
+     "roomKm": 470,
+     "lowKm": 399,
+     "label": null,
+     "roomCityKm": 522,
+     "roomHwyKm": 405,
+     "lowCityKm": 403,
+     "lowHwyKm": 394,
+     "certDate": "2022-02-11",
+     "certNo": "NMY-HD-21-5",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 RWD 20인치",
+     "roomKm": 405,
+     "lowKm": 354,
+     "label": null,
+     "roomCityKm": 452,
+     "roomHwyKm": 348,
+     "lowCityKm": 352,
+     "lowHwyKm": 357,
+     "certDate": "2021-03-04",
+     "certNo": "MMY-HD-21-10",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 RWD 20인치(77.4kWh)",
+     "roomKm": 423,
+     "lowKm": 362,
+     "label": null,
+     "roomCityKm": 464,
+     "roomHwyKm": 373,
+     "lowCityKm": 357,
+     "lowHwyKm": 368,
+     "certDate": "2022-02-11",
+     "certNo": "NMY-HD-21-5",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉5 항속형 RWD 개조차",
+     "roomKm": 462,
+     "lowKm": 369,
+     "label": {
+      "min": 453,
+      "max": 485,
+      "year": "2024",
+      "names": [
+       "아이오닉5 개조 항속형 RWD 19인치(C)",
+       "아이오닉5 개조 항속형 RWD 19인치(nC)",
+       "아이오닉5 개조 항속형 RWD 20인치"
+      ]
+     },
+     "roomCityKm": 502,
+     "roomHwyKm": 414,
+     "lowCityKm": 355,
+     "lowHwyKm": 387,
+     "certDate": "2024-02-29",
+     "certNo": "RMY-HD-21-3",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "hyundai-ioniq6",
+   "name": "현대 아이오닉 6",
+   "segment": "중형 세단",
+   "group": "세단",
+   "origin": "국산",
+   "price": {
+    "min": 40560000,
+    "max": 56980000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "아이오닉6 FL 기본형 2WD 18인치",
+     "roomKm": 442,
+     "lowKm": 387,
+     "label": {
+      "min": 437,
+      "max": 437,
+      "year": "2025",
+      "names": [
+       "아이오닉6 (CE1) FL 기본형 2WD 18인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 476,
+     "roomHwyKm": 402,
+     "lowCityKm": 375,
+     "lowHwyKm": 402,
+     "certDate": "2025-06-04",
+     "certNo": "SMY-HD-21-27",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉6 FL 항속형 2WD 18인치",
+     "roomKm": 568,
+     "lowKm": 453,
+     "label": {
+      "min": 562,
+      "max": 562,
+      "year": "2025",
+      "names": [
+       "아이오닉6 (CE1) FL 항속형 2WD 18인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 609,
+     "roomHwyKm": 517,
+     "lowCityKm": 429,
+     "lowHwyKm": 482,
+     "certDate": "2025-06-04",
+     "certNo": "SMY-HD-21-28",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉6 FL 항속형 2WD 20인치",
+     "roomKm": 488,
+     "lowKm": 438,
+     "label": {
+      "min": 482,
+      "max": 482,
+      "year": "2025",
+      "names": [
+       "아이오닉6 (CE1) FL 항속형 2WD 20인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 529,
+     "roomHwyKm": 439,
+     "lowCityKm": 433,
+     "lowHwyKm": 444,
+     "certDate": "2025-06-04",
+     "certNo": "SMY-HD-21-28",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉6 FL 항속형 2WD 20인치 N-Line",
+     "roomKm": 475,
+     "lowKm": 432,
+     "label": {
+      "min": 470,
+      "max": 470,
+      "year": "2025",
+      "names": [
+       "아이오닉6 (CE1) N-Line FL 항속형 2WD 20인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 510,
+     "roomHwyKm": 431,
+     "lowCityKm": 424,
+     "lowHwyKm": 442,
+     "certDate": "2025-06-04",
+     "certNo": "SMY-HD-21-28",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉6 FL 항속형 AWD 18인치",
+     "roomKm": 549,
+     "lowKm": 453,
+     "label": {
+      "min": 533,
+      "max": 533,
+      "year": "2025",
+      "names": [
+       "아이오닉6 (CE1) FL 항속형 AWD 18인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 583,
+     "roomHwyKm": 508,
+     "lowCityKm": 434,
+     "lowHwyKm": 476,
+     "certDate": "2025-06-04",
+     "certNo": "SMY-HD-21-29",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉6 FL 항속형 AWD 20인치",
+     "roomKm": 448,
+     "lowKm": 388,
+     "label": {
+      "min": 440,
+      "max": 440,
+      "year": "2025",
+      "names": [
+       "아이오닉6 (CE1) FL 항속형 AWD 20인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 473,
+     "roomHwyKm": 418,
+     "lowCityKm": 373,
+     "lowHwyKm": 406,
+     "certDate": "2025-06-04",
+     "certNo": "SMY-HD-21-29",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉6 FL 항속형 AWD 20인치 N-Line",
+     "roomKm": 431,
+     "lowKm": 382,
+     "label": {
+      "min": 428,
+      "max": 428,
+      "year": "2025",
+      "names": [
+       "아이오닉6 (CE1) N-Line FL 항속형 AWD 20인치 빌트인캠 통합"
+      ]
+     },
+     "roomCityKm": 454,
+     "roomHwyKm": 402,
+     "lowCityKm": 367,
+     "lowHwyKm": 399,
+     "certDate": "2025-06-04",
+     "certNo": "SMY-HD-21-29",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉6 기본형 RWD 18인치",
+     "roomKm": 373,
+     "lowKm": 294,
+     "label": null,
+     "roomCityKm": 411,
+     "roomHwyKm": 327,
+     "lowCityKm": 281,
+     "lowHwyKm": 310,
+     "certDate": "2022-07-05",
+     "certNo": "NMY-HD-21-30",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉6 항속형 AWD 18인치",
+     "roomKm": 499,
+     "lowKm": 418,
+     "label": null,
+     "roomCityKm": 532,
+     "roomHwyKm": 459,
+     "lowCityKm": 396,
+     "lowHwyKm": 446,
+     "certDate": "2022-07-21",
+     "certNo": "NMY-HD-21-36",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉6 항속형 AWD 20인치",
+     "roomKm": 430,
+     "lowKm": 342,
+     "label": null,
+     "roomCityKm": 460,
+     "roomHwyKm": 393,
+     "lowCityKm": 328,
+     "lowHwyKm": 359,
+     "certDate": "2022-07-21",
+     "certNo": "NMY-HD-21-36",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉6 항속형 RWD 18인치",
+     "roomKm": 544,
+     "lowKm": 428,
+     "label": null,
+     "roomCityKm": 588,
+     "roomHwyKm": 491,
+     "lowCityKm": 402,
+     "lowHwyKm": 459,
+     "certDate": "2022-07-21",
+     "certNo": "NMY-HD-21-37",
+     "current": false,
+     "oldReason": "부분변경 전"
+    },
+    {
+     "name": "아이오닉6 항속형 RWD 20인치",
+     "roomKm": 453,
+     "lowKm": 386,
+     "label": null,
+     "roomCityKm": 495,
+     "roomHwyKm": 401,
+     "lowCityKm": 376,
+     "lowHwyKm": 398,
+     "certDate": "2022-07-21",
+     "certNo": "NMY-HD-21-37",
+     "current": false,
+     "oldReason": "부분변경 전"
+    }
+   ]
+  },
+  {
+   "key": "hyundai-ioniq9",
+   "name": "현대 아이오닉 9",
+   "segment": "대형 SUV",
+   "group": "대형 SUV",
+   "origin": "국산",
+   "price": {
+    "min": 62240000,
+    "max": 76080000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "아이오닉9 성능형 AWD 19인치 6인",
+     "roomKm": 503,
+     "lowKm": 420,
+     "label": {
+      "min": 501,
+      "max": 501,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 성능형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 451,
+     "lowCityKm": 401,
+     "lowHwyKm": 443,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-40",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 성능형 AWD 19인치 7인",
+     "roomKm": 503,
+     "lowKm": 420,
+     "label": {
+      "min": 501,
+      "max": 501,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 성능형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 451,
+     "lowCityKm": 401,
+     "lowHwyKm": 443,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-40",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 성능형 AWD 21인치 6인",
+     "roomKm": 503,
+     "lowKm": 420,
+     "label": {
+      "min": 501,
+      "max": 501,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 성능형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 451,
+     "lowCityKm": 401,
+     "lowHwyKm": 443,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-40",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 성능형 AWD 21인치 7인",
+     "roomKm": 503,
+     "lowKm": 420,
+     "label": {
+      "min": 501,
+      "max": 501,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 성능형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 451,
+     "lowCityKm": 401,
+     "lowHwyKm": 443,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-40",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 AWD 19인치 6인",
+     "roomKm": 504,
+     "lowKm": 403,
+     "label": {
+      "min": 503,
+      "max": 503,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 452,
+     "lowCityKm": 380,
+     "lowHwyKm": 431,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-41",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 AWD 19인치 7인",
+     "roomKm": 504,
+     "lowKm": 403,
+     "label": {
+      "min": 503,
+      "max": 503,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 452,
+     "lowCityKm": 380,
+     "lowHwyKm": 431,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-41",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 AWD 21인치 6인",
+     "roomKm": 504,
+     "lowKm": 403,
+     "label": {
+      "min": 503,
+      "max": 503,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 452,
+     "lowCityKm": 380,
+     "lowHwyKm": 431,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-41",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 AWD 21인치 7인",
+     "roomKm": 504,
+     "lowKm": 403,
+     "label": {
+      "min": 503,
+      "max": 503,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 AWD"
+      ]
+     },
+     "roomCityKm": 546,
+     "roomHwyKm": 452,
+     "lowCityKm": 380,
+     "lowHwyKm": 431,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-41",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 RWD 19인치 6인",
+     "roomKm": 542,
+     "lowKm": 409,
+     "label": {
+      "min": 532,
+      "max": 532,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 RWD 19인치"
+      ]
+     },
+     "roomCityKm": 588,
+     "roomHwyKm": 485,
+     "lowCityKm": 382,
+     "lowHwyKm": 443,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-42",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 RWD 19인치 7인",
+     "roomKm": 542,
+     "lowKm": 409,
+     "label": {
+      "min": 532,
+      "max": 532,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 RWD 19인치"
+      ]
+     },
+     "roomCityKm": 588,
+     "roomHwyKm": 485,
+     "lowCityKm": 382,
+     "lowHwyKm": 443,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-42",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 RWD 21인치 6인",
+     "roomKm": 525,
+     "lowKm": 402,
+     "label": {
+      "min": 511,
+      "max": 511,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 RWD 21인치"
+      ]
+     },
+     "roomCityKm": 567,
+     "roomHwyKm": 472,
+     "lowCityKm": 376,
+     "lowHwyKm": 433,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-42",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "아이오닉9 항속형 RWD 21인치 7인",
+     "roomKm": 525,
+     "lowKm": 402,
+     "label": {
+      "min": 511,
+      "max": 511,
+      "year": "2024",
+      "names": [
+       "아이오닉9(ME1) 항속형 RWD 21인치"
+      ]
+     },
+     "roomCityKm": 567,
+     "roomHwyKm": 472,
+     "lowCityKm": 376,
+     "lowHwyKm": 433,
+     "certDate": "2024-12-06",
+     "certNo": "RMY-HD-21-42",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "hyundai-casper-ev",
+   "name": "현대 캐스퍼 일렉트릭",
+   "segment": "경·소형 SUV",
+   "group": "경·소형",
+   "origin": "국산",
+   "price": {
+    "min": 25290000,
+    "max": 30970000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "캐스퍼 EV CROSS 17인치",
+     "roomKm": 287,
+     "lowKm": 244,
+     "label": {
+      "min": 285,
+      "max": 285,
+      "year": "2025",
+      "names": [
+       "캐스퍼(AX1) EV CROSS 17인치"
+      ]
+     },
+     "roomCityKm": 314,
+     "roomHwyKm": 255,
+     "lowCityKm": 236,
+     "lowHwyKm": 254,
+     "certDate": "2024-10-08",
+     "certNo": "RMY-HD-21-29",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "캐스퍼 EV CROSS 바스켓 루프랙 17인치",
+     "roomKm": 248,
+     "lowKm": 227,
+     "label": {
+      "min": 248,
+      "max": 248,
+      "year": "2025",
+      "names": [
+       "캐스퍼(AX1) EV CROSS 바스켓 루프랙 17인치"
+      ]
+     },
+     "roomCityKm": 274,
+     "roomHwyKm": 216,
+     "lowCityKm": 231,
+     "lowHwyKm": 223,
+     "certDate": "2024-10-08",
+     "certNo": "RMY-HD-21-29",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "캐스퍼 EV 기본형 15인치",
+     "roomKm": 281,
+     "lowKm": 231,
+     "label": {
+      "min": 278,
+      "max": 278,
+      "year": "2024",
+      "names": [
+       "캐스퍼(AX1) EV 기본형 15인치"
+      ]
+     },
+     "roomCityKm": 311,
+     "roomHwyKm": 245,
+     "lowCityKm": 225,
+     "lowHwyKm": 239,
+     "certDate": "2024-08-06",
+     "certNo": "RMY-HD-21-24",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "캐스퍼 EV 항속형 15인치",
+     "roomKm": 318,
+     "lowKm": 254,
+     "label": {
+      "min": 315,
+      "max": 315,
+      "year": "2024",
+      "names": [
+       "캐스퍼(AX1) EV 항속형 15인치"
+      ]
+     },
+     "roomCityKm": 351,
+     "roomHwyKm": 278,
+     "lowCityKm": 239,
+     "lowHwyKm": 272,
+     "certDate": "2024-06-19",
+     "certNo": "RMY-HD-21-19",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "캐스퍼 EV 항속형 17인치",
+     "roomKm": 295,
+     "lowKm": 245,
+     "label": {
+      "min": 295,
+      "max": 295,
+      "year": "2024",
+      "names": [
+       "캐스퍼(AX1) EV 항속형 17인치"
+      ]
+     },
+     "roomCityKm": 323,
+     "roomHwyKm": 262,
+     "lowCityKm": 236,
+     "lowHwyKm": 256,
+     "certDate": "2024-06-19",
+     "certNo": "RMY-HD-21-19",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  },
+  {
+   "key": "hyundai-kona-ev",
+   "name": "현대 코나 일렉트릭",
+   "segment": "소형 SUV",
+   "group": "소형·준중형 SUV",
+   "origin": "국산",
+   "price": {
+    "min": 21460000,
+    "max": 46190000,
+    "basis": "시가표준액 2026"
+   },
+   "trims": [
+    {
+     "name": "코나 일렉트릭(N-Line) 19인치",
+     "roomKm": 374,
+     "lowKm": 342,
+     "label": {
+      "min": 364,
+      "max": 364,
+      "year": "2024",
+      "names": [
+       "코나 일렉트릭(N-Line) 19인치"
+      ]
+     },
+     "roomCityKm": 404,
+     "roomHwyKm": 338,
+     "lowCityKm": 338,
+     "lowHwyKm": 347,
+     "certDate": "2023-12-21",
+     "certNo": "PMY-HD-21-11",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "코나 일렉트릭(기본형)",
+     "roomKm": 313,
+     "lowKm": 269,
+     "label": {
+      "min": 311,
+      "max": 311,
+      "year": "2024",
+      "names": [
+       "코나(SX2) 일렉트릭(기본형) 17인치"
+      ]
+     },
+     "roomCityKm": 346,
+     "roomHwyKm": 271,
+     "lowCityKm": 272,
+     "lowHwyKm": 267,
+     "certDate": "2023-04-27",
+     "certNo": "PMY-HD-21-12",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "코나 일렉트릭(항속형) 17인치",
+     "roomKm": 419,
+     "lowKm": 340,
+     "label": {
+      "min": 417,
+      "max": 417,
+      "year": "2023",
+      "names": [
+       "코나(SX2) 일렉트릭(항속형) 17인치"
+      ]
+     },
+     "roomCityKm": 458,
+     "roomHwyKm": 372,
+     "lowCityKm": 336,
+     "lowHwyKm": 345,
+     "certDate": "2023-12-21",
+     "certNo": "PMY-HD-21-11",
+     "current": true,
+     "oldReason": null
+    },
+    {
+     "name": "코나 일렉트릭(항속형) 19인치",
+     "roomKm": 371,
+     "lowKm": 307,
+     "label": {
+      "min": 368,
+      "max": 368,
+      "year": "2023",
+      "names": [
+       "코나(SX2) 일렉트릭(항속형) 19인치"
+      ]
+     },
+     "roomCityKm": 402,
+     "roomHwyKm": 334,
+     "lowCityKm": 297,
+     "lowHwyKm": 319,
+     "certDate": "2023-12-21",
+     "certNo": "PMY-HD-21-11",
+     "current": true,
+     "oldReason": null
+    }
+   ]
+  }
+ ],
+ "names": {
+  "A6 e-tron": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "audi-a6e",
+   "trims": [
+    "A6 e-tron"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "Audi Q4 e-tron": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "audi-q4",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "BRAND_ONLY"
+  },
+  "BMW i4": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "bmw-i4",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW i5": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "bmw-i5",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW i5 eDrive40": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "bmw-i5",
+   "trims": [
+    "BMW i5 eDrive40"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW i5 eDrive40 M 스포츠": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "bmw-i5",
+   "trims": [
+    "BMW i5 eDrive40"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW iX": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-13"
+   ],
+   "car": "bmw-ix",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW iX xDrive50": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "bmw-ix",
+   "trims": [
+    "BMW iX xDrive50"
+   ],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    606,
+    653,
+    700,
+    739
+   ]
+  },
+  "BMW iX xDrive50 SE": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "bmw-ix3",
+   "trims": [
+    "BMW iX3 50 xDrive SE"
+   ],
+   "notes": [
+    "AI_WRONG_MODEL"
+   ],
+   "verdict": "diff",
+   "memo": "원문 '상온 653·저온 606' = iX3 50 xDrive SE 인증값(오토뷰 KENCIS 인용 기사와 일치)"
+  },
+  "BMW iX1": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "car": "bmw-ix1",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW iX1 eDrive20": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "bmw-ix1",
+   "trims": [
+    "BMW iX1 eDrive20"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW iX3": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "bmw-ix3",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    629,
+    752,
+    805
+   ]
+  },
+  "BMW iX3 50 xDrive": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "bmw-ix3",
+   "trims": [
+    "BMW iX3 50 xDrive"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "BMW iX3 50 xDrive SE": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "bmw-ix3",
+   "trims": [
+    "BMW iX3 50 xDrive SE"
+   ],
+   "notes": [
+    "OVERSEAS_FIGURE"
+   ],
+   "verdict": "diff",
+   "memo": "'복합 629.5km' 공식값 아님(상온653·저온606 평균과 같음 — 추정)"
+  },
+  "BMW 뉴 iX3": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "bmw-ix3",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    435
+   ]
+  },
+  "BYD": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "BRAND_ONLY"
+  },
+  "BYD Dolphin": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "byd-dolphin",
+   "trims": [
+    "BYD DOLPHIN"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "BYD 씨라이언 7": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "byd-sealion7",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    500
+   ]
+  },
+  "BYD 씰": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "car": "byd-seal",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "BYD 아토 3": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "byd-atto3",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "BYD 아토 3 플러스": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "byd-atto3",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "Chevrolet Bolt": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "Citroën ë-C3": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "Dacia Spring": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "E-pit 충전소": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "EV3 롱레인지 에어": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "kia-ev3",
+   "trims": [
+    "EV3 항속형 2WD 17인치",
+    "EV3 항속형 2WD 19인치",
+    "EV3 항속형 4WD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "EV3 스탠다드": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "kia-ev3",
+   "trims": [
+    "EV3 기본형 2WD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "EV6 스탠다드": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "kia-ev6",
+   "trims": [
+    "EV6 기본형 2WD 개조차 19인치"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "F1렌트카": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "Fiat 500e": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "Genesis Electrified G80": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "genesis-g80e",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "Genesis GV60": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "genesis-gv60",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "KGM 무쏘EV": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kgm-musso-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "KGM 토레스 EVX": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kgm-torres-evx",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "KG모빌리티 토레스 EVX": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13"
+   ],
+   "car": "kgm-torres-evx",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "Kia EV3 Long Range": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ev3",
+   "trims": [
+    "EV3 항속형 2WD 17인치",
+    "EV3 항속형 2WD 19인치",
+    "EV3 항속형 4WD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "Kia EV4 Long Range": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-20"
+   ],
+   "car": "kia-ev4",
+   "trims": [
+    "EV4 항속형 2WD 17인치",
+    "EV4 항속형 2WD 19인치",
+    "EV4 항속형 2WD 19인치 GT-Line",
+    "EV4 항속형 4WD 19인치"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "Kia EV9": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ev9",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "MG4": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "MINI Cooper SE": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "car": "mini-cooper-se",
+   "trims": [
+    "MINI Cooper SE"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "Model 3 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "tesla-model-3",
+   "trims": [
+    "Model 3 Long Range"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "Porsche Taycan": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "porsche-taycan",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "Tesla": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "BRAND_ONLY"
+  },
+  "Tesla Model 3": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-3",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "Tesla Model 3 Premium Long Range RWD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-3",
+   "trims": [
+    "Model 3 Premium Long Range RWD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "Tesla Model Y Juniper": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "Tesla Model Y RWD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y RWD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "Volvo ES90": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06"
+   ],
+   "car": "volvo-es90",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "가디텍 농업용 전기 삼륜차": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "기아 EV2": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "기아 EV3": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ev3",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    307,
+    460
+   ]
+  },
+  "기아 EV3 롱레인지 17인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-20"
+   ],
+   "car": "kia-ev3",
+   "trims": [
+    "EV3 항속형 2WD 17인치"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 501km = EV3 항속형 2WD 17인치 공식값(표시연비)"
+  },
+  "기아 EV3 롱레인지 후륜구동 17인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "kia-ev3",
+   "trims": [
+    "EV3 항속형 2WD 17인치"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 510km = EV3 항속형 2WD 17인치 공식값(인증 상온)"
+  },
+  "기아 EV3 스탠다드 에어": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "kia-ev3",
+   "trims": [
+    "EV3 기본형 2WD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 EV4": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ev4",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 EV4 (롱레인지 에어)": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "kia-ev4",
+   "trims": [
+    "EV4 항속형 2WD 17인치",
+    "EV4 항속형 2WD 19인치",
+    "EV4 항속형 2WD 19인치 GT-Line",
+    "EV4 항속형 4WD 19인치"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 EV4 롱레인지 2WD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-20"
+   ],
+   "car": "kia-ev4",
+   "trims": [
+    "EV4 항속형 2WD 17인치",
+    "EV4 항속형 2WD 19인치",
+    "EV4 항속형 2WD 19인치 GT-Line"
+   ],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    491
+   ]
+  },
+  "기아 EV4 롱레인지 2WD·17인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-20"
+   ],
+   "car": "kia-ev4",
+   "trims": [
+    "EV4 항속형 2WD 17인치"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 EV5": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ev5",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    501,
+    600
+   ]
+  },
+  "기아 EV6": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ev6",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    440,
+    510,
+    524,
+    562
+   ]
+  },
+  "기아 EV6 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ev6",
+   "trims": [
+    "EV6 항속형 2WD 개조차 19인치",
+    "EV6 항속형 2WD 개조차 20인치",
+    "EV6 항속형 4WD 개조차 19인치",
+    "EV6 항속형 4WD 개조차 20인치"
+   ],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    500,
+    600
+   ]
+  },
+  "기아 EV6 롱레인지 2WD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06"
+   ],
+   "car": "kia-ev6",
+   "trims": [
+    "EV6 항속형 2WD 개조차 19인치",
+    "EV6 항속형 2WD 개조차 20인치"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 EV6 롱레인지 2WD 19인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "kia-ev6",
+   "trims": [
+    "EV6 항속형 2WD 개조차 19인치"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 EV9 롱레인지 2WD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "car": "kia-ev9",
+   "trims": [
+    "EV9 2WD 19인치 6인",
+    "EV9 2WD 19인치 7인",
+    "EV9 2WD 20인치 6인",
+    "EV9 2WD 20인치 7인"
+   ],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    429
+   ]
+  },
+  "기아 EV9 롱레인지 후륜구동 19인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-20"
+   ],
+   "car": "kia-ev9",
+   "trims": [
+    "EV9 2WD 19인치 6인",
+    "EV9 2WD 19인치 7인"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 니로 EV": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-niro-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "기아 더 뉴 EV6 롱레인지 2WD 19인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "kia-ev6",
+   "trims": [
+    "EV6 항속형 2WD 개조차 19인치"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 494km = EV6 항속형 2WD 개조차 19인치 공식값(표시연비)"
+  },
+  "기아 레이 EV": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "kia-ray-ev",
+   "trims": [
+    "레이 EV"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 205km = 레이 EV 공식값(표시연비)",
+   "diffCandidates": [
+    180,
+    200,
+    300
+   ]
+  },
+  "나노휠 포터-2000": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "나르고1500": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "닛산 리프": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "대풍 DE202AW": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "돌핀": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "byd-dolphin",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "든든카 사륜 전동스쿠터": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-20"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "로터스 엘레트라": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "lotus-eletre",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "루시드 에어": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-12-13"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "루시드 에어 그랜드 투어링": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "리비안 R1S": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "리비안 R1T": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "마세라티 그란투리스모 폴고레": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27"
+   ],
+   "car": "maserati-gt-folgore",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "메르세데스-벤츠 EQA 250": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "benz-eqa",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "메르세데스-벤츠 EQB": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-20"
+   ],
+   "car": "benz-eqb",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "메르세데스-벤츠 EQE": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "benz-eqe",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "메르세데스-벤츠 EQE SUV": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "benz-eqe",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "메르세데스-벤츠 EQS": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "benz-eqs",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "메르세데스-벤츠 EQS (EQS 450+)": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "car": "benz-eqs",
+   "trims": [
+    "Mercedes-Benz EQS 450 +",
+    "Mercedes-Benz EQS 450 4MATIC",
+    "Mercedes-Benz EQS 450 4MATIC SUV"
+   ],
+   "notes": [
+    "OVERSEAS_FIGURE"
+   ],
+   "verdict": "diff",
+   "memo": "'공인 약 752km'(AI도 블로그 기준이라 밝힘). 국내 최대 620"
+  },
+  "미니 에이스맨 SE": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "mini-aceman",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "베가 T510D": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "베가 T510S": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "베가 T570 DR": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "베가 T570S": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "벤츠 EQE 세단": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "benz-eqe",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "벤츠 일렉트릭 GLB": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "benz-glb-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    588
+   ]
+  },
+  "볼보": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "BRAND_ONLY"
+  },
+  "볼보 C40 리차지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06"
+   ],
+   "car": "volvo-ex40",
+   "trims": [
+    "볼보 C40 Recharge Twin"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "볼보 ES90 트윈모터": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "volvo-es90",
+   "trims": [
+    "볼보 ES90 Twin Motor",
+    "볼보 ES90 Twin Motor Perf"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "볼보 EX30": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "volvo-ex30",
+   "trims": [
+    "볼보 EX30 P5 LR",
+    "볼보 EX30 Single Motor ER"
+   ],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    350,
+    400,
+    588
+   ]
+  },
+  "볼보 EX90": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06"
+   ],
+   "car": "volvo-ex90",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "볼보 XC40 리차지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "volvo-ex40",
+   "trims": [
+    "볼보 C40 Recharge Twin",
+    "볼보 XC40 Recharge Twin"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "쉐보레 실버라도 EV (Max Range)": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "쉐보레 실버라도 EV 맥스 레인지": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "슈퍼차저": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "신일테크 SR9": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "씽씽 전동삼륜차 400": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "씽씽 전동삼륜차 600": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "아우디": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "code": "BRAND_ONLY"
+  },
+  "아우디 A6 e-트론": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27"
+   ],
+   "car": "audi-a6e",
+   "trims": [],
+   "notes": [
+    "OVERSEAS_FIGURE"
+   ],
+   "verdict": "diff",
+   "memo": "'WLTP 약 700km' — AI가 WLTP라고 명시"
+  },
+  "아우디 Q4 45 e-트론": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "audi-q4",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "아우디 Q6 e-트론": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27"
+   ],
+   "car": "audi-q6",
+   "trims": [],
+   "notes": [
+    "OVERSEAS_FIGURE"
+   ],
+   "verdict": "diff",
+   "memo": "'WLTP 약 700km' — AI가 WLTP라고 명시"
+  },
+  "아이오닉 (전기차)": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "code": "AMBIGUOUS"
+  },
+  "이안카": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "이지모터스 EG250": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "일렉사 EM06 KS": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "일렉하임 사륜 전동스쿠터": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_A_CAR"
+  },
+  "전기사륜차 XD": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "제네시스 GV70 전동화 모델": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-12-13"
+   ],
+   "car": "genesis-gv70e",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "제트젠허 소형전기자동차": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "지커 7X": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "zeekr-7x",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "캐딜락 에스컬레이드 IQ": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "코나 (전기차)": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "hyundai-kona-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "코나 일렉트릭": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "hyundai-kona-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    205,
+    475
+   ]
+  },
+  "코리아바이크 나르고-2000": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "테슬라 Model 3 RWD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-3",
+   "trims": [
+    "Model 3 RWD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 Model Y": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 3 (하이랜드 페이스리프트)": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27"
+   ],
+   "car": "tesla-model-3",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 3 롱레인지 RWD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13"
+   ],
+   "car": "tesla-model-3",
+   "trims": [
+    "Model 3 Long Range"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 S": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "tesla-model-s",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 S (롱레인지)": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "tesla-model-s",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 S 사륜구동": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "tesla-model-s",
+   "trims": [
+    "Model S AWD"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 555km = Model S AWD 공식값(인증 상온)"
+  },
+  "테슬라 모델 X": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-x",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 Y (RWD / 롱레인지)": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y RWD"
+   ],
+   "notes": [
+    "MULTI_TRIM"
+   ],
+   "verdict": null
+  },
+  "테슬라 모델 Y (롱레인지 / L AWD)": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y Long Range"
+   ],
+   "notes": [
+    "MULTI_MODEL"
+   ],
+   "verdict": null
+  },
+  "테슬라 모델 Y AWD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y Premium Long Range AWD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 Y L": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y-l",
+   "trims": [
+    "Model Y L"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 543km = Model Y L 공식값(표시연비)",
+   "diffCandidates": [
+    519,
+    538
+   ]
+  },
+  "테슬라 모델 Y L Premium": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y-l",
+   "trims": [
+    "Model Y L"
+   ],
+   "notes": [
+    "OVERSEAS_FIGURE"
+   ],
+   "verdict": "diff",
+   "memo": "'4WD 519km' 출처 못 찾음. 국내 표시 543/인증 553"
+  },
+  "테슬라 모델 Y Long Range": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y Long Range"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 Y 주니퍼 2026년형 프리미엄 RWD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y Premium RWD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 Y 주니퍼 렌트 화이트 26년식 5인승": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델 Y 프리미엄 RWD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y Premium RWD"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 400km = Model Y Premium RWD 공식값(인증 상온)"
+  },
+  "테슬라 모델 Y 프리미엄 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y Premium Long Range AWD"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델3 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13"
+   ],
+   "car": "tesla-model-3",
+   "trims": [
+    "Model 3 Long Range"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델3 하이랜드": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "tesla-model-3",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "테슬라 모델X 플레이드": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "tesla-model-x",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "평안모터스 스마일 3륜": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "포르쉐": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "code": "BRAND_ONLY"
+  },
+  "포르쉐 마칸 EV": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "porsche-macan-ev",
+   "trims": [
+    "마칸"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "포르쉐 타이칸 2026년형 베이스 2WD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "porsche-taycan",
+   "trims": [
+    "타이칸"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "포르쉐 타이칸4S": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-20"
+   ],
+   "car": "porsche-taycan",
+   "trims": [
+    "타이칸"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "폭스바겐 ID.4": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "vw-id4",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "폭스바겐 ID.4 Pro": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "vw-id4",
+   "trims": [
+    "ID.4 Pro"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "폭스바겐 ID.4 Pro Lite": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-12-20"
+   ],
+   "car": "vw-id4",
+   "trims": [
+    "ID.4 Pro"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "폭스바겐 ID.5": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06"
+   ],
+   "car": "vw-id5",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "폴스타 (Polestar)": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "code": "BRAND_ONLY"
+  },
+  "폴스타 2 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "polestar-2",
+   "trims": [
+    "Polestar 2 Long Range Dual Motor",
+    "Polestar 2 Long Range Single Motor"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "폴스타 4": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "polestar-4",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "폴스타 4 싱글모터": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "polestar-4",
+   "trims": [
+    "Polestar 4 Long Range Single Motor"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 511km = Polestar 4 Long Range Single Motor 공식값(인증 상온)"
+  },
+  "폴스타2": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13"
+   ],
+   "car": "polestar-2",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "허머 EV": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "car": "gmc-hummer-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "현대 EV3": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "kia-ev3",
+   "trims": [],
+   "notes": [
+    "AI_WRONG_MAKER"
+   ],
+   "verdict": null
+  },
+  "현대 더 뉴 아이오닉 6 롱레인지 2WD·18인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq6",
+   "trims": [
+    "아이오닉6 FL 항속형 2WD 18인치"
+   ],
+   "notes": [],
+   "verdict": "same",
+   "evidence": "원문 562km = 아이오닉6 FL 항속형 2WD 18인치 공식값(표시연비)"
+  },
+  "현대 더 뉴 아이오닉6 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq6",
+   "trims": [
+    "아이오닉6 FL 항속형 2WD 18인치",
+    "아이오닉6 FL 항속형 2WD 20인치",
+    "아이오닉6 FL 항속형 2WD 20인치 N-Line",
+    "아이오닉6 FL 항속형 AWD 18인치",
+    "아이오닉6 FL 항속형 AWD 20인치",
+    "아이오닉6 FL 항속형 AWD 20인치 N-Line"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "현대 아이오닉 3": {
+   "status": "제외",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
+  "현대 아이오닉 5": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq5",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    562
+   ]
+  },
+  "현대 아이오닉 5 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13"
+   ],
+   "car": "hyundai-ioniq5",
+   "trims": [
+    "아이오닉5 항속형 AWD 개조차 19인치",
+    "아이오닉5 항속형 AWD 개조차 20인치",
+    "아이오닉5 항속형 RWD 개조차"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "현대 아이오닉 6": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq6",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    510
+   ]
+  },
+  "현대 아이오닉 6 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq6",
+   "trims": [
+    "아이오닉6 FL 항속형 2WD 18인치",
+    "아이오닉6 FL 항속형 2WD 20인치",
+    "아이오닉6 FL 항속형 2WD 20인치 N-Line",
+    "아이오닉6 FL 항속형 AWD 18인치",
+    "아이오닉6 FL 항속형 AWD 20인치",
+    "아이오닉6 FL 항속형 AWD 20인치 N-Line"
+   ],
+   "notes": [
+    "OVERSEAS_FIGURE"
+   ],
+   "verdict": "diff",
+   "memo": "'510.5km 복합' 출처 못 찾음. 제원표 복합 562·고속 511"
+  },
+  "현대 아이오닉 6 롱레인지 2WD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06",
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq6",
+   "trims": [
+    "아이오닉6 FL 항속형 2WD 18인치",
+    "아이오닉6 FL 항속형 2WD 20인치",
+    "아이오닉6 FL 항속형 2WD 20인치 N-Line"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "현대 아이오닉 6 롱레인지, 2WD, 18인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-13"
+   ],
+   "car": "hyundai-ioniq6",
+   "trims": [
+    "아이오닉6 FL 항속형 2WD 18인치"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "현대 아이오닉 9": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq9",
+   "trims": [],
+   "notes": [],
+   "verdict": null
+  },
+  "현대 아이오닉 9 2WD 19인치": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-20"
+   ],
+   "car": "hyundai-ioniq9",
+   "trims": [
+    "아이오닉9 항속형 RWD 19인치 6인",
+    "아이오닉9 항속형 RWD 19인치 7인"
+   ],
+   "notes": [],
+   "verdict": null
+  },
+  "현대 아이오닉 9 항속형 2WD": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-12-06"
+   ],
+   "car": "hyundai-ioniq9",
+   "trims": [
+    "아이오닉9 항속형 RWD 19인치 6인",
+    "아이오닉9 항속형 RWD 19인치 7인",
+    "아이오닉9 항속형 RWD 21인치 6인",
+    "아이오닉9 항속형 RWD 21인치 7인"
+   ],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    475
+   ]
+  },
+  "현대 캐스퍼 일렉트릭": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "hyundai-casper-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    300,
+    350
+   ]
+  },
+  "현대 코나 일렉트릭": {
+   "status": "확인됨",
+   "checked": "2026-12-24",
+   "weeks": [
+    "2026-09-27",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ],
+   "car": "hyundai-kona-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "diffCandidates": [
+    400
+   ]
+  }
+ },
+ "codes": {
+  "NOT_A_CAR": "차가 아님(충전소·렌터카·스쿠터·농기계)",
+  "BRAND_ONLY": "브랜드 이름만",
+  "NOT_PASSENGER": "초소형·농업용·삼륜(승용 인증 대상 아님)",
+  "NO_DOMESTIC_CERT": "국내 인증 없음(미출시 추정, 인증 생기면 재검토)",
+  "AMBIGUOUS": "어느 차인지 알 수 없음",
+  "AI_WRONG_MAKER": "AI가 제조사를 틀림",
+  "AI_WRONG_MODEL": "AI가 차종 이름을 틀림(숫자는 다른 차종 것)",
+  "MULTI_TRIM": "여러 트림을 묶어 말함",
+  "MULTI_MODEL": "다른 차종을 묶어 말함",
+  "OVERSEAS_FIGURE": "원문 숫자가 국내 인증값·표시연비 어디에도 없음(확인 필요)"
+ }
+}

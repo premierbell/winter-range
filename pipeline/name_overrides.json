@@ -1,0 +1,16 @@
+{
+ "_note": "사람이 확정한 판단. draft_name_decisions.py가 자동 초안 위에 덮어씀. 2026-12-24 검토(원문+웹 검색 확인).",
+ "names": {
+  "BMW iX xDrive50 SE": {"car": "bmw-ix3", "trims": ["BMW iX3 50 xDrive SE"], "notes": ["AI_WRONG_MODEL"], "memo": "원문 '상온 653·저온 606' = iX3 50 xDrive SE 인증값(오토뷰 KENCIS 인용 기사와 일치)"},
+  "BMW iX3 50 xDrive SE": {"notes": ["OVERSEAS_FIGURE"], "memo": "'복합 629.5km' 공식값 아님(상온653·저온606 평균과 같음 — 추정)"},
+  "테슬라 모델 Y L Premium": {"notes": ["OVERSEAS_FIGURE"], "memo": "'4WD 519km' 출처 못 찾음. 국내 표시 543/인증 553"},
+  "현대 아이오닉 6 롱레인지": {"notes": ["OVERSEAS_FIGURE"], "memo": "'510.5km 복합' 출처 못 찾음. 제원표 복합 562·고속 511"},
+  "메르세데스-벤츠 EQS (EQS 450+)": {"notes": ["OVERSEAS_FIGURE"], "memo": "'공인 약 752km'(AI도 블로그 기준이라 밝힘). 국내 최대 620"},
+  "아우디 A6 e-트론": {"notes": ["OVERSEAS_FIGURE"], "memo": "'WLTP 약 700km' — AI가 WLTP라고 명시"},
+  "아우디 Q6 e-트론": {"notes": ["OVERSEAS_FIGURE"], "memo": "'WLTP 약 700km' — AI가 WLTP라고 명시"},
+  "테슬라 모델 Y (RWD / 롱레인지)": {"notes": ["MULTI_TRIM"]},
+  "테슬라 모델 Y (롱레인지 / L AWD)": {"notes": ["MULTI_MODEL"]},
+  "현대 EV3": {"notes": ["AI_WRONG_MAKER"]},
+  "_cleared": ["BMW iX3","BYD Dolphin","BYD 씨라이언 7","Genesis Electrified G80","Tesla Model 3","기아 EV3","기아 EV5","마세라티 그란투리스모 폴고레","메르세데스-벤츠 EQS","벤츠 일렉트릭 GLB","볼보 EX30","테슬라 모델 Y L","테슬라 모델3 롱레인지","현대 아이오닉 5","현대 아이오닉 6 롱레인지, 2WD, 18인치"]
+ }
+}

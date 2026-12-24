@@ -1,0 +1,10 @@
+# 공개 저장소에는 필요한 것만 올린다(화이트리스트).
+# 키(.env), GenRank 원본 응답·기상청 원본 등 원본 데이터(probe/), 예전 앱(app/)은 올리지 않는다.
+/*
+!/.gitignore
+!/README.md
+!/web/
+!/docs/
+/docs/*
+!/docs/DECISION_LOG.md
+!/pipeline/
