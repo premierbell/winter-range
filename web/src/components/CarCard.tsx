@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import type { Car } from "@/lib/cars";
-import type { Quote } from "@/lib/quotes";
+import type { GenPage, Quote } from "@/lib/quotes";
 import { kmRange, shortWeek } from "@/lib/format";
 import type { Road } from "./KmQuestion";
 
 const RESERVE = 0.8; // 배터리를 다 쓰지 않고 20% 남겨 두는 가정
 const SCALE = 700; // 막대 최대 km
 
-type Props = { car: Car; trim: string | null; quotes: Quote[]; km: number; road: Road };
+type Props = { car: Car; trim: string | null; quotes: Quote[]; page?: GenPage; km: number; road: Road };
 const ROAD_LABEL: Record<Road, string> = { city: "도심", mix: "복합", hwy: "고속도로" };
 
-export default function CarCard({ car, trim, quotes, km, road }: Props) {
+export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
   const [more, setMore] = useState(false);
   const [oldOpen, setOldOpen] = useState(false);
 
@@ -80,6 +80,11 @@ export default function CarCard({ car, trim, quotes, km, road }: Props) {
           <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="self-start text-xs text-sub underline underline-offset-2">
             {more ? "접기" : `AI 답변 ${ordered.length - 1}개 더 보기`}
           </button>
+        )}
+        {page && (
+          <a href={page.url} target="_blank" rel="noopener" className="self-start text-xs text-sub underline underline-offset-2">
+            GenRank.com에서 &lsquo;{page.name}&rsquo; 전체 답변 보기 ↗
+          </a>
         )}
       </section>
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
-import type { Quote } from "@/lib/quotes";
+import type { GenPage, Quote } from "@/lib/quotes";
 import KmQuestion, { type Road } from "./KmQuestion";
 import RegionQuestion from "./RegionQuestion";
 import Results from "./Results";
@@ -12,9 +12,9 @@ import CarPicker from "./CarPicker";
 
 export type Pick = { key: string; trim: string | null }; // trim null = 전체 트림(범위)
 
-type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regions: Region[]; quotes: Record<string, Quote[]> };
+type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regions: Region[]; quotes: Record<string, Quote[]>; pages: Record<string, GenPage> };
 
-export default function Comparator({ cars, groups, latestWeek, regions, quotes }: Props) {
+export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages }: Props) {
   const [slots, setSlots] = useState<(Pick | null)[]>([null, null, null]);
   const [active, setActive] = useState<number | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
@@ -177,7 +177,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes }
       </section>
     )}
 
-    {ready && region && km !== null && <Results cars={cars} picks={chosen} region={region} km={km} road={road} quotes={quotes} />}
+    {ready && region && km !== null && <Results cars={cars} picks={chosen} region={region} km={km} road={road} quotes={quotes} pages={pages} />}
     </>
   );
 }

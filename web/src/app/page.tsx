@@ -2,11 +2,12 @@ import Comparator from "@/components/Comparator";
 import { CATALOG, GROUPS } from "@/lib/cars";
 import { shortWeek } from "@/lib/format";
 import { REGIONS } from "@/lib/regions";
-import { QUOTES } from "@/lib/quotes";
+import { GENRANK_PAGES, QUOTES } from "@/lib/quotes";
 
 export default function Home() {
   const { cars, latestWeek } = CATALOG;
   const quotes = Object.fromEntries(cars.map((c) => [c.key, QUOTES[c.key] ?? []]));
+  const pages = Object.fromEntries(cars.flatMap((c) => (GENRANK_PAGES[c.key] ? [[c.key, GENRANK_PAGES[c.key]]] : [])));
   return (
     <>
       <header className="bg-card">
@@ -29,7 +30,7 @@ export default function Home() {
           </h1>
         </section>
 
-        <Comparator cars={cars} groups={GROUPS} latestWeek={latestWeek} regions={REGIONS} quotes={quotes} />
+        <Comparator cars={cars} groups={GROUPS} latestWeek={latestWeek} regions={REGIONS} quotes={quotes} pages={pages} />
 
         <footer id="about" className="mt-6 flex flex-col gap-1 px-1 text-xs text-faint">
           <span>

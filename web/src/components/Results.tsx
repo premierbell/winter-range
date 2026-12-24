@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
-import type { Quote } from "@/lib/quotes";
+import type { GenPage, Quote } from "@/lib/quotes";
 import CarCard from "./CarCard";
 import ChargerMap from "./ChargerMap";
 import type { Road } from "./KmQuestion";
@@ -19,9 +19,9 @@ const WINDOWS: { id: string; label: string; hours: number[] }[] = [
 ];
 const winterLabel = (l: string) => `${l.slice(2, 4)}–${l.slice(5)} 겨울`;
 
-type Props = { cars: Car[]; picks: Pick[]; region: Region; km: number; road: Road; quotes: Record<string, Quote[]> };
+type Props = { cars: Car[]; picks: Pick[]; region: Region; km: number; road: Road; quotes: Record<string, Quote[]>; pages: Record<string, GenPage> };
 
-export default function Results({ cars, picks, region, km, road, quotes }: Props) {
+export default function Results({ cars, picks, region, km, road, quotes, pages }: Props) {
   const [useAlt, setUseAlt] = useState(false);
   const [win, setWin] = useState(WINDOWS[0]);
   const [got, setGot] = useState<{ stn: number; w?: StationWeather; err?: string } | null>(null);
@@ -115,7 +115,7 @@ export default function Results({ cars, picks, region, km, road, quotes }: Props
 
       <div className={`grid gap-3 ${picks.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {picks.map((p) => (
-          <CarCard key={p.key} car={cars.find((c) => c.key === p.key)!} trim={p.trim} quotes={quotes[p.key] ?? []} km={km} road={road} />
+          <CarCard key={p.key} car={cars.find((c) => c.key === p.key)!} trim={p.trim} quotes={quotes[p.key] ?? []} page={pages[p.key]} km={km} road={road} />
         ))}
       </div>
 

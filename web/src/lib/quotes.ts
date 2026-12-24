@@ -6,7 +6,9 @@ export type Quote = {
   kms: number[]; verdict: "same" | "diff" | null; evidence: string | null; trims: string[];
 };
 type RawQ = Quote & { entity: string; notes: string[] };
-const data = raw as unknown as { weeks: string[]; quotes: Record<string, RawQ[]> };
+/** GenRank 이름 페이지(/ko-kr/e/slug) — 이 차를 가장 많이 가리킨 이름 */
+export type GenPage = { slug: string; name: string; url: string };
+const data = raw as unknown as { weeks: string[]; quotes: Record<string, RawQ[]>; pages: Record<string, GenPage> };
 
 const PER_CAR = 8;
 
@@ -32,3 +34,4 @@ export const QUOTES: Record<string, Quote[]> = Object.fromEntries(
   Object.entries(data.quotes).map(([k, v]) => [k, pick(v)]),
 );
 export const QUOTE_WEEKS = data.weeks;
+export const GENRANK_PAGES = data.pages;

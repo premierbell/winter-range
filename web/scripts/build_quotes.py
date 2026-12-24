@@ -46,6 +46,7 @@ def cut(text, name):
 files = sorted(glob.glob(str(R / 'probe/ev/genrank/*/*.json')))
 weeks = sorted({Path(f).stem for f in files})[-4:]
 out = collections.defaultdict(list)
+slugs = collections.defaultdict(collections.Counter)  # 차종 → GenRank 이름 페이지(/e/slug) 후보
 for f in files:
     if Path(f).stem not in weeks: continue
     d = json.load(open(f))
@@ -65,6 +66,7 @@ for f in files:
             if not lines and n['car'] in PAT:  # 마지막: 차종 이름 패턴(예: '무쏘 EV', '일렉트리파이드 G80')
                 lines = [l for l in text.split('\n') if re.search(PAT[n['car']], l)]
                 if lines: key = re.search(PAT[n['car']], lines[0]).group(0)
+            slugs[n['car']][(e['slug'], e['name'])] += 1
             if not lines: continue
             raw = max(lines, key=lambda l: bool(re.search(NUM, l)))   # 숫자 있는 줄 우선
             body = clean(raw)
@@ -93,7 +95,14 @@ for car, qs in out.items():
         if k in seen: continue
         seen.add(k); keep.append(x)
     final[car] = keep
-(R / 'web/src/data/quotes.json').write_text(json.dumps({'weeks': weeks, 'quotes': final}, ensure_ascii=False, indent=1))
+TRIM = re.compile(r'롱레인지|스탠다드|플레이드|퍼포먼스|프리미엄|트윈|싱글|사륜|후륜|전륜|\d+인치|\b(rwd|awd|2wd|4wd|long range|premium|plaid)\b|\d+s\b|\b\d{3}\b', re.I)
+def page(c):
+    """트림 단어가 없는 이름 중 가장 많이 나온 것(없으면 전체에서) — 차종 페이지로 보낸다"""
+    base = {k: v for k, v in c.items() if not TRIM.search(k[1])} or dict(c)
+    slug, name = max(base, key=lambda k: (base[k], -len(k[1])))
+    return {'slug': slug, 'name': name, 'url': f'https://www.genrank.com/ko-kr/e/{slug}'}
+pages = {car: page(slugs[car]) for car in final}
+(R / 'web/src/data/quotes.json').write_text(json.dumps({'weeks': weeks, 'quotes': final, 'pages': pages}, ensure_ascii=False, indent=1))
 tot = sum(len(v) for v in final.values())
 print('주', weeks, '| 차종', len(final), '| 인용', tot, '| 같음', sum(x['verdict'] == 'same' for v in final.values() for x in v), '| 다름', sum(x['verdict'] == 'diff' for v in final.values() for x in v))
 print('인용 없는 차종(4주 안):', [c['key'] for c in cars['cars'] if c['key'] not in final][:20])

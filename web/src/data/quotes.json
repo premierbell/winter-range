@@ -12469,5 +12469,272 @@
     "trims": []
    }
   ]
+ },
+ "pages": {
+  "hyundai-ioniq6": {
+   "slug": "현대-아이오닉-6",
+   "name": "현대 아이오닉 6",
+   "url": "https://www.genrank.com/ko-kr/e/현대-아이오닉-6"
+  },
+  "kia-ev4": {
+   "slug": "기아-ev4",
+   "name": "기아 EV4",
+   "url": "https://www.genrank.com/ko-kr/e/기아-ev4"
+  },
+  "tesla-model-s": {
+   "slug": "테슬라-모델-s",
+   "name": "테슬라 모델 S",
+   "url": "https://www.genrank.com/ko-kr/e/테슬라-모델-s"
+  },
+  "kia-ev9": {
+   "slug": "kia-ev9-2",
+   "name": "Kia EV9",
+   "url": "https://www.genrank.com/ko-kr/e/kia-ev9-2"
+  },
+  "kia-ev3": {
+   "slug": "기아-ev3",
+   "name": "기아 EV3",
+   "url": "https://www.genrank.com/ko-kr/e/기아-ev3"
+  },
+  "bmw-ix3": {
+   "slug": "bmw-ix3-2",
+   "name": "BMW iX3",
+   "url": "https://www.genrank.com/ko-kr/e/bmw-ix3-2"
+  },
+  "kia-ev6": {
+   "slug": "기아-ev6",
+   "name": "기아 EV6",
+   "url": "https://www.genrank.com/ko-kr/e/기아-ev6"
+  },
+  "hyundai-ioniq5": {
+   "slug": "현대-아이오닉-5",
+   "name": "현대 아이오닉 5",
+   "url": "https://www.genrank.com/ko-kr/e/현대-아이오닉-5"
+  },
+  "tesla-model-y": {
+   "slug": "테슬라-model-y",
+   "name": "테슬라 Model Y",
+   "url": "https://www.genrank.com/ko-kr/e/테슬라-model-y"
+  },
+  "tesla-model-3": {
+   "slug": "tesla-model-3-2",
+   "name": "Tesla Model 3",
+   "url": "https://www.genrank.com/ko-kr/e/tesla-model-3-2"
+  },
+  "byd-sealion7": {
+   "slug": "byd-씨라이언-7",
+   "name": "BYD 씨라이언 7",
+   "url": "https://www.genrank.com/ko-kr/e/byd-씨라이언-7"
+  },
+  "kia-ev5": {
+   "slug": "기아-ev5",
+   "name": "기아 EV5",
+   "url": "https://www.genrank.com/ko-kr/e/기아-ev5"
+  },
+  "kgm-musso-ev": {
+   "slug": "kgm-무쏘ev",
+   "name": "KGM 무쏘EV",
+   "url": "https://www.genrank.com/ko-kr/e/kgm-무쏘ev"
+  },
+  "volvo-ex30": {
+   "slug": "볼보-ex30",
+   "name": "볼보 EX30",
+   "url": "https://www.genrank.com/ko-kr/e/볼보-ex30"
+  },
+  "benz-eqs": {
+   "slug": "메르세데스-벤츠-eqs",
+   "name": "메르세데스-벤츠 EQS",
+   "url": "https://www.genrank.com/ko-kr/e/메르세데스-벤츠-eqs"
+  },
+  "volvo-es90": {
+   "slug": "volvo-es90",
+   "name": "Volvo ES90",
+   "url": "https://www.genrank.com/ko-kr/e/volvo-es90"
+  },
+  "audi-a6e": {
+   "slug": "a6-e-tron",
+   "name": "A6 e-tron",
+   "url": "https://www.genrank.com/ko-kr/e/a6-e-tron"
+  },
+  "tesla-model-y-l": {
+   "slug": "테슬라-모델-y-l",
+   "name": "테슬라 모델 Y L",
+   "url": "https://www.genrank.com/ko-kr/e/테슬라-모델-y-l"
+  },
+  "gmc-hummer-ev": {
+   "slug": "허머-ev",
+   "name": "허머 EV",
+   "url": "https://www.genrank.com/ko-kr/e/허머-ev"
+  },
+  "hyundai-ioniq9": {
+   "slug": "현대-아이오닉-9",
+   "name": "현대 아이오닉 9",
+   "url": "https://www.genrank.com/ko-kr/e/현대-아이오닉-9"
+  },
+  "polestar-2": {
+   "slug": "폴스타2",
+   "name": "폴스타2",
+   "url": "https://www.genrank.com/ko-kr/e/폴스타2"
+  },
+  "byd-dolphin": {
+   "slug": "byd-dolphin",
+   "name": "BYD Dolphin",
+   "url": "https://www.genrank.com/ko-kr/e/byd-dolphin"
+  },
+  "hyundai-casper-ev": {
+   "slug": "현대-캐스퍼-일렉트릭",
+   "name": "현대 캐스퍼 일렉트릭",
+   "url": "https://www.genrank.com/ko-kr/e/현대-캐스퍼-일렉트릭"
+  },
+  "bmw-i4": {
+   "slug": "bmw-i4-2",
+   "name": "BMW i4",
+   "url": "https://www.genrank.com/ko-kr/e/bmw-i4-2"
+  },
+  "benz-eqe": {
+   "slug": "메르세데스-벤츠-eqe",
+   "name": "메르세데스-벤츠 EQE",
+   "url": "https://www.genrank.com/ko-kr/e/메르세데스-벤츠-eqe"
+  },
+  "bmw-ix": {
+   "slug": "bmw-ix",
+   "name": "BMW iX",
+   "url": "https://www.genrank.com/ko-kr/e/bmw-ix"
+  },
+  "genesis-g80e": {
+   "slug": "genesis-electrified-g80",
+   "name": "Genesis Electrified G80",
+   "url": "https://www.genrank.com/ko-kr/e/genesis-electrified-g80"
+  },
+  "hyundai-kona-ev": {
+   "slug": "현대-코나-일렉트릭",
+   "name": "현대 코나 일렉트릭",
+   "url": "https://www.genrank.com/ko-kr/e/현대-코나-일렉트릭"
+  },
+  "kia-ray-ev": {
+   "slug": "기아-레이-ev",
+   "name": "기아 레이 EV",
+   "url": "https://www.genrank.com/ko-kr/e/기아-레이-ev"
+  },
+  "kgm-torres-evx": {
+   "slug": "kgm-토레스-evx",
+   "name": "KGM 토레스 EVX",
+   "url": "https://www.genrank.com/ko-kr/e/kgm-토레스-evx"
+  },
+  "byd-atto3": {
+   "slug": "byd-아토-3",
+   "name": "BYD 아토 3",
+   "url": "https://www.genrank.com/ko-kr/e/byd-아토-3"
+  },
+  "kia-niro-ev": {
+   "slug": "기아-니로-ev",
+   "name": "기아 니로 EV",
+   "url": "https://www.genrank.com/ko-kr/e/기아-니로-ev"
+  },
+  "vw-id4": {
+   "slug": "폭스바겐-id-4",
+   "name": "폭스바겐 ID.4",
+   "url": "https://www.genrank.com/ko-kr/e/폭스바겐-id-4"
+  },
+  "benz-eqb": {
+   "slug": "메르세데스-벤츠-eqb",
+   "name": "메르세데스-벤츠 EQB",
+   "url": "https://www.genrank.com/ko-kr/e/메르세데스-벤츠-eqb"
+  },
+  "volvo-ex90": {
+   "slug": "볼보-ex90",
+   "name": "볼보 EX90",
+   "url": "https://www.genrank.com/ko-kr/e/볼보-ex90"
+  },
+  "tesla-model-x": {
+   "slug": "테슬라-모델-x",
+   "name": "테슬라 모델 X",
+   "url": "https://www.genrank.com/ko-kr/e/테슬라-모델-x"
+  },
+  "genesis-gv60": {
+   "slug": "genesis-gv60-2",
+   "name": "Genesis GV60",
+   "url": "https://www.genrank.com/ko-kr/e/genesis-gv60-2"
+  },
+  "lotus-eletre": {
+   "slug": "로터스-엘레트라",
+   "name": "로터스 엘레트라",
+   "url": "https://www.genrank.com/ko-kr/e/로터스-엘레트라"
+  },
+  "audi-q4": {
+   "slug": "audi-q4-e-tron",
+   "name": "Audi Q4 e-tron",
+   "url": "https://www.genrank.com/ko-kr/e/audi-q4-e-tron"
+  },
+  "polestar-4": {
+   "slug": "폴스타-4",
+   "name": "폴스타 4",
+   "url": "https://www.genrank.com/ko-kr/e/폴스타-4"
+  },
+  "bmw-i5": {
+   "slug": "bmw-i5-2",
+   "name": "BMW i5",
+   "url": "https://www.genrank.com/ko-kr/e/bmw-i5-2"
+  },
+  "porsche-taycan": {
+   "slug": "porsche-taycan",
+   "name": "Porsche Taycan",
+   "url": "https://www.genrank.com/ko-kr/e/porsche-taycan"
+  },
+  "volvo-ex40": {
+   "slug": "볼보-c40-리차지",
+   "name": "볼보 C40 리차지",
+   "url": "https://www.genrank.com/ko-kr/e/볼보-c40-리차지"
+  },
+  "mini-aceman": {
+   "slug": "미니-에이스맨-se",
+   "name": "미니 에이스맨 SE",
+   "url": "https://www.genrank.com/ko-kr/e/미니-에이스맨-se"
+  },
+  "vw-id5": {
+   "slug": "폭스바겐-id-5",
+   "name": "폭스바겐 ID.5",
+   "url": "https://www.genrank.com/ko-kr/e/폭스바겐-id-5"
+  },
+  "zeekr-7x": {
+   "slug": "지커-7x",
+   "name": "지커 7X",
+   "url": "https://www.genrank.com/ko-kr/e/지커-7x"
+  },
+  "bmw-ix1": {
+   "slug": "bmw-ix1",
+   "name": "BMW iX1",
+   "url": "https://www.genrank.com/ko-kr/e/bmw-ix1"
+  },
+  "porsche-macan-ev": {
+   "slug": "포르쉐-마칸-ev",
+   "name": "포르쉐 마칸 EV",
+   "url": "https://www.genrank.com/ko-kr/e/포르쉐-마칸-ev"
+  },
+  "benz-eqa": {
+   "slug": "메르세데스-벤츠-eqa-250",
+   "name": "메르세데스-벤츠 EQA 250",
+   "url": "https://www.genrank.com/ko-kr/e/메르세데스-벤츠-eqa-250"
+  },
+  "mini-cooper-se": {
+   "slug": "mini-cooper-se-3",
+   "name": "MINI Cooper SE",
+   "url": "https://www.genrank.com/ko-kr/e/mini-cooper-se-3"
+  },
+  "benz-glb-ev": {
+   "slug": "벤츠-일렉트릭-glb",
+   "name": "벤츠 일렉트릭 GLB",
+   "url": "https://www.genrank.com/ko-kr/e/벤츠-일렉트릭-glb"
+  },
+  "byd-seal": {
+   "slug": "byd-씰",
+   "name": "BYD 씰",
+   "url": "https://www.genrank.com/ko-kr/e/byd-씰"
+  },
+  "genesis-gv70e": {
+   "slug": "제네시스-gv70-전동화-모델",
+   "name": "제네시스 GV70 전동화 모델",
+   "url": "https://www.genrank.com/ko-kr/e/제네시스-gv70-전동화-모델"
+  }
  }
 }
