@@ -40,8 +40,11 @@ def winter_range(today):
 def call(k, stn, s, e, page):
     q = (f"serviceKey={k}&pageNo={page}&numOfRows=900&dataType=JSON&dataCd=ASOS&dateCd=HR"
          f"&startDt={s:%Y%m%d}&startHh=00&endDt={e:%Y%m%d}&endHh=23&stnIds={stn}")
-    for attempt in range(4):
-        r = subprocess.run(["curl", "-s", "-m", "40", f"{URL}?{q}"], capture_output=True, text=True).stdout
+    for attempt in range(3):
+        p = subprocess.run(["curl", "-s", "-m", "30", "-w", "\n%{http_code}", f"{URL}?{q}"], capture_output=True, text=True)
+        r, _, http = p.stdout.rpartition("\n")
+        if p.returncode or not r.strip().startswith("{"):
+            print(f"  {stn} p{page} 시도 {attempt + 1}: curl {p.returncode} http {http} {r[:80]!r}", flush=True)
         try:
             body = json.loads(r)["response"]
             code = body["header"]["resultCode"]
@@ -104,12 +107,16 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     k = key()
     ok, failed = 0, []
-    for stn in stns:
+    for n, stn in enumerate(stns, 1):
         try:
             rows = fetch(k, stn, start, end)
         except RuntimeError:
             failed.append(stn)
+            print(f"[{n}/{len(stns)}] {stn} 실패", flush=True)
+            if ok == 0 and len(failed) >= 3:
+                sys.exit("처음 3곳이 모두 실패 → API에 닿지 않는 것으로 보고 중단(이전 파일 유지)")
             continue
+        print(f"[{n}/{len(stns)}] {stn} {len(rows)}행", flush=True)
         cold, miss, severe = encode(rows, start, end)
         out = {"stn": stn, "winter": name, "start": start.isoformat(), "through": end.isoformat(),
                "thresholdC": THRESH, "cold": cold, "miss": miss, "severe": severe}
