@@ -41,8 +41,8 @@ def winter_range(today):
 def call(k, stn, s, e, page):
     q = (f"serviceKey={k}&pageNo={page}&numOfRows=900&dataType=JSON&dataCd=ASOS&dateCd=HR"
          f"&startDt={s:%Y%m%d}&startHh=00&endDt={e:%Y%m%d}&endHh=23&stnIds={stn}")
-    for attempt in range(3):
-        p = subprocess.run(["curl", "-s", "-m", "30", "-w", "\n%{http_code}", f"{URL}?{q}"], capture_output=True, text=True)
+    for attempt in range(5):  # GitHub 러너에서는 연결이 자주 끊김(curl 52) → 짧게 여러 번
+        p = subprocess.run(["curl", "-s", "-m", "20", "-w", "\n%{http_code}", f"{URL}?{q}"], capture_output=True, text=True)
         r, _, http = p.stdout.rpartition("\n")
         if p.returncode or not r.strip().startswith("{"):
             print(f"  {stn} p{page} 시도 {attempt + 1}: curl {p.returncode} http {http} {r[:80]!r}", flush=True)
@@ -58,7 +58,7 @@ def call(k, stn, s, e, page):
                 sys.exit(f"중단: 응답코드 {code}")
         except (ValueError, KeyError):
             pass
-        time.sleep(3 * (attempt + 1))
+        time.sleep(2 + attempt * 2)
     raise RuntimeError(f"{stn} p{page} 실패")
 
 
