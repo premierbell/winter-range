@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Car } from "@/lib/cars";
 import type { GenPage, Quote } from "@/lib/quotes";
@@ -31,7 +32,7 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
   return (
     <article className="flex min-w-0 flex-col gap-4 rounded-3xl bg-card p-5">
       <header>
-        <h3 className="text-[19px] font-bold">{car.name}</h3>
+        <h3 className="text-[19px] font-bold"><Link href={`/car/${car.key}`} className="hover:underline">{car.name}</Link></h3>
         <p className="text-xs text-faint">{trim ?? `지금 파는 트림 ${car.trims.length}개 전체`}</p>
       </header>
 

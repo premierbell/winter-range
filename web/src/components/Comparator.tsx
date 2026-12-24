@@ -12,12 +12,15 @@ import CarPicker from "./CarPicker";
 
 export type Pick = { key: string; trim: string | null }; // trim null = 전체 트림(범위)
 
-type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regions: Region[]; quotes: Record<string, Quote[]>; pages: Record<string, GenPage> };
+type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regions: Region[]; quotes: Record<string, Quote[]>; pages: Record<string, GenPage>;
+  /** 차종 페이지·지역 페이지에서 미리 채워 두는 값 */
+  initialCar?: string; initialRegion?: Region;
+};
 
-export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages }: Props) {
-  const [slots, setSlots] = useState<(Pick | null)[]>([null, null, null]);
+export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages, initialCar, initialRegion }: Props) {
+  const [slots, setSlots] = useState<(Pick | null)[]>([initialCar ? { key: initialCar, trim: null } : null, null, null]);
   const [active, setActive] = useState<number | null>(null);
-  const [region, setRegion] = useState<Region | null>(null);
+  const [region, setRegion] = useState<Region | null>(initialRegion ?? null);
   const [km, setKm] = useState<number | null>(null);
   const [road, setRoad] = useState<Road>("mix");
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -54,7 +57,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
   const step = !ready ? 0 : !region ? 1 : km === null ? 2 : 3;
 
   // 다음 단계가 처음 열릴 때만 그쪽으로 스크롤(토스식 한 단계씩)
-  const seen = useRef(0);
+  const seen = useRef(initialCar ? 1 : 0); // 미리 고른 단계로는 스크롤하지 않음
   useEffect(() => {
     if (step <= seen.current || active !== null) return;
     seen.current = step;

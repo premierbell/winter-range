@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Comparator from "@/components/Comparator";
+import { SiteFooter, SiteHeader, SourceLine } from "@/components/SiteChrome";
+import { comparatorData } from "@/lib/comparatorData";
+import { regionLabel, winterLabel } from "@/lib/place";
+import { REGIONS } from "@/lib/regions";
+import { chargerSummary, regionWinters } from "@/lib/staticData";
+
+const find = (code: string) => REGIONS.find((r) => r.code === code);
+const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
+
+// 페이지 전체가 주소(차종·지역)로 정해져서 공유 App Shell이 없다 — 미리 만든 HTML은 그대로, 링크 이동만 페이지별로 그린다
+export const instant = false;
+
+export function generateStaticParams() {
+  return REGIONS.map((r) => ({ code: r.code }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/region/[code]">): Promise<Metadata> {
+  const { code } = await params;
+  const r = find(code);
+  if (!r) return {};
+  const w = regionWinters(r.stn);
+  const c = chargerSummary(code);
+  const label = regionLabel(r);
+  const title = `${label} 겨울 전기차 주행거리 — 영하 7도 이하인 날은 며칠?`;
+  const days = w ? w.past.map((x) => `${winterLabel(x.label)} ${x.days}일`).join(", ") : null;
+  const description = [
+    days && `${r.full}에서 출퇴근 시간에 영하 7도 이하였던 날은 ${days}(기상청 ${w!.name} 관측소).`,
+    w?.now && `올겨울 12/1~${md(w.now.through)} ${w.now.days}일.`,
+    c && `공용 충전소 ${c.total}곳.`,
+    "차를 고르면 그런 날 며칠에 한 번 충전할지 계산해요.",
+  ].filter(Boolean).join(" ");
+  return { title, description, alternates: { canonical: `/region/${code}` }, openGraph: { title, description, url: `/region/${code}` } };
+}
+
+export default async function RegionPage({ params }: PageProps<"/region/[code]">) {
+  const { code } = await params;
+  const r = find(code);
+  if (!r) notFound();
+  const label = regionLabel(r);
+  const w = regionWinters(r.stn);
+  const c = chargerSummary(code);
+  const data = comparatorData();
+  const anySevere = w?.past.some((x) => x.severe > 0) ?? false;
+  const near = REGIONS.filter((x) => x.sido === r.sido && x.code !== code);
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex max-w-[760px] flex-col gap-4 px-4 pt-6 pb-16 sm:px-5">
+        <section className="flex flex-col gap-2 px-1">
+          <SourceLine week={data.latestWeek} />
+          <h1 className="text-[26px] leading-tight font-bold sm:text-[30px]">{label} 겨울, 전기차 주행거리는?</h1>
+          <p className="text-[15px] leading-relaxed text-sub">
+            전기차 겨울 주행거리는 영하 7도에서 잰 인증값으로 나와요. {r.full}에서 그만큼 추운 날이 얼마나 되는지, 출퇴근 시간(7–9시, 18–20시) 기온으로 셌어요.
+          </p>
+        </section>
+
+        <section aria-labelledby="cold-title" className="flex flex-col gap-3 rounded-3xl bg-ink p-5 text-white sm:p-6">
+          <h2 id="cold-title" className="text-[13px] font-normal text-white/70">
+            출퇴근 시간 기온이 <strong className="text-white">영하 7도 이하</strong>였던 날
+          </h2>
+          {!w && <p className="text-sm">기온 자료를 불러오지 못했어요.</p>}
+          {w?.now && (
+            <p className="text-[15px]">
+              올겨울 지금까지(12/1–{md(w.now.through)}) <strong className="text-[22px]">{w.now.days}일</strong>
+              {w.now.prevDays !== null && <span className="text-white/80"> · 지난겨울 같은 기간 {w.now.prevDays}일</span>}
+              {w.now.severe > 0 && <span className="text-[#9cc8ff]"> · 그중 영하 15도 이하 {w.now.severe}일</span>}
+            </p>
+          )}
+          {w && (
+            <ul className="flex flex-col gap-1 text-[15px]">
+              {w.past.map((x) => (
+                <li key={x.label}>
+                  {winterLabel(x.label)} <strong>{x.days}일</strong>
+                  <span className="text-white/60"> / {x.total}일</span>
+                  {anySevere && <span className="text-[#9cc8ff]"> · 그중 영하 15도 이하 {x.severe}일</span>}
+                  {x.missing > 0 && <span className="text-[12px] text-white/50"> · 기록 빠진 날 {x.missing}일</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="text-xs leading-relaxed text-white/60">
+            {anySevere && <>영하 15도 이하는 인증 조건(영하 7도)보다 훨씬 추운 날이라, 주행거리가 인증값보다 더 줄 수 있어요.<br /></>}
+            기온 기준: 기상청 {w?.name ?? r.stnName} 관측소 · {r.km}km 거리{w ? ` · 해발 ${Math.round(w.ht)}m` : ""} · 겨울 = 12월~2월 · 올겨울은 매일 새벽 전날까지 기록으로 갱신
+          </p>
+        </section>
+
+        {c && (
+          <p className="px-1 text-[14px] leading-relaxed text-sub">
+            {label}에는 누구나 쓸 수 있는 공용 충전소가 <strong className="text-ink">{c.total}곳</strong> 있어요. 그중 급속({c.fastKw}kW 이상)이 있는 곳이{" "}
+            {c.fast}곳, 지하 주차장에 있는 곳이 {c.under}곳이에요. 아파트와 이용 제한이 적힌 곳은 뺐어요.{" "}
+            <span className="text-[12px] text-faint">(한국환경공단 {c.date} 기준)</span>
+          </p>
+        )}
+
+        <h2 className="mt-2 px-1 text-[18px] font-bold">내 차라면 며칠에 한 번 충전할까?</h2>
+        <Comparator {...data} initialRegion={r} />
+
+        {near.length > 0 && (
+          <nav aria-label={`${r.sido} 다른 지역`} className="flex flex-col gap-2 px-1 pt-4">
+            <h2 className="text-[13px] font-medium text-sub">{r.sido} 다른 지역</h2>
+            <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-[13px]">
+              {near.map((x) => (
+                <li key={x.code}><Link href={`/region/${x.code}`} className="underline underline-offset-2">{x.name}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <SiteFooter />
+      </main>
+    </>
+  );
+}

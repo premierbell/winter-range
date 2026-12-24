@@ -8,7 +8,7 @@ import CarCard from "./CarCard";
 import ChargerMap from "./ChargerMap";
 import type { Road } from "./KmQuestion";
 import { coldDays, DEFAULT_HOURS, loadNow, loadStation, nowVsLast, type NowWeather, type StationWeather } from "@/lib/weather";
-import { regionLabel } from "./RegionQuestion";
+import { regionLabel, winterLabel } from "@/lib/place";
 import type { Pick } from "./Comparator";
 
 const WINDOWS: { id: string; label: string; hours: number[] }[] = [
@@ -17,7 +17,6 @@ const WINDOWS: { id: string; label: string; hours: number[] }[] = [
   { id: "night", label: "밤·새벽 (21–6시)", hours: [21, 22, 23, 0, 1, 2, 3, 4, 5, 6] },
   { id: "all", label: "하루 종일", hours: Array.from({ length: 24 }, (_, h) => h) },
 ];
-const winterLabel = (l: string) => `${l.slice(2, 4)}–${l.slice(5)} 겨울`;
 
 type Props = { cars: Car[]; picks: Pick[]; region: Region; km: number; road: Road; quotes: Record<string, Quote[]>; pages: Record<string, GenPage> };
 
