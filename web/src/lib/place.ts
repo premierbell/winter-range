@@ -6,6 +6,11 @@ const SHORT: Record<string, string> = {
   세종특별자치시: "세종", 경기도: "경기", 강원특별자치도: "강원", 충청북도: "충북", 충청남도: "충남", 전북특별자치도: "전북",
   전남광주통합특별시: "전남·광주", 경상북도: "경북", 경상남도: "경남", 제주특별자치도: "제주",
 };
+/** 시도 순서(SHORT에 적은 순서: 특별·광역시 → 도) */
+export const sidoOrder = (a: string, b: string) => {
+  const k = Object.keys(SHORT);
+  return (k.indexOf(a) + 1 || 99) - (k.indexOf(b) + 1 || 99);
+};
 export const shortSido = (s: string) => SHORT[s] ?? s;
 export const regionLabel = (r: Region) => (r.sido === r.name ? shortSido(r.sido) : `${shortSido(r.sido)} ${r.name}`);
 

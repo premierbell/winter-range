@@ -135,6 +135,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
                 <li key={c.key}><Link href={`/car/${c.key}`} className="underline underline-offset-2">{c.name}</Link></li>
               ))}
             </ul>
+            <Link href="/car" className="self-start text-[13px] font-medium text-brand">차종 전체 보기 ›</Link>
           </nav>
         )}
 

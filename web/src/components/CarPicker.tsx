@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Car } from "@/lib/cars";
+import { brandList, brandOf } from "@/lib/brand";
 import { kmRange, shortWeek } from "@/lib/format";
 
 type Props = {
@@ -21,7 +22,13 @@ const byOriginThenName = (a: Car, b: Car) =>
 /** 빈 칸을 누르면 그 아래에 열리는 차 고르기 패널(인라인). */
 export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onPick, onClose }: Props) {
   const usedGroups = groups.filter((g) => cars.some((c) => c.group === g));
+  const brands = useMemo(() => brandList(cars.map((c) => c.name)), [cars]);
+  const [mode, setMode] = useState<"group" | "brand">("group");
   const [group, setGroup] = useState<string>(usedGroups[1] ?? usedGroups[0]);
+  const [brand, setBrand] = useState<string>(brands[0]);
+  const chips = mode === "group" ? usedGroups : brands;
+  const chip = mode === "group" ? group : brand;
+  const setChip = mode === "group" ? setGroup : setBrand;
   const [q, setQ] = useState("");
   const search = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -39,10 +46,10 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
   const list = useMemo(() => {
     const hit = query
       ? cars.filter((c) => c.name.toLowerCase().replace(/\s+/g, "").includes(query))
-      : cars.filter((c) => c.group === group);
+      : cars.filter((c) => (mode === "group" ? c.group === group : brandOf(c.name) === brand));
     const sorted = [...hit].sort(byOriginThenName);
     return { now: sorted.filter((c) => c.mention === "thisWeek"), recent: sorted.filter((c) => c.mention === "recent") };
-  }, [cars, group, query]);
+  }, [cars, group, brand, mode, query]);
 
   const row = (c: Car) => {
     const isTaken = taken.includes(c.key);
@@ -58,7 +65,7 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
             <span className="block truncate text-[15px] font-medium">{c.name}</span>
             <span className="text-xs text-faint">
               {c.origin}
-              {query && ` · ${c.group}`}
+              {(query || mode === "brand") && ` · ${c.group}`}
               {c.mention === "recent" && ` · ${shortWeek(c.lastWeek)} 주에 언급`}
             </span>
           </span>
@@ -96,21 +103,37 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
           className="h-12 rounded-xl bg-bg px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
         />
         {!query && (
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="tablist" aria-label="차급">
-            {usedGroups.map((g) => (
-              <button
-                key={g}
-                type="button"
-                role="tab"
-                aria-selected={g === group}
-                onClick={() => setGroup(g)}
-                className={`h-9 shrink-0 rounded-full px-4 text-sm font-medium transition-colors ${
-                  g === group ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"
-                }`}
-              >
-                {g}
-              </button>
-            ))}
+          <div className="flex flex-col gap-2">
+            <div className="flex self-start rounded-lg bg-bg p-0.5 text-[13px]" role="radiogroup" aria-label="나눠 보기">
+              {([["group", "차급별"], ["brand", "제조사별"]] as const).map(([m, label]) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === m}
+                  onClick={() => setMode(m)}
+                  className={`h-8 rounded-md px-3 font-medium ${mode === m ? "bg-card text-ink shadow-sm" : "text-sub"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="tablist" aria-label={mode === "group" ? "차급" : "제조사"}>
+              {chips.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  role="tab"
+                  aria-selected={g === chip}
+                  onClick={() => setChip(g)}
+                  className={`h-9 shrink-0 rounded-full px-4 text-sm font-medium transition-colors ${
+                    g === chip ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"
+                  }`}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>

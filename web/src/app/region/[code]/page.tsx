@@ -108,6 +108,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
                 <li key={x.code}><Link href={`/region/${x.code}`} className="underline underline-offset-2">{x.name}</Link></li>
               ))}
             </ul>
+            <Link href="/region" className="self-start text-[13px] font-medium text-brand">지역 전체 보기 ›</Link>
           </nav>
         )}
 
