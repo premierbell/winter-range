@@ -1,7 +1,8 @@
 import Link from "next/link";
-import Comparator from "@/components/Comparator";
+import SharedComparator from "@/components/SharedComparator";
 import { SiteFooter, SiteHeader, SourceLine } from "@/components/SiteChrome";
 import { comparatorData } from "@/lib/comparatorData";
+import talk from "@/data/winter_talk.json";
 
 export default function Home() {
   const data = comparatorData();
@@ -12,13 +13,16 @@ export default function Home() {
         <section className="flex flex-col gap-2 px-1">
           <SourceLine week={data.latestWeek} />
           <h1 className="text-[26px] leading-tight font-bold sm:text-[30px]">
-            AI가 말한 전기차 주행거리,
+            AI가 말한 전기차 주행거리,{" "}
             <br />
             우리 동네 겨울에도 맞을까?
           </h1>
+          <Link href="/about#why" className="flex min-h-10 items-center self-start text-[14px] text-sub underline decoration-line underline-offset-4 hover:text-ink">
+            최근 4주 AI 답변 속 주행거리 숫자 {talk.km}개 중 겨울 숫자는 {talk.coldKm}개였어요 ›
+          </Link>
         </section>
 
-        <Comparator {...data} />
+        <SharedComparator {...data} />
 
         <nav aria-label="차종별·지역별로 보기" className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link href="/car" className="flex items-center justify-between rounded-3xl bg-card p-5 hover:bg-white/70">

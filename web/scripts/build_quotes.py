@@ -1,18 +1,19 @@
 """GenRank AI 답변 → 차종별 인용문.
-입력: probe/ev/genrank/{question}/{week}.json (최근 4주), web/src/data/cars.json(이름 판정)
+입력: {GENRANK_DIR}/{question}/{week}.json (최근 4주. 기본 probe/ev/genrank, 매주 자동 갱신 때는 임시 폴더),
+      web/src/data/cars.json(이름 판정)
 출력: web/src/data/quotes.json  {carKey: [quote...]}  — 짧은 발췌(이름이 나온 한 줄/표 한 행)만.
 """
-import json, re, glob, collections
+import json, os, re, glob, collections
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 cars = json.load(open(R / 'web/src/data/cars.json'))
 NAMES = cars['names']
 AI = {'GPT-6 Luna': 'ChatGPT', 'Claude Haiku 5.5': 'Claude', 'Gemini 3.5 Flash-Lite': 'Gemini',
-      'Google AI Overviews': '구글 AI 개요', 'Naver AI Tab': '네이버 AI탭', 'Naver AI Briefing': '네이버 AI 브리핑'}
+      'Google AI Overviews': '구글 AI 개요', 'Google AI Mode': '구글 AI 모드', 'Microsoft Copilot': 'Copilot', 'Naver AI Tab': '네이버 AI탭', 'Naver AI Briefing': '네이버 AI 브리핑'}
 NUM = r'(?<![\d.])(\d{3})(?:\.\d)?\s?(?:km|㎞)(?!/h)'
 MAXLEN = 140
 import importlib.util
-_sp = importlib.util.spec_from_file_location('ba', R / 'probe/ev/build_aliases.py'); _ba = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_ba)
+_sp = importlib.util.spec_from_file_location('ba', R / 'pipeline/build_aliases.py'); _ba = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_ba)
 PAT = {m[0]: m[3] for m in _ba.M}  # 차종별 GenRank 이름 패턴
 
 def official(key):
@@ -29,6 +30,7 @@ def clean(line):
     l = re.sub(r'\[([^\]]+)\]\(https?://[^)]+\)', r'\1', l)              # [text](url)
     l = re.sub(r'\(https?://[^)]*\)|https?://\S+', '', l)
     l = re.sub(r'\[\d+\]|\s\d\s(?=[,|/]|$)', ' ', l)                       # 각주 [1], ' 1 '
+    l = re.sub(r'\[강조 표시 (?:시작|끝)\]', ' ', l)                   # 구글 AI 개요 강조 표시(예전 원문에 섞여 있었음)
     l = l.replace('**', '').replace('\\(', '(').replace('\\)', ')').replace('\\~', '~')
     if l.strip().startswith('|'):
         cells = [c.strip() for c in l.strip().strip('|').split('|')]
@@ -43,7 +45,8 @@ def cut(text, name):
     t = text[s:s + MAXLEN]
     return ('…' if s > 0 else '') + t.rstrip() + ('…' if s + MAXLEN < len(text) else '')
 
-files = sorted(glob.glob(str(R / 'probe/ev/genrank/*/*.json')))
+SRC = Path(os.environ.get('GENRANK_DIR') or R / 'probe/ev/genrank')
+files = sorted(glob.glob(str(SRC / '*/*.json')))
 weeks = sorted({Path(f).stem for f in files})[-4:]
 out = collections.defaultdict(list)
 slugs = collections.defaultdict(collections.Counter)  # 차종 → GenRank 이름 페이지(/e/slug) 후보

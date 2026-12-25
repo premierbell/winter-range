@@ -9,3 +9,6 @@
 !/docs/DECISION_LOG.md
 !/pipeline/
 !/.github/
+
+# 파이썬 캐시
+__pycache__/

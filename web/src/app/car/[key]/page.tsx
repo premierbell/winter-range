@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Comparator from "@/components/Comparator";
+import SharedComparator from "@/components/SharedComparator";
 import { SiteFooter, SiteHeader, SourceLine } from "@/components/SiteChrome";
 import { CATALOG } from "@/lib/cars";
 import { comparatorData } from "@/lib/comparatorData";
 import { kmRange, shortWeek, wonRange } from "@/lib/format";
 import { GENRANK_PAGES, QUOTES } from "@/lib/quotes";
+import { carFacts, findCar } from "@/lib/carFacts";
 
-const find = (key: string) => CATALOG.cars.find((c) => c.key === key);
+const find = findCar;
 
 // 페이지 전체가 주소(차종·지역)로 정해져서 공유 App Shell이 없다 — 미리 만든 HTML은 그대로, 링크 이동만 페이지별로 그린다
 export const instant = false;
@@ -17,14 +18,7 @@ export function generateStaticParams() {
   return CATALOG.cars.map((c) => ({ key: c.key }));
 }
 
-function facts(key: string) {
-  const car = find(key)!;
-  const labels = car.trims.flatMap((t) => (t.labelKm ? [t.labelKm, t.labelKmMax ?? t.labelKm] : [t.roomKm]));
-  const lows = car.trims.map((t) => t.lowKm);
-  const keeps = car.trims.map((t) => Math.round((t.lowKm / t.roomKm) * 100));
-  const keep = Math.min(...keeps) === Math.max(...keeps) ? `${keeps[0]}%` : `${Math.min(...keeps)}~${Math.max(...keeps)}%`;
-  return { car, labels: kmRange(labels), lows: kmRange(lows), keep };
-}
+const facts = carFacts;
 
 export async function generateMetadata({ params }: PageProps<"/car/[key]">): Promise<Metadata> {
   const { key } = await params;
@@ -87,7 +81,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
             ))}
           </ul>
           {page && (
-            <a href={page.url} target="_blank" rel="noopener" className="self-start text-xs text-sub underline underline-offset-2">
+            <a href={page.url} target="_blank" rel="noopener" className="self-start py-1.5 text-xs text-sub underline underline-offset-2">
               GenRank.com에서 &lsquo;{page.name}&rsquo; 전체 답변 보기 ↗
             </a>
           )}
@@ -125,7 +119,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
         </section>
 
         <h2 className="mt-2 px-1 text-[18px] font-bold">우리 동네 겨울엔 며칠에 한 번 충전할까?</h2>
-        <Comparator {...data} initialCar={key} />
+        <SharedComparator {...data} initialCar={key} />
 
         {same.length > 0 && (
           <nav aria-label={`${car.group} 다른 차`} className="flex flex-col gap-2 px-1 pt-4">
@@ -135,7 +129,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
                 <li key={c.key}><Link href={`/car/${c.key}`} className="underline underline-offset-2">{c.name}</Link></li>
               ))}
             </ul>
-            <Link href="/car" className="self-start text-[13px] font-medium text-brand">차종 전체 보기 ›</Link>
+            <Link href="/car" className="flex min-h-10 items-center self-start text-[13px] font-medium text-brand">차종 전체 보기 ›</Link>
           </nav>
         )}
 

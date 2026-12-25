@@ -6,54 +6,136 @@ import type { Region } from "@/lib/regions";
 import type { GenPage, Quote } from "@/lib/quotes";
 import CarCard from "./CarCard";
 import ChargerMap from "./ChargerMap";
-import type { Road } from "./KmQuestion";
-import { coldDays, DEFAULT_HOURS, loadNow, loadStation, nowVsLast, type NowWeather, type StationWeather } from "@/lib/weather";
+import { ROADS, type Road } from "./KmQuestion";
+import { coldDays, DEFAULT_HOURS, loadArea, loadNow, loadStation, nowVsLast, recentDays, type AreaStation, type NowWeather, type Src, type StationWeather } from "@/lib/weather";
 import { regionLabel, winterLabel } from "@/lib/place";
+import { KMA_ASOS, KMA_AWS } from "@/lib/source";
 import type { Pick } from "./Comparator";
 
-const WINDOWS: { id: string; label: string; hours: number[] }[] = [
-  { id: "commute", label: "출퇴근 (7–9시, 18–20시)", hours: DEFAULT_HOURS },
-  { id: "day", label: "낮 (10–17시)", hours: [10, 11, 12, 13, 14, 15, 16, 17] },
-  { id: "night", label: "밤·새벽 (21–6시)", hours: [21, 22, 23, 0, 1, 2, 3, 4, 5, 6] },
-  { id: "all", label: "하루 종일", hours: Array.from({ length: 24 }, (_, h) => h) },
+const WINDOWS: { id: string; label: string; short: string; hours: number[] }[] = [
+  { id: "commute", label: "출퇴근 (7–9시, 18–20시)", short: "출퇴근 시간", hours: DEFAULT_HOURS },
+  { id: "day", label: "낮 (10–17시)", short: "낮", hours: [10, 11, 12, 13, 14, 15, 16, 17] },
+  { id: "night", label: "밤·새벽 (21–6시)", short: "밤·새벽", hours: [21, 22, 23, 0, 1, 2, 3, 4, 5, 6] },
+  { id: "all", label: "하루 종일", short: "하루", hours: Array.from({ length: 24 }, (_, h) => h) },
 ];
 
-type Props = { cars: Car[]; picks: Pick[]; region: Region; km: number; road: Road; quotes: Record<string, Quote[]>; pages: Record<string, GenPage> };
+type Props = {
+  cars: Car[]; picks: Pick[]; region: Region; km: number; road: Road; onRoad: (r: Road) => void;
+  quotes: Record<string, Quote[]>; pages: Record<string, GenPage>;
+  local: { code: string; stn: number } | null; onLocal: (v: { code: string; stn: number } | null) => void;
+};
 
-export default function Results({ cars, picks, region, km, road, quotes, pages }: Props) {
+export default function Results({ cars, picks, region, km, road, onRoad, quotes, pages, local, onLocal }: Props) {
   const [useAlt, setUseAlt] = useState(false);
   const [win, setWin] = useState(WINDOWS[0]);
-  const [got, setGot] = useState<{ stn: number; w?: StationWeather; err?: string } | null>(null);
-  const [nowGot, setNowGot] = useState<{ stn: number; n: NowWeather | null } | null>(null);
-  const stn = useAlt && region.alt ? region.alt : region.stn;
+  // 동네 관측소(AWS): 시군구 안 목록과 고른 관측소. 지역이 바뀌면 code가 달라져 자동으로 무시됨
+  const [area, setArea] = useState<{ code: string; list: AreaStation[] } | null>(null);
+  const [listOpen, setListOpen] = useState(false);
+  const areaList = area?.code === region.code ? area.list : [];
+  const mine = local?.code === region.code ? areaList.find((x) => x.stn === local.stn) ?? null : null;
+  const src: Src = mine ? "aws" : "asos";
+  const stn = mine ? mine.stn : useAlt && region.alt ? region.alt : region.stn;
+  const key = `${src}:${stn}`;
 
+  const [got, setGot] = useState<{ key: string; w?: StationWeather; err?: string } | null>(null);
+  const [tries, setTries] = useState(0);
+  const [nowGot, setNowGot] = useState<{ key: string; n: NowWeather | null } | null>(null);
   useEffect(() => {
     let alive = true;
-    loadStation(stn).then(
-      (w) => alive && setGot({ stn, w }),
-      (e: Error) => alive && setGot({ stn, err: e.message }),
+    loadStation(stn, src).then(
+      (w) => alive && setGot({ key, w }),
+      (e: Error) => alive && setGot({ key, err: e.message }),
     );
-    loadNow(stn).then((n) => alive && setNowGot({ stn, n }));
+    loadNow(stn, src).then((n) => alive && setNowGot({ key, n }));
     return () => { alive = false; };
-  }, [stn]);
-  const cur = got?.stn === stn ? got : null; // 관측소를 바꾸면 새 자료가 올 때까지 비움
+  }, [stn, src, key, tries]);
+  useEffect(() => {
+    let alive = true;
+    loadArea(region.code).then((list) => alive && setArea({ code: region.code, list }));
+    return () => { alive = false; };
+  }, [region.code]);
+  const cur = got?.key === key ? got : null; // 관측소를 바꾸면 새 자료가 올 때까지 비움
   const w = cur?.w ?? null, err = cur?.err ?? null;
 
   const counts = w ? coldDays(w, win.hours) : null;
-  const nowData = nowGot?.stn === stn ? nowGot.n : null;
+  const nowData = nowGot?.key === key ? nowGot.n : null;
   const now = w && nowData ? nowVsLast(nowData, w, win.hours) : null;
-  const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
+  const recent = nowData ? recentDays(nowData, win.hours) : [];
+  const last = recent.at(-1);
   const dist = useAlt ? region.altKm : region.km;
+
+  const list = areaList;
+  const lastKey = list[0] ? Object.keys(list[0].days).sort().at(-1)! : null;
+  const ranged = lastKey ? list.filter((x) => x.full[lastKey]).map((x) => x.days[lastKey]) : [];
+  const spread = ranged.length > 1 ? [Math.min(...ranged), Math.max(...ranged)] : null;
 
   return (
     <section id="result" aria-labelledby="result-title" className="rise flex flex-col gap-3">
       <h2 id="result-title" className="sr-only">결과</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex rounded-lg bg-card p-0.5 text-[13px]" role="radiogroup" aria-label="주로 달리는 길">
+          {ROADS.map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              role="radio"
+              aria-checked={road === x.id}
+              onClick={() => onRoad(x.id)}
+              className={`h-10 rounded-md px-3 font-medium ${road === x.id ? "bg-ink text-white" : "text-sub"}`}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+        <ShareButton />
+      </div>
 
       <div className="flex flex-col gap-3 rounded-3xl bg-ink p-5 text-white sm:p-6">
         <p className="text-[13px] text-white/70">
-          {regionLabel(region)} · {win.label} 기온이 <strong className="text-white">영하 7도 이하</strong>였던 날
+          {regionLabel(region)} 겨울, <strong className="text-white">영하 7도 이하</strong>였던 날 · 어느 시간대 기온으로 볼까요?
         </p>
-        {err && <p className="text-sm">{err} 잠시 뒤 다시 열어 주세요.</p>}
+        <div role="group" aria-label="어느 시간대 기온으로 볼까요" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 [scrollbar-width:none]">
+          {WINDOWS.map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              aria-pressed={x.id === win.id}
+              onClick={() => setWin(x)}
+              className={`h-10 shrink-0 rounded-full px-3 text-xs ${x.id === win.id ? "bg-white text-ink" : "bg-white/10 text-white/80 hover:bg-white/20"}`}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+        {err && (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <p>{err}</p>
+            <button type="button" onClick={() => { setGot(null); setTries((t) => t + 1); }} className="h-10 rounded-lg bg-white px-3 font-medium text-ink">
+              다시 불러오기
+            </button>
+          </div>
+        )}
+        {now && last && last.min !== null && (
+          <div className="flex flex-col gap-2.5">
+            <p className="text-[15px] leading-snug">
+              {dayName(last.date)} {win.short} 최저{" "}
+              <strong className={`text-[22px] ${last.cold ? "text-[#9cc8ff]" : "text-white"}`}>{fmtC(last.min)}</strong>
+              <span className="block text-[13px] text-white/75">
+                {last.cold ? "영하 7도 이하였어요. 그런 날엔 아래 충전 주기대로 생각하세요." : "영하 7도보다 따뜻했어요."}
+              </span>
+            </p>
+            <ol className="flex max-w-md items-end justify-between gap-1" aria-label={`최근 ${recent.length}일 ${win.label} 최저 기온`}>
+              {recent.map((d) => (
+                <li key={d.date} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                  <span className={`text-[11px] tabular-nums ${d.cold ? "text-[#9cc8ff]" : "text-white/70"}`}>{d.min === null ? "–" : fmtC(d.min, true)}</span>
+                  <span aria-hidden className={`size-2.5 rounded-full ${d.cold ? "bg-[#64a8ff]" : "border border-white/35"}`} />
+                  <span className="text-[11px] text-white/50">{wd(d.date)}</span>
+                  <span className="sr-only">{d.cold ? "영하 7도 이하" : ""}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
         {now && (
           <div className="rounded-2xl bg-white/10 px-4 py-3">
             <span className="text-xs text-white/70">올겨울 지금까지 · 12/1–{md(now.through)}</span>
@@ -69,47 +151,116 @@ export default function Results({ cars, picks, region, km, road, quotes, pages }
           </div>
         )}
         {!err && (
-          <div className="grid grid-cols-3 gap-2" aria-busy={!counts}>
-            {(counts ?? [0, 1, 2].map(() => null)).map((c, i) => (
-              <div key={i} className="flex flex-col">
-                <span className="text-xs text-white/60">{c ? winterLabel(c.label) : "…"}</span>
-                <span className="text-[26px] leading-tight font-bold">{c ? `${c.days}일` : "—"}</span>
-                {c && counts!.some((x) => x.severe > 0) && (
-                  <span className="text-[12px] text-[#9cc8ff]">그중 −15도 이하 {c.severe}일</span>
-                )}
-                {c && c.missing > 0 && <span className="text-[11px] text-white/50">기록 빠진 날 {c.missing}일</span>}
-              </div>
-            ))}
-          </div>
+          <ul className="flex flex-col gap-2" aria-busy={!counts} aria-label="지난 세 겨울">
+            {(counts ?? [0, 1, 2].map(() => null)).map((c, i) => {
+              const max = Math.max(1, ...(counts ?? []).map((x) => x.days));
+              return (
+                <li key={i} className="grid grid-cols-[76px_1fr_auto] items-center gap-x-3">
+                  <span className="text-[13px] text-white/70">{c ? winterLabel(c.label) : "…"}</span>
+                  <span className="h-2.5 overflow-hidden rounded-full bg-white/10">
+                    {c && <span className="block h-full rounded-full bg-[#64a8ff]" style={{ width: `${Math.max(2, (c.days / max) * 100)}%` }} />}
+                  </span>
+                  <span className="min-w-12 text-right text-[20px] leading-tight font-bold tabular-nums">{c ? `${c.days}일` : "—"}</span>
+                  {c && (c.severe > 0 || c.missing > 0) && (
+                    <span className="col-start-2 col-end-4 -mt-0.5 text-[12px] text-white/55">
+                      {counts!.some((x) => x.severe > 0) && <span className="text-[#9cc8ff]">그중 −15도 이하 {c.severe}일</span>}
+                      {c.severe > 0 && c.missing > 0 && " · "}
+                      {c.missing > 0 && `기록 빠진 날 ${c.missing}일`}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         )}
         <p className="text-xs leading-relaxed text-white/60">
           {counts?.some((x) => x.severe > 0) && (
-            <>−15도 이하는 인증 조건(−7도)보다 훨씬 추운 날이라, 주행거리가 인증값보다 더 줄 수 있어요.<br /></>
+            <span className="block">−15도 이하는 인증 조건(−7도)보다 훨씬 추운 날이라, 주행거리가 인증값보다 더 줄 수 있어요.</span>
           )}
-          기온 기준: 기상청 {w?.name ?? (useAlt ? region.altName : region.stnName)} 관측소 · {dist}km 거리
-          {w ? ` · 해발 ${Math.round(w.ht)}m` : ""} · 겨울 = 12월~2월
-          {region.alt && (
+          {mine ? (
+            <>기온 기준: 기상청 동네 관측소(AWS) {mine.name} · {mine.addr}{` · 해발 ${Math.round(mine.ht)}m`} · 겨울 = 12월~2월</>
+          ) : (
             <>
-              {" · "}
-              <button type="button" onClick={() => setUseAlt(!useAlt)} className="text-white underline underline-offset-2">
-                {useAlt ? `${region.stnName} 관측소로 돌아가기` : `${region.altName} 관측소(${region.altKm}km)로 보기`}
-              </button>
+              기온 기준: 기상청 {w?.name ?? (useAlt ? region.altName : region.stnName)} 관측소 · {dist}km 거리
+              {w ? ` · 해발 ${Math.round(w.ht)}m` : ""} · 겨울 = 12월~2월
+              {region.alt && list.length === 0 && (
+                <>
+                  {" · "}
+                  <button type="button" onClick={() => setUseAlt(!useAlt)} className="text-white underline underline-offset-2">
+                    {useAlt ? `${region.stnName} 관측소로 돌아가기` : `${region.altName} 관측소(${region.altKm}km)로 보기`}
+                  </button>
+                </>
+              )}
             </>
           )}
+          {" "}<span className="block">{mine ? KMA_AWS : KMA_ASOS}</span>
         </p>
-        <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 [scrollbar-width:none]">
-          {WINDOWS.map((x) => (
+        {list.length > 0 && (
+          <div className="rounded-2xl bg-white/10">
             <button
-              key={x.id}
               type="button"
-              aria-pressed={x.id === win.id}
-              onClick={() => setWin(x)}
-              className={`h-8 shrink-0 rounded-full px-3 text-xs ${x.id === win.id ? "bg-white text-ink" : "bg-white/10 text-white/80 hover:bg-white/20"}`}
+              aria-expanded={listOpen}
+              onClick={() => setListOpen(!listOpen)}
+              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
             >
-              {x.label}
+              <span className="text-[13px]">
+                <strong className="text-white">{regionLabel(region)} 안 동네 관측소 {list.length}곳</strong>
+                {spread && spread[0] !== spread[1] && (
+                  <span className="text-white/70"> · {winterLabel(lastKey!)} {spread[0]}~{spread[1]}일로 차이 나요</span>
+                )}
+                <span className="block text-[12px] text-white/60">사는 곳과 가까운 관측소를 고르면 그 기록으로 다시 세요</span>
+              </span>
+              <span aria-hidden className={`text-white/60 transition-transform ${listOpen ? "rotate-180" : ""}`}>▾</span>
             </button>
-          ))}
-        </div>
+            {listOpen && (
+              <ul className="border-t border-white/10 pb-1">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onLocal(null)}
+                    aria-pressed={!mine}
+                    className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-[13px] ${!mine ? "bg-white/10" : "hover:bg-white/5"}`}
+                  >
+                    <span className="flex-1">
+                      {useAlt && region.alt ? region.altName : region.stnName} <span className="text-white/50">· 시군구 대표(기본)</span>
+                    </span>
+                    {!mine && <span className="text-[12px] text-[#9cc8ff]">보는 중</span>}
+                  </button>
+                </li>
+                {list.map((x) => {
+                  const on = mine?.stn === x.stn;
+                  return (
+                    <li key={x.stn}>
+                      <button
+                        type="button"
+                        onClick={() => onLocal({ code: region.code, stn: x.stn })}
+                        aria-pressed={on}
+                        className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-[13px] ${on ? "bg-white/10" : "hover:bg-white/5"}`}
+                      >
+                        <span className="min-w-0 flex-1">
+                          {x.name}
+                          <span className="block truncate text-[11px] text-white/50">{x.addr} · 해발 {Math.round(x.ht)}m</span>
+                        </span>
+                        <span className="shrink-0 text-right text-[12px]">
+                          {on ? (
+                            <span className="text-[#9cc8ff]">보는 중</span>
+                          ) : lastKey && x.full[lastKey] ? (
+                            <span className="text-white/80">{winterLabel(lastKey)} {x.days[lastKey]}일</span>
+                          ) : (
+                            <span className="text-white/40">기록 일부 빠짐</span>
+                          )}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+                <li className="px-4 pt-1.5 pb-2 text-[11px] text-white/50">
+                  날 수는 출퇴근 시간 기준(기록이 3일 넘게 빠진 겨울은 빼요) · {KMA_AWS}
+                </li>
+              </ul>
+            )}
+          </div>
+        )}
       </div>
 
       <div className={`grid gap-3 ${picks.length > 1 ? "sm:grid-cols-2" : ""}`}>
@@ -119,6 +270,8 @@ export default function Results({ cars, picks, region, km, road, quotes, pages }
       </div>
 
       <ChargerMap code={region.code} place={regionLabel(region)} lat={region.lat} lng={region.lng} />
+
+      <Subsidy region={region} names={picks.map((p) => cars.find((c) => c.key === p.key)!.name)} />
 
       <Factors road={road} />
     </section>
@@ -153,6 +306,72 @@ function Factors({ road }: { road: Road }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** 지금 주소(결과가 담긴 공유 링크)를 복사하거나, 휴대폰이면 공유 창으로. 복사가 막히면 링크를 보여 줌 */
+function ShareButton() {
+  const [state, setState] = useState<"idle" | "done" | string>("idle");
+  const share = async () => {
+    const url = window.location.href;
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch {
+        /* 취소하면 복사로 */
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setState("done");
+      setTimeout(() => setState("idle"), 2000);
+    } catch {
+      setState(url);
+    }
+  };
+  if (state !== "idle" && state !== "done")
+    return <input readOnly value={state} onFocus={(e) => e.target.select()} aria-label="결과 링크" className="h-10 min-w-0 flex-1 rounded-lg bg-card px-3 text-[12px]" />;
+  return (
+    <button type="button" onClick={share} className="h-10 rounded-lg bg-card px-3 text-[13px] font-medium text-brand">
+      {state === "done" ? "링크를 복사했어요" : "결과 링크 복사"}
+    </button>
+  );
+}
+
+const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+const wd = (iso: string) => WD[new Date(`${iso}T00:00:00Z`).getUTCDay()];
+/** 짧게는 소수점 버림(−6.6 → −6): 영하 7도 이하 점 색과 숫자가 어긋나지 않게 */
+const fmtC = (n: number, short = false) => {
+  const v = short ? Math.trunc(n) : Math.round(n * 10) / 10;
+  return `${v < 0 ? "−" : ""}${short ? Math.abs(v) : Math.abs(v).toFixed(1)}도`;
+};
+/** 어제면 '어제', 아니면 '12/23(화)' (한국 시간 기준) */
+function dayName(iso: string) {
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const y = new Date(new Date(`${today}T00:00:00Z`).getTime() - 86400000).toISOString().slice(0, 10);
+  return iso === y ? `어제(${md(iso)})` : `${md(iso)}(${wd(iso)})`;
+}
+
+/** 결과 다음 할 일: 보조금 계산기(무공해차 통합누리집). 주소로 차·지역을 넘길 수 없어 무엇을 고를지 적어 둔다 */
+function Subsidy({ region, names }: { region: Region; names: string[] }) {
+  const place = region.sido === region.name ? region.sido : `${region.sido} › ${region.name}`;
+  return (
+    <section aria-labelledby="subsidy-title" className="flex flex-col gap-2 rounded-3xl bg-card p-5">
+      <h3 id="subsidy-title" className="text-[17px] font-bold">보조금은 지역마다 달라요</h3>
+      <p className="text-[14px] leading-relaxed text-sub">
+        무공해차 통합누리집 보조금 계산기에서 <strong className="text-ink">{place}</strong>와 차종({names.join(", ")})을 고르면 예상 보조금이 나와요. 지자체 예산이 떨어지면 마감될 수 있어요.
+      </p>
+      <a
+        href="https://ev.or.kr/nportal/buySupprt/initSubsiCalcAction.do"
+        target="_blank"
+        rel="noopener"
+        className="flex min-h-11 items-center self-start rounded-xl bg-brand-soft px-4 text-[14px] font-medium text-brand hover:bg-[#d6e9ff]"
+      >
+        보조금 계산기 열기 ↗
+      </a>
     </section>
   );
 }

@@ -112,7 +112,7 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
                   role="radio"
                   aria-checked={mode === m}
                   onClick={() => setMode(m)}
-                  className={`h-8 rounded-md px-3 font-medium ${mode === m ? "bg-card text-ink shadow-sm" : "text-sub"}`}
+                  className={`h-10 rounded-md px-3 font-medium ${mode === m ? "bg-card text-ink shadow-sm" : "text-sub"}`}
                 >
                   {label}
                 </button>

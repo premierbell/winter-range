@@ -71,6 +71,7 @@ export default function ChargerMap({ code, place, lat, lng }: Props) {
   const [sel, setSel] = useState<Station | null>(null);
   const [mapState, setMapState] = useState<"loading" | "ok" | "off">("loading");
   const [listOpen, setListOpen] = useState(false);
+  const [tries, setTries] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<{ k: Kakao; map: KMap } | null>(null);
 
@@ -81,7 +82,7 @@ export default function ChargerMap({ code, place, lat, lng }: Props) {
       () => { if (live) setFailed(code); },
     );
     return () => { live = false; };
-  }, [code]);
+  }, [code, tries]);
   const data = got?.code === code ? got : null;
 
   const shown = useMemo(() => {
@@ -132,36 +133,35 @@ export default function ChargerMap({ code, place, lat, lng }: Props) {
 
   const count = (f: Filter) =>
     !data ? 0 : f === "fast" ? data.stations.filter((x) => x.fast).length : f === "under" ? data.stations.filter((x) => x.under).length : data.stations.length;
-  const chips: [Filter, string][] = [["all", "전체"], ["fast", "급속"], ["under", "지하 주차장"]];
+  const chips: [Filter, string][] = [["all", "공용"], ["fast", "급속"], ["under", "지하 주차장"]];
 
   return (
     <section aria-labelledby="charger-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
       <div>
         <h3 id="charger-title" className="text-[17px] font-bold">{place}의 충전소</h3>
-        <p className="mt-0.5 text-[13px] text-sub">누구나 쓸 수 있는 곳만 보여요. 아파트, 그리고 &lsquo;외부인 사용불가&rsquo;처럼 이용 제한이 적힌 곳은 뺐어요.</p>
+        <p className="mt-0.5 text-[13px] text-sub">누구나 쓸 수 있는 곳만 보여요(아파트처럼 이용이 제한된 곳은 뺌).</p>
       </div>
 
-      {failed === code && <p className="text-sm text-sub">충전소 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>}
+      {failed === code && (
+        <div className="flex flex-wrap items-center gap-2 text-sm text-sub">
+          <p>충전소 정보를 불러오지 못했어요.</p>
+          <button type="button" onClick={() => { setFailed(null); setTries((t) => t + 1); }} className="h-10 rounded-lg bg-bg px-3 font-medium text-ink hover:bg-line">
+            다시 불러오기
+          </button>
+        </div>
+      )}
 
-      <dl className="grid grid-cols-3 gap-2" aria-busy={!data}>
-        {chips.map(([f]) => (
-          <div key={f} className="rounded-2xl bg-bg px-3 py-2.5">
-            <dt className="text-[12px] text-sub">{f === "all" ? "공용 충전소" : f === "fast" ? `급속(${data?.fastKw ?? 50}kW+) 있는 곳` : "지하 주차장"}</dt>
-            <dd className="text-[20px] font-bold">{data ? `${count(f).toLocaleString()}곳` : "…"}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div role="group" aria-label="충전소 거르기" className="flex flex-wrap gap-1.5">
+      <div role="group" aria-label="충전소 거르기" aria-busy={!data} className="flex flex-wrap gap-1.5">
         {chips.map(([f, label]) => (
           <button
             key={f}
             type="button"
             aria-pressed={filter === f}
             onClick={() => { setFilter(f); setSel(null); }}
-            className={`h-9 rounded-full px-3.5 text-[13px] ${filter === f ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"}`}
+            className={`h-10 rounded-full px-3.5 text-[13px] ${filter === f ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"}`}
           >
-            {label}
+            {label}{" "}
+            <strong className="font-bold tabular-nums">{data ? `${count(f).toLocaleString()}곳` : failed === code ? "–" : "…"}</strong>
           </button>
         ))}
       </div>
@@ -204,7 +204,7 @@ export default function ChargerMap({ code, place, lat, lng }: Props) {
       </div>
 
       <p className="text-[11px] text-faint">
-        출처: 한국환경공단 전기자동차 충전소 정보 · {data?.date ?? "…"} 기준 · 지금 비어 있는지(실시간)는 충전 앱에서 확인하세요.
+        출처: 한국환경공단 전기자동차 충전소 정보 · {data?.date ?? "…"} 기준 · 급속은 {data?.fastKw ?? 50}kW 이상 · 지금 비어 있는지(실시간)는 충전 앱에서 확인하세요.
       </p>
     </section>
   );
@@ -225,7 +225,7 @@ function StationCard({ s, onClose }: { s: Station; onClose: () => void }) {
           <strong className="block text-[15px]">{s.name}</strong>
           <span className="block text-[12px] text-faint">{s.addr}</span>
         </div>
-        <button type="button" onClick={onClose} aria-label="닫기" className="h-8 w-8 shrink-0 rounded-lg text-faint hover:bg-bg">✕</button>
+        <button type="button" onClick={onClose} aria-label="닫기" className="size-10 shrink-0 rounded-lg text-faint hover:bg-bg">✕</button>
       </div>
       <div className="mt-2 flex flex-wrap gap-1.5 text-[12px]">
         {s.fast > 0 && <span className="rounded-md bg-brand-soft px-2 py-0.5 text-cold">급속 {s.fast}기 · 최대 {s.maxKw}kW</span>}

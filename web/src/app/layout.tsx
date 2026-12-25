@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   openGraph: { siteName: "겨울 주행거리", locale: "ko_KR", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: "겨울 주행거리 — AI가 말한 전기차 주행거리, 우리 동네 겨울에도 맞을까?",
   description:
     "ChatGPT·네이버·구글 AI가 말한 전기차 주행거리를 국내 공식 저온(−7°C) 인증값과 우리 동네 지난 겨울 기온으로 다시 봅니다. AI 답변: Source GenRank.com",

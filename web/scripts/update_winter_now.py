@@ -1,7 +1,8 @@
 """이번 겨울 지금까지 → web/public/weather/now/{stn}.json
 
 기상청 ASOS 시간자료(공공데이터포털)에서 이번 겨울 12/1 ~ 어제(겨울이 끝났으면 2월 말)까지 받아,
-기존 파일이 있으면 이어 받는다: 최근 RECENT일은 매일 다시 받아 시각 단위로 합친다(요청은 여전히 관측소당 1번).
+기존 파일이 있으면 이어 받는다: 최근 TEMP_DAYS(7)일은 매일 다시 받아 시각 단위로 합친다(요청은 여전히 관측소당 1번).
+최근 7일 정시 기온(temps)도 같이 남긴다(화면의 '어제 출퇴근 시간 최저 기온').
 '아직 안 올라온 시각'과 '진짜 결측'을 응답만으로 구분할 수 없어서, 결측은 새 값이 오면 채우고,
 기존에 있던 값은 새 응답이 비어 있어도 지킨다(빈 값으로 덮어쓰지 않는다).
 build_weather.py와 같은 형식(날짜마다 24비트: 영하 7도 이하·영하 15도 이하·결측 시각)으로 저장한다.
@@ -19,7 +20,8 @@ WEB = Path(__file__).resolve().parents[1]
 OUT = WEB / "public" / "weather" / "now"
 URL = "https://apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList"
 THRESH, SEVERE = -7.0, -15.0
-RECENT = 3  # 어제 포함 최근 며칠을 매일 다시 받나
+RECENT = 3  # 어제 포함 최근 며칠을 매일 다시 받나(AWS: 시간당 1번 호출이라 3일)
+TEMP_DAYS = 7  # 화면의 '최근 7일 기온'용으로 정시 기온을 남기는 날 수. ASOS는 관측소당 1번 호출에 7일이 다 와서 7일을 다시 받는다
 
 
 def key():
@@ -117,6 +119,33 @@ def merge(p, start, frm, cold, miss, severe):
     return oc, om, osv
 
 
+def merge_temps(prev, new, through):
+    """정시 기온 {날짜: [24]}를 합쳐 through까지 최근 TEMP_DAYS일만 남긴다. 시각마다 새 값이 있으면 새 값.
+    저장 형식: {"start": 첫 날, "t": [[24], ...]} (없는 시각은 null)"""
+    old = {}
+    if prev and prev.get("temps"):
+        d0 = date.fromisoformat(prev["temps"]["start"])
+        old = {d0 + timedelta(i): v for i, v in enumerate(prev["temps"]["t"])}
+    first = through - timedelta(days=TEMP_DAYS - 1)
+    days = [first + timedelta(i) for i in range(TEMP_DAYS)]
+    t = []
+    for d in days:
+        a, b = old.get(d) or [None] * 24, new.get(d) or [None] * 24
+        t.append([y if y is not None else x for x, y in zip(a, b)])
+    while t and all(v is None for v in t[0]):
+        t.pop(0); first += timedelta(days=1)
+    return {"start": first.isoformat(), "t": t} if t else None
+
+
+def rows_temps(rows):
+    out = {}
+    for r in rows:
+        d = datetime.strptime(r["tm"][:10], "%Y-%m-%d").date()
+        ta = (r.get("ta") or "").strip()
+        out.setdefault(d, [None] * 24)[int(r["tm"][11:13])] = round(float(ta), 1) if ta else None
+    return out
+
+
 def load_prev(stn, name, start):
     f = OUT / f"{stn}.json"
     if not f.exists():
@@ -144,7 +173,7 @@ def main():
         p = prev[stn]
         frm = start
         if p:  # 마지막 날 다음 날부터, 단 최근 RECENT일은 다시
-            recent = max(start, today - timedelta(days=RECENT))
+            recent = max(start, today - timedelta(days=TEMP_DAYS))
             frm = min(date.fromisoformat(p["through"]) + timedelta(days=1), recent)
         if frm > end:
             fresh += 1
@@ -165,7 +194,8 @@ def main():
             cold, miss, severe = merge(p, start, frm, cold, miss, severe)
         print(f"[{n}/{len(stns)}] {stn} {frm}~{end} {len(rows)}행", flush=True)
         out = {"stn": stn, "winter": name, "start": start.isoformat(), "through": end.isoformat(),
-               "thresholdC": THRESH, "cold": cold, "miss": miss, "severe": severe}
+               "thresholdC": THRESH, "cold": cold, "miss": miss, "severe": severe,
+               "temps": merge_temps(p, rows_temps(rows), end)}
         tmp = OUT / f".{stn}.tmp"
         tmp.write_text(json.dumps(out, separators=(",", ":")))
         tmp.rename(OUT / f"{stn}.json")

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Comparator from "@/components/Comparator";
+import SharedComparator from "@/components/SharedComparator";
 import { SiteFooter, SiteHeader, SourceLine } from "@/components/SiteChrome";
 import { comparatorData } from "@/lib/comparatorData";
 import { regionLabel, winterLabel } from "@/lib/place";
 import { REGIONS } from "@/lib/regions";
-import { chargerSummary, regionWinters } from "@/lib/staticData";
+import { KMA_ASOS, KMA_AWS } from "@/lib/source";
+import { areaStations, chargerSummary, regionWinters } from "@/lib/staticData";
 
 const find = (code: string) => REGIONS.find((r) => r.code === code);
 const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
@@ -26,9 +27,11 @@ export async function generateMetadata({ params }: PageProps<"/region/[code]">):
   const c = chargerSummary(code);
   const label = regionLabel(r);
   const title = `${label} 겨울 전기차 주행거리 — 영하 7도 이하인 날은 며칠?`;
+  const a = areaStations(code);
   const days = w ? w.past.map((x) => `${winterLabel(x.label)} ${x.days}일`).join(", ") : null;
   const description = [
     days && `${r.full}에서 출퇴근 시간에 영하 7도 이하였던 날은 ${days}(기상청 ${w!.name} 관측소).`,
+    a.spread && a.spread[0] !== a.spread[1] && `같은 ${r.name} 안에서도 동네 관측소 ${a.list.length}곳 기준 ${winterLabel(a.last!)} ${a.spread[0]}~${a.spread[1]}일로 차이 나요.`,
     w?.now && `올겨울 12/1~${md(w.now.through)} ${w.now.days}일.`,
     c && `공용 충전소 ${c.total}곳.`,
     "차를 고르면 그런 날 며칠에 한 번 충전할지 계산해요.",
@@ -46,6 +49,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
   const data = comparatorData();
   const anySevere = w?.past.some((x) => x.severe > 0) ?? false;
   const near = REGIONS.filter((x) => x.sido === r.sido && x.code !== code);
+  const a = areaStations(code);
 
   return (
     <>
@@ -84,10 +88,49 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
             </ul>
           )}
           <p className="text-xs leading-relaxed text-white/60">
-            {anySevere && <>영하 15도 이하는 인증 조건(영하 7도)보다 훨씬 추운 날이라, 주행거리가 인증값보다 더 줄 수 있어요.<br /></>}
-            기온 기준: 기상청 {w?.name ?? r.stnName} 관측소 · {r.km}km 거리{w ? ` · 해발 ${Math.round(w.ht)}m` : ""} · 겨울 = 12월~2월 · 올겨울은 매일 새벽 전날까지 기록으로 갱신
+            {anySevere && <span className="block">영하 15도 이하는 인증 조건(영하 7도)보다 훨씬 추운 날이라, 주행거리가 인증값보다 더 줄 수 있어요.</span>}
+            기온 기준: 기상청 {w?.name ?? r.stnName} 관측소 · {r.km}km 거리{w ? ` · 해발 ${Math.round(w.ht)}m` : ""} · 겨울 = 12월~2월 · 올겨울은 매일 새벽 전날까지 기록으로 갱신 <span className="block">{KMA_ASOS}</span>
           </p>
         </section>
+
+        {a.list.length > 0 && (
+          <section aria-labelledby="area-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+            <h2 id="area-title" className="text-[18px] font-bold">
+              {r.name} 안 동네 관측소 {a.list.length}곳
+              {a.spread && a.spread[0] !== a.spread[1] && (
+                <span className="block text-[14px] font-normal text-sub">
+                  같은 {r.name}이어도 {winterLabel(a.last!)}에 {a.spread[0]}일에서 {a.spread[1]}일까지 차이 나요.
+                </span>
+              )}
+            </h2>
+            <div className="-mx-1 overflow-x-auto px-1">
+              <table className="w-full min-w-[460px] text-left text-[13px]">
+                <thead className="text-[12px] text-faint">
+                  <tr>
+                    <th className="py-1.5 font-normal">관측소</th>
+                    {a.keys.map((k) => <th key={k} className="py-1.5 text-right font-normal">{winterLabel(k)}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {a.list.map((x) => (
+                    <tr key={x.stn} className="border-t border-line">
+                      <td className="py-2 pr-2">
+                        {x.name}
+                        <span className="block text-[11px] text-faint">{x.addr} · 해발 {Math.round(x.ht)}m</span>
+                      </td>
+                      {a.keys.map((k) => (
+                        <td key={k} className="py-2 text-right">{x.full[k] ? `${x.days[k]}일` : <span className="text-faint">기록 빠짐</span>}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[11px] text-faint">
+              출퇴근 시간(7–9시, 18–20시)에 영하 7도 이하였던 날 · {KMA_AWS} · 그 시간 기록이 3일 넘게 빠진 겨울은 &lsquo;기록 빠짐&rsquo;
+            </p>
+          </section>
+        )}
 
         {c && (
           <p className="px-1 text-[14px] leading-relaxed text-sub">
@@ -98,7 +141,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
         )}
 
         <h2 className="mt-2 px-1 text-[18px] font-bold">내 차라면 며칠에 한 번 충전할까?</h2>
-        <Comparator {...data} initialRegion={r} />
+        <SharedComparator {...data} initialRegion={r} />
 
         {near.length > 0 && (
           <nav aria-label={`${r.sido} 다른 지역`} className="flex flex-col gap-2 px-1 pt-4">
@@ -108,7 +151,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
                 <li key={x.code}><Link href={`/region/${x.code}`} className="underline underline-offset-2">{x.name}</Link></li>
               ))}
             </ul>
-            <Link href="/region" className="self-start text-[13px] font-medium text-brand">지역 전체 보기 ›</Link>
+            <Link href="/region" className="flex min-h-10 items-center self-start text-[13px] font-medium text-brand">지역 전체 보기 ›</Link>
           </nav>
         )}
 

@@ -594,7 +594,7 @@
    },
    {
     "entity": "현대 더 뉴 아이오닉6 롱레인지",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -653,7 +653,7 @@
    },
    {
     "entity": "현대 더 뉴 아이오닉6 롱레인지",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -1377,7 +1377,7 @@
    },
    {
     "entity": "Kia EV9",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -1392,7 +1392,7 @@
    },
    {
     "entity": "Kia EV9",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -1656,7 +1656,7 @@
     "question": "도심용 소형 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-4",
     "week": "2026-12-20",
-    "text": "도심 주행과 주차 편의성, 유지비를 모두 고려한다면 [강조 표시 시작] 현대 캐스퍼 일렉트릭, 기아 레이 EV, 그리고 기아 EV3 세 모델 [강조 표시 끝]",
+    "text": "도심 주행과 주차 편의성, 유지비를 모두 고려한다면 현대 캐스퍼 일렉트릭, 기아 레이 EV, 그리고 기아 EV3 세 모델",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -1849,7 +1849,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-12-13",
-    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 [강조 표시 시작] 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 [강조 표시 끝] 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
+    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -2335,7 +2335,7 @@
    },
    {
     "entity": "기아 EV3",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -2361,7 +2361,7 @@
    },
    {
     "entity": "기아 EV3",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -2807,7 +2807,7 @@
    },
    {
     "entity": "BMW iX3",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -2822,7 +2822,7 @@
    },
    {
     "entity": "BMW iX3",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -2894,7 +2894,7 @@
    },
    {
     "entity": "BMW iX3",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -3420,7 +3420,7 @@
    },
    {
     "entity": "기아 EV6 롱레인지",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -3440,7 +3440,7 @@
    },
    {
     "entity": "기아 EV6 롱레인지",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -3536,7 +3536,7 @@
    },
    {
     "entity": "기아 EV6",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -3549,7 +3549,7 @@
    },
    {
     "entity": "EV6 스탠다드",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -4607,7 +4607,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-12-13",
-    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 [강조 표시 시작] 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 [강조 표시 끝] 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
+    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -5016,7 +5016,7 @@
    },
    {
     "entity": "Tesla Model Y RWD",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -5050,7 +5050,7 @@
    },
    {
     "entity": "Tesla Model Y RWD",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -5132,7 +5132,7 @@
    },
    {
     "entity": "테슬라 모델 Y Long Range",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -5162,7 +5162,7 @@
    },
    {
     "entity": "Tesla Model Y RWD",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -5177,7 +5177,7 @@
    },
    {
     "entity": "Tesla Model Y RWD",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -5196,7 +5196,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
-    "text": "2026년 기준 국내 가성비 전기차는 [강조 표시 시작] 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) [강조 표시 끝] 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
+    "text": "2026년 기준 국내 가성비 전기차는 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -5248,7 +5248,7 @@
    },
    {
     "entity": "Tesla Model Y RWD",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -5319,7 +5319,7 @@
    },
    {
     "entity": "테슬라 Model Y",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -5332,7 +5332,7 @@
    },
    {
     "entity": "테슬라 Model Y",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -5403,7 +5403,7 @@
    },
    {
     "entity": "Tesla Model Y RWD",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -5908,7 +5908,7 @@
    },
    {
     "entity": "테슬라 모델 3 롱레인지 RWD",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -5962,7 +5962,7 @@
    },
    {
     "entity": "Tesla Model 3",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -5975,7 +5975,7 @@
    },
    {
     "entity": "Tesla Model 3",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -6001,7 +6001,7 @@
    },
    {
     "entity": "테슬라 Model 3 RWD",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -6196,7 +6196,7 @@
    },
    {
     "entity": "BYD 씨라이언 7",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -6211,7 +6211,7 @@
    },
    {
     "entity": "BYD 씨라이언 7",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -6226,7 +6226,7 @@
    },
    {
     "entity": "BYD 씨라이언 7",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -6239,7 +6239,7 @@
    },
    {
     "entity": "BYD 씨라이언 7",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -6256,7 +6256,7 @@
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
-    "text": "국내에서 선택할 수 있는 주요 수입 전기차는 [강조 표시 시작] 테슬라 모델 Y RWD , 볼보 EX30, BMW i4 , BYD 씨라이언 7 [강조 표시 끝] 등으로, 예산과 주행 목적에 따라 선택지가 나뉩니다.",
+    "text": "국내에서 선택할 수 있는 주요 수입 전기차는 테슬라 모델 Y RWD , 볼보 EX30, BMW i4 , BYD 씨라이언 7 등으로, 예산과 주행 목적에 따라 선택지가 나뉩니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -6314,7 +6314,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-12-20",
-    "text": "국내 기준 2026년 가성비 전기차는 [강조 표시 시작] 도심·세컨드카 용도라면 기아 레이 EV나 현대 캐스퍼 일렉트릭, 메인·가족용이나 주행거리까지 챙기려면 기아 EV3·EV5나 토레스 EVX [강조 표시 끝] 가 가장 현실적인 선택지로 꼽힙니다.",
+    "text": "국내 기준 2026년 가성비 전기차는 도심·세컨드카 용도라면 기아 레이 EV나 현대 캐스퍼 일렉트릭, 메인·가족용이나 주행거리까지 챙기려면 기아 EV3·EV5나 토레스 EVX 가 가장 현실적인 선택지로 꼽힙니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -6437,7 +6437,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-12-13",
-    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 [강조 표시 시작] 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 [강조 표시 끝] 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
+    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -6606,7 +6606,7 @@
    },
    {
     "entity": "기아 EV5",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -6621,7 +6621,7 @@
    },
    {
     "entity": "기아 EV5",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -6666,7 +6666,7 @@
    },
    {
     "entity": "기아 EV5",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -6683,7 +6683,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
-    "text": "2026년 기준 국내 가성비 전기차는 [강조 표시 시작] 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) [강조 표시 끝] 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
+    "text": "2026년 기준 국내 가성비 전기차는 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -6718,7 +6718,7 @@
    },
    {
     "entity": "기아 EV5",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -6731,7 +6731,7 @@
    },
    {
     "entity": "기아 EV5",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -6757,7 +6757,7 @@
    },
    {
     "entity": "기아 EV5",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -6855,7 +6855,7 @@
    },
    {
     "entity": "KGM 무쏘EV",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -6870,7 +6870,7 @@
    },
    {
     "entity": "KGM 무쏘EV",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -6889,7 +6889,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
-    "text": "2026년 기준 국내 가성비 전기차는 [강조 표시 시작] 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) [강조 표시 끝] 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
+    "text": "2026년 기준 국내 가성비 전기차는 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -7320,7 +7320,7 @@
    },
    {
     "entity": "볼보 EX30",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "장거리 주행에 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
     "week": "2026-11-29",
@@ -7338,7 +7338,7 @@
    },
    {
     "entity": "볼보 EX30",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -7356,7 +7356,7 @@
    },
    {
     "entity": "볼보 EX30",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -7392,7 +7392,7 @@
    },
    {
     "entity": "볼보 EX30",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -7494,7 +7494,7 @@
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
-    "text": "국내에서 선택할 수 있는 주요 수입 전기차는 [강조 표시 시작] 테슬라 모델 Y RWD , 볼보 EX30, BMW i4 , BYD 씨라이언 7 [강조 표시 끝] 등으로, 예산과 주행 목적에 따라 선택지가 나뉩니다.",
+    "text": "국내에서 선택할 수 있는 주요 수입 전기차는 테슬라 모델 Y RWD , 볼보 EX30, BMW i4 , BYD 씨라이언 7 등으로, 예산과 주행 목적에 따라 선택지가 나뉩니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -7538,7 +7538,7 @@
    },
    {
     "entity": "볼보 EX30",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "도심용 소형 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-4",
     "week": "2026-11-29",
@@ -7918,7 +7918,7 @@
    },
    {
     "entity": "테슬라 모델 Y L",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -8145,7 +8145,7 @@
    },
    {
     "entity": "현대 아이오닉 9",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "전기 SUV 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-11-29",
@@ -8537,7 +8537,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-12-13",
-    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 [강조 표시 시작] 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 [강조 표시 끝] 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
+    "text": "한국 기준 2026년 가성비 전기차는 용도와 예산에 따라 기아 레이 EV·현대 캐스퍼 일렉트릭·BYD 돌핀 이 도심·입문용으로, 기아 EV3·EV5·테슬라 모델 Y RWD가 패밀리·장거리용으로 꼽힙니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -8857,7 +8857,7 @@
    },
    {
     "entity": "BYD Dolphin",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -8909,7 +8909,7 @@
    },
    {
     "entity": "BYD Dolphin",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "도심용 소형 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-4",
     "week": "2026-11-29",
@@ -8975,7 +8975,7 @@
    },
    {
     "entity": "BYD Dolphin",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -8994,7 +8994,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
-    "text": "2026년 기준 국내 가성비 전기차는 [강조 표시 시작] 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) [강조 표시 끝] 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
+    "text": "2026년 기준 국내 가성비 전기차는 도심·출퇴근용(캐스퍼 일렉트릭, 레이 EV, BYD 돌핀) 과 패밀리·다목적용(기아 EV5, 테슬라 모델 Y RWD, KGM 무쏘 EV)으로 나뉩니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -9020,7 +9020,7 @@
    },
    {
     "entity": "BYD Dolphin",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -9080,7 +9080,7 @@
    },
    {
     "entity": "BYD Dolphin",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -9267,7 +9267,7 @@
     "question": "도심용 소형 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-4",
     "week": "2026-12-20",
-    "text": "도심 주행과 주차 편의성, 유지비를 모두 고려한다면 [강조 표시 시작] 현대 캐스퍼 일렉트릭, 기아 레이 EV, 그리고 기아 EV3 세 모델 [강조 표시 끝]",
+    "text": "도심 주행과 주차 편의성, 유지비를 모두 고려한다면 현대 캐스퍼 일렉트릭, 기아 레이 EV, 그리고 기아 EV3 세 모델",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -9797,7 +9797,7 @@
    },
    {
     "entity": "현대 캐스퍼 일렉트릭",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -9810,7 +9810,7 @@
    },
    {
     "entity": "현대 캐스퍼 일렉트릭",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-11-29",
@@ -9862,7 +9862,7 @@
    },
    {
     "entity": "현대 캐스퍼 일렉트릭",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "도심용 소형 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-4",
     "week": "2026-11-29",
@@ -9901,7 +9901,7 @@
    },
    {
     "entity": "현대 캐스퍼 일렉트릭",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "요즘 살 만한 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-11-29",
@@ -10007,7 +10007,7 @@
    },
    {
     "entity": "BMW i4",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -10024,7 +10024,7 @@
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
-    "text": "국내에서 선택할 수 있는 주요 수입 전기차는 [강조 표시 시작] 테슬라 모델 Y RWD , 볼보 EX30, BMW i4 , BYD 씨라이언 7 [강조 표시 끝] 등으로, 예산과 주행 목적에 따라 선택지가 나뉩니다.",
+    "text": "국내에서 선택할 수 있는 주요 수입 전기차는 테슬라 모델 Y RWD , 볼보 EX30, BMW i4 , BYD 씨라이언 7 등으로, 예산과 주행 목적에 따라 선택지가 나뉩니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -10100,7 +10100,7 @@
    },
    {
     "entity": "메르세데스-벤츠 EQE",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -10113,7 +10113,7 @@
    },
    {
     "entity": "메르세데스-벤츠 EQE",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -10202,7 +10202,7 @@
    },
    {
     "entity": "BMW iX",
-    "ai": "Google AI Mode",
+    "ai": "구글 AI 모드",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",
@@ -10452,7 +10452,7 @@
    },
    {
     "entity": "현대 코나 일렉트릭",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "도심용 소형 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-4",
     "week": "2026-11-29",
@@ -10618,7 +10618,7 @@
     "question": "도심용 소형 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-4",
     "week": "2026-12-20",
-    "text": "도심 주행과 주차 편의성, 유지비를 모두 고려한다면 [강조 표시 시작] 현대 캐스퍼 일렉트릭, 기아 레이 EV, 그리고 기아 EV3 세 모델 [강조 표시 끝]",
+    "text": "도심 주행과 주차 편의성, 유지비를 모두 고려한다면 현대 캐스퍼 일렉트릭, 기아 레이 EV, 그리고 기아 EV3 세 모델",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -11107,7 +11107,7 @@
     "question": "가성비 좋은 전기차는?",
     "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-offer-value-money-ko",
     "week": "2026-12-20",
-    "text": "국내 기준 2026년 가성비 전기차는 [강조 표시 시작] 도심·세컨드카 용도라면 기아 레이 EV나 현대 캐스퍼 일렉트릭, 메인·가족용이나 주행거리까지 챙기려면 기아 EV3·EV5나 토레스 EVX [강조 표시 끝] 가 가장 현실적인 선택지로 꼽힙니다.",
+    "text": "국내 기준 2026년 가성비 전기차는 도심·세컨드카 용도라면 기아 레이 EV나 현대 캐스퍼 일렉트릭, 메인·가족용이나 주행거리까지 챙기려면 기아 EV3·EV5나 토레스 EVX 가 가장 현실적인 선택지로 꼽힙니다.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -11520,7 +11520,7 @@
    },
    {
     "entity": "폭스바겐 ID.4",
-    "ai": "Microsoft Copilot",
+    "ai": "Copilot",
     "question": "수입 전기차 추천해 줘",
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
     "week": "2026-11-29",

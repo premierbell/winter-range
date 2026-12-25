@@ -45,9 +45,10 @@ cen = json.load(open(P / 'sigungu_centroids.json'))
 regions = []
 for code, v in sorted(ss.items()):
     sido, _, sgg = v['name'].partition(' ')
+    if code == '36110': sgg = ''  # 세종은 시군구가 없음(원본 이름에 도로명 '한누리대로'가 붙어 있었음)
     alt = name2id.get(v['alt'])
     assert (OUT / f"{v['stn_id']}.json").exists(), (code, v)
-    regions.append({'code': code, 'sido': sido, 'name': sgg or sido, 'full': v['name'],
+    regions.append({'code': code, 'sido': sido, 'name': sgg or sido, 'full': f'{sido} {sgg}'.strip(),
                     'stn': v['stn_id'], 'stnName': v['stn'], 'km': v['km'], 'ht': v['ht'],
                     'lat': round(cen[code]['lat'], 4), 'lng': round(cen[code]['lng'], 4),
                     'alt': alt if alt and (OUT / f'{alt}.json').exists() else None, 'altName': v['alt'], 'altKm': v['alt_km']})

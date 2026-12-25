@@ -1,6 +1,7 @@
 name: 데이터 갱신
 
 # 매일 03:00(한국 시간): 이번 겨울 기온(기상청 API는 전날 자료까지 줌)
+# GenRank 새 주 측정이 나왔으면 AI 답변 인용문도 다시 만듦(없으면 호출 7번 확인만)
 # 월요일에는 충전소 목록도 새로 받음
 on:
   schedule:
@@ -32,7 +33,22 @@ jobs:
           MAX_SECONDS: "1200"
         run: python3 web/scripts/update_winter_now.py
 
+      - name: GenRank AI 답변 (새 주가 나왔을 때만 · 원본 응답은 임시 폴더라 저장소에 안 올라감)
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 web/scripts/update_genrank.py
+
+      - name: 동네 관측소(AWS) 기온 (기상청 API허브, 하루 24번 호출 · 최근 3일 다시)
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        env:
+          KMA_APIHUB_KEY: ${{ secrets.KMA_APIHUB_KEY }}
+        run: python3 web/scripts/update_aws_now.py
+
       - name: 충전소 (월요일 또는 수동)
+        if: ${{ !cancelled() }}
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           FORCE: ${{ inputs.chargers }}
@@ -48,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/public
+          git add web/public web/src/data
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
           else

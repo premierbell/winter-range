@@ -9,20 +9,30 @@ import RegionQuestion from "./RegionQuestion";
 import Results from "./Results";
 import { kmRange, wonRange } from "@/lib/format";
 import CarPicker from "./CarPicker";
+import { encode } from "@/lib/share";
 
 export type Pick = { key: string; trim: string | null }; // trim null = 전체 트림(범위)
 
 type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regions: Region[]; quotes: Record<string, Quote[]>; pages: Record<string, GenPage>;
   /** 차종 페이지·지역 페이지에서 미리 채워 두는 값 */
   initialCar?: string; initialRegion?: Region;
+  /** 공유 링크(?cars=…)에서 읽은 값 */
+  initialPicks?: Pick[]; initialKm?: number | null; initialRoad?: Road; initialStn?: number | null;
 };
 
-export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages, initialCar, initialRegion }: Props) {
-  const [slots, setSlots] = useState<(Pick | null)[]>([initialCar ? { key: initialCar, trim: null } : null, null, null]);
+export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages, initialCar, initialRegion, initialPicks, initialKm, initialRoad, initialStn }: Props) {
+  const [slots, setSlots] = useState<(Pick | null)[]>(() => {
+    const first: Pick[] = initialPicks?.length ? initialPicks : initialCar ? [{ key: initialCar, trim: null }] : [];
+    return [0, 1, 2].map((i) => first[i] ?? null);
+  });
   const [active, setActive] = useState<number | null>(null);
   const [region, setRegion] = useState<Region | null>(initialRegion ?? null);
-  const [km, setKm] = useState<number | null>(null);
-  const [road, setRoad] = useState<Road>("mix");
+  const [km, setKm] = useState<number | null>(initialKm ?? null);
+  const [road, setRoad] = useState<Road>(initialRoad ?? "mix");
+  // 결과 화면에서 고른 동네 관측소(AWS). 지역이 바뀌면 code가 달라져 무시됨
+  const [local, setLocal] = useState<{ code: string; stn: number } | null>(
+    initialStn && initialRegion ? { code: initialRegion.code, stn: initialStn } : null,
+  );
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const byKey = (k: string) => cars.find((c) => c.key === k)!;
 
@@ -57,7 +67,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
   const step = !ready ? 0 : !region ? 1 : km === null ? 2 : 3;
 
   // 다음 단계가 처음 열릴 때만 그쪽으로 스크롤(토스식 한 단계씩)
-  const seen = useRef(initialCar ? 1 : 0); // 미리 고른 단계로는 스크롤하지 않음
+  const seen = useRef(initialKm != null ? 0 : initialCar || initialPicks?.length ? 1 : 0); // 미리 고른 단계로는 스크롤하지 않음(공유 링크로 결과까지 왔으면 결과로)
   useEffect(() => {
     if (step <= seen.current || active !== null) return;
     seen.current = step;
@@ -65,6 +75,14 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
   }, [step, active]);
+
+  // 결과가 나오면 주소창을 공유 링크로(새 기록 없이 바꿈). 결과 전이면 쿼리 없앰
+  const stnNow = local && region && local.code === region.code ? local.stn : null;
+  const qs = step === 3 ? encode(chosen, cars, region, km, road, stnNow) : "";
+  useEffect(() => {
+    const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+    if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(window.history.state, "", url);
+  }, [qs]);
 
   return (
     <>
@@ -108,7 +126,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
                   type="button"
                   onClick={() => clear(i)}
                   aria-label={`${car.name} 빼기`}
-                  className="-mt-1 -mr-1 grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-line"
+                  className="-mt-2 -mr-2 grid size-10 shrink-0 place-items-center rounded-full text-faint hover:bg-line"
                 >
                   ✕
                 </button>
@@ -123,7 +141,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
                     id={`trim-${i}`}
                     value={s.trim ?? ""}
                     onChange={(e) => setTrim(i, e.target.value || null)}
-                    className="mt-auto h-9 w-full min-w-0 truncate rounded-lg border border-line bg-card px-2 text-[13px]"
+                    className="mt-auto h-10 w-full min-w-0 truncate rounded-lg border border-line bg-card px-2 text-[13px]"
                   >
                     <option value="">전체 트림 {car.trims.length}개</option>
                     {car.trims.map((t) => (
@@ -139,7 +157,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
                 <button
                   type="button"
                   onClick={() => setActive(isActive ? null : i)}
-                  className="min-h-7 shrink-0 text-xs text-sub underline underline-offset-2"
+                  className="min-h-10 shrink-0 text-xs text-sub underline underline-offset-2"
                 >
                   바꾸기
                 </button>
@@ -180,7 +198,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
       </section>
     )}
 
-    {ready && region && km !== null && <Results cars={cars} picks={chosen} region={region} km={km} road={road} quotes={quotes} pages={pages} />}
+    {ready && region && km !== null && <Results cars={cars} picks={chosen} region={region} km={km} road={road} onRoad={setRoad} quotes={quotes} pages={pages} local={local} onLocal={setLocal} />}
     </>
   );
 }

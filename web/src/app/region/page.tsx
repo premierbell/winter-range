@@ -5,6 +5,7 @@ import { CATALOG } from "@/lib/cars";
 import { winterLabel } from "@/lib/place";
 import { REGIONS } from "@/lib/regions";
 import { regionWinters } from "@/lib/staticData";
+import { KMA_ASOS } from "@/lib/source";
 
 const title = "지역별 겨울 추운 날 — 우리 동네는 영하 7도 이하가 며칠?";
 const description = `전국 ${REGIONS.length}개 시·군·구에서 출퇴근 시간에 영하 7도(전기차 겨울 인증 조건) 이하였던 날 수. 지역을 누르면 전기차를 골라 며칠에 한 번 충전할지 계산할 수 있어요.`;
@@ -37,6 +38,7 @@ export default function RegionList() {
           </p>
         </section>
         <RegionIndex rows={rows} lastLabel={lastLabel} through={through} />
+        <p className="px-1 text-[11px] text-faint">{KMA_ASOS} · 지역마다 가장 가까운 관측소 기준</p>
         <SiteFooter />
       </main>
     </>

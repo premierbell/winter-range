@@ -20,7 +20,7 @@ export default function KmQuestion({ value, onChange, road, onRoad }: Props) {
     return (
       <div className="flex items-center justify-between gap-2">
         <strong className="text-[19px]">하루 {value}km · {ROADS.find((r) => r.id === road)!.label}</strong>
-        <button type="button" onClick={() => { setDraft(value); onChange(null); }} className="min-h-9 rounded-lg px-3 text-sm text-sub hover:bg-bg">
+        <button type="button" onClick={() => { setDraft(value); onChange(null); }} className="min-h-10 rounded-lg px-3 text-sm text-sub hover:bg-bg">
           수정
         </button>
       </div>
@@ -62,7 +62,7 @@ export default function KmQuestion({ value, onChange, road, onRoad }: Props) {
               key={m}
               type="button"
               onClick={() => setDraft(m)}
-              className={`h-8 rounded-full px-3 text-xs ${draft === m ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"}`}
+              className={`h-10 rounded-full px-3 text-xs ${draft === m ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"}`}
             >
               {m}km
             </button>

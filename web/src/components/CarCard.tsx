@@ -4,11 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Car } from "@/lib/cars";
 import type { GenPage, Quote } from "@/lib/quotes";
-import { kmRange, shortWeek } from "@/lib/format";
+import { kmRange, shortWeek, wonRange } from "@/lib/format";
 import type { Road } from "./KmQuestion";
 
 const RESERVE = 0.8; // 배터리를 다 쓰지 않고 20% 남겨 두는 가정
-const SCALE = 700; // 막대 최대 km
 
 type Props = { car: Car; trim: string | null; quotes: Quote[]; page?: GenPage; km: number; road: Road };
 const ROAD_LABEL: Record<Road, string> = { city: "도심", mix: "복합", hwy: "고속도로" };
@@ -27,7 +26,13 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
   // 고른 트림을 말한 인용을 앞으로
   const ordered = trim ? [...quotes].sort((a, b) => Number(b.trims.includes(trim)) - Number(a.trims.includes(trim))) : quotes;
   const shown = more ? ordered : ordered.slice(0, 1);
-  const pct = (n: number) => `${Math.min(100, (n / SCALE) * 100)}%`;
+
+  // AI가 말한 숫자: 공식값과 같다고 확인된 답변의 숫자만(다른 차 숫자를 잘못 잡지 않게). 트림을 골랐으면 그 트림을 말한 답변만
+  const aiNums = [...new Set(quotes
+    .filter((q) => q.verdict === "same" && (!trim || q.trims.includes(trim)))
+    .map((q) => Number(q.evidence?.match(/원문 (\d+)km/)?.[1]))
+    .filter((n) => n > 0))];
+  const first = aiNums.length ? kmRange(aiNums) : kmRange(labels);
 
   return (
     <article className="flex min-w-0 flex-col gap-4 rounded-3xl bg-card p-5">
@@ -37,11 +42,24 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
       </header>
 
       <div className="rounded-2xl bg-brand-soft p-4">
-        <p className="text-[13px] text-sub">그렇게 추운 날, 하루 {km}km면</p>
-        <p className="mt-0.5 text-[22px] leading-snug font-bold text-cold">
+        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px]" aria-label="주행거리가 겨울에 줄어드는 흐름">
+          <li>
+            <span className="text-sub">{aiNums.length ? "AI가 말한 주행거리" : "표시 주행거리"}</span>{" "}
+            <strong className="text-ink">{first}</strong>
+          </li>
+          <li aria-hidden className="text-faint">→</li>
+          <li>
+            <span className="text-sub">영하 7도 인증({ROAD_LABEL[road]})</span> <strong className="text-cold">{kmRange(lows)}</strong>
+          </li>
+        </ol>
+        <p className="mt-2 text-[22px] leading-snug font-bold text-cold">
+          <span className="block text-[13px] font-normal text-sub">그렇게 추운 날 하루 {km}km면</span>
           {lo < 1 ? "하루를 다 못 달릴 수 있어요" : lo === hi ? `약 ${lo}일에 한 번 충전` : `약 ${lo}~${hi}일에 한 번 충전`}
         </p>
-        <p className="mt-1 text-[11px] text-faint">겨울 인증({ROAD_LABEL[road]}) {kmRange(lows)} × 80%(20% 남기는 가정) ÷ 하루 거리</p>
+        <p className="mt-1 text-[11px] text-faint">
+          겨울 인증 × 80%(20% 남기는 가정) ÷ 하루 거리
+          {aiNums.length > 0 && " · AI 숫자는 아래 '공식값과 같아요' 답변에서"}
+        </p>
       </div>
 
       <section className="flex flex-col gap-2" aria-label="AI가 한 말">
@@ -78,12 +96,12 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
           ))}
         </ul>
         {ordered.length > 1 && (
-          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="self-start text-xs text-sub underline underline-offset-2">
+          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="self-start py-1.5 text-xs text-sub underline underline-offset-2">
             {more ? "접기" : `AI 답변 ${ordered.length - 1}개 더 보기`}
           </button>
         )}
         {page && (
-          <a href={page.url} target="_blank" rel="noopener" className="self-start text-xs text-sub underline underline-offset-2">
+          <a href={page.url} target="_blank" rel="noopener" className="self-start py-1.5 text-xs text-sub underline underline-offset-2">
             GenRank.com에서 &lsquo;{page.name}&rsquo; 전체 답변 보기 ↗
           </a>
         )}
@@ -98,18 +116,7 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
         )}
         <div className="flex justify-between"><span className="text-sub">겨울에 남는 비율</span><strong>{Math.min(...keeps) === Math.max(...keeps) ? `${keeps[0]}%` : `${Math.min(...keeps)}~${Math.max(...keeps)}%`}</strong></div>
 
-        <div aria-hidden className="relative mt-2 h-9">
-          <div className="absolute inset-x-0 top-2 h-2 rounded-full bg-bg" />
-          <div className="absolute top-2 h-2 rounded-full bg-line" style={{ left: pct(Math.min(...labels)), width: `max(4px, calc(${pct(Math.max(...labels))} - ${pct(Math.min(...labels))}))` }} />
-          <div className="absolute top-2 h-2 rounded-full bg-cold" style={{ left: pct(Math.min(...lowsMix)), width: `max(4px, calc(${pct(Math.max(...lowsMix))} - ${pct(Math.min(...lowsMix))}))` }} />
-          <span className="absolute top-5 left-0 text-[10px] text-faint">0</span>
-          <span className="absolute top-5 right-0 text-[10px] text-faint">{SCALE}km</span>
-        </div>
-        <p className="text-[11px] text-faint">
-          <span className="text-cold">■</span> 겨울 인증 · <span className="text-line">■</span> 표시 주행거리
-          {" · "}
-          {car.price ? `참고 가격 약 ${Math.round(car.price.min / 1e4).toLocaleString()}만~${Math.round(car.price.max / 1e4).toLocaleString()}만 원` : "가격 정보 없음"}
-        </p>
+        <div className="flex justify-between"><span className="text-sub">참고 가격</span><span>{car.price ? wonRange(car.price) : "정보 없음"}</span></div>
       </section>
 
       <div>

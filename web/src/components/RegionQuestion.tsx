@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Region } from "@/lib/regions";
-import { regionLabel, shortSido } from "@/lib/place";
+import { regionLabel, shortSido, sidoOrder } from "@/lib/place";
 
 const norm = (s: string) => s.replace(/\s+/g, "").toLowerCase();
 
@@ -25,7 +25,7 @@ export default function RegionQuestion({ regions, value, onChange }: Props) {
   const [geo, setGeo] = useState<"idle" | "busy" | "denied" | "fail">("idle");
   const [geoPicked, setGeoPicked] = useState(false);
 
-  const sidos = useMemo(() => [...new Set(regions.map((r) => r.sido))], [regions]);
+  const sidos = useMemo(() => [...new Set(regions.map((r) => r.sido))].sort(sidoOrder), [regions]);
   const hits = useMemo(() => {
     const n = norm(q);
     if (!n) return [];
@@ -56,7 +56,7 @@ export default function RegionQuestion({ regions, value, onChange }: Props) {
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-2">
           <strong className="text-[19px]">{regionLabel(value)}</strong>
-          <button type="button" onClick={() => onChange(null)} className="min-h-9 rounded-lg px-3 text-sm text-sub hover:bg-bg">
+          <button type="button" onClick={() => onChange(null)} className="min-h-10 rounded-lg px-3 text-sm text-sub hover:bg-bg">
             수정
           </button>
         </div>
@@ -101,7 +101,7 @@ export default function RegionQuestion({ regions, value, onChange }: Props) {
 
       {q.trim() === "" && (
         <details className="group" open={sido !== null}>
-          <summary className="cursor-pointer list-none text-sm text-sub underline underline-offset-2">시·도부터 골라서 찾기</summary>
+          <summary className="cursor-pointer list-none py-2.5 text-sm text-sub underline underline-offset-2">시·도부터 골라서 찾기</summary>
           <div className="mt-3 flex flex-wrap gap-2">
             {sidos.map((s) => (
               <button

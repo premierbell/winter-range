@@ -1,0 +1,85 @@
+{
+ "weeks": [
+  "2026-11-29",
+  "2026-12-06",
+  "2026-12-13",
+  "2026-12-20"
+ ],
+ "answers": 155,
+ "withKm": 120,
+ "levels": {
+  "warn": 26,
+  "rate": 6,
+  "none": 85,
+  "car": 3
+ },
+ "km": 527,
+ "coldKm": 2,
+ "byAi": {
+  "ChatGPT": {
+   "warn": 6,
+   "none": 14
+  },
+  "Claude": {
+   "warn": 6,
+   "none": 17
+  },
+  "Copilot": {
+   "rate": 1,
+   "none": 5
+  },
+  "Gemini": {
+   "rate": 1,
+   "warn": 3,
+   "none": 12
+  },
+  "구글 AI 개요": {
+   "warn": 5,
+   "car": 1,
+   "rate": 3,
+   "none": 11
+  },
+  "구글 AI 모드": {
+   "none": 5
+  },
+  "네이버 AI 브리핑": {
+   "car": 2,
+   "warn": 3,
+   "none": 10
+  },
+  "네이버 AI탭": {
+   "none": 11,
+   "warn": 3,
+   "rate": 1
+  }
+ },
+ "examples": [
+  {
+   "ai": "구글 AI 개요",
+   "week": "2026-12-20",
+   "question": "장거리 주행에 좋은 전기차는?",
+   "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
+   "text": "…넉넉히 잡을 수 있다면 대형 배터리·플래그십 계열이 유리해요. iX xDrive50 SE는 국내 인증 기준 상온 653km·저온 606km로 상·저온 편차가 작다는 점이 특징이고, 에스컬레이드 IQ는 700km대(739km 표기) 항속거리가 언급돼요.",
+   "verdict": "other",
+   "note": "상온 653·저온 606km는 BMW iX3 50 xDrive SE의 국내 인증값이에요. BMW iX xDrive50의 영하 7도 인증은 329km예요"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "week": "2026-12-20",
+   "question": "요즘 살 만한 전기차 추천해 줘",
+   "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
+   "text": "장거리 주행이나 성능을 중시한다면 현대 아이오닉 6(524km)이나 기아 EV6(475km)가 추천되며, 이들은 800V 초고속 충전을 지원합니다. 기아 EV4 롱레인지는 약 440km의 겨울 주행거리를 제공하여 장거리 운행에 유리합니다.",
+   "verdict": "same",
+   "note": "EV4 항속형 2WD 17인치 영하 7도 인증 440km와 같아요"
+  },
+  {
+   "ai": "네이버 AI 브리핑",
+   "week": "2026-11-29",
+   "question": "장거리 주행에 좋은 전기차는?",
+   "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
+   "text": "BMW iX3 50 xDrive SE 모델은 복합 주행거리 629.5km를 기록했으며, 저온 유지율이 93%로 높습니다.",
+   "verdict": "same",
+   "note": "iX3 50 xDrive SE 인증값(상온 653·저온 606km) 기준 93%와 같아요"
+  }
+ ]
+}
