@@ -29,15 +29,18 @@ ChatGPT·Claude·Gemini·구글·네이버 AI에게 전기차를 물으면 주�
 |---|---|---|
 | 첫 화면(계산기) | https://winter-range.vercel.app/ | 1 |
 | 차종별 | https://winter-range.vercel.app/car/kia-ev3 , /car/hyundai-ioniq5 , /car/tesla-model-y | 53 |
+| AI에게 물은 질문별 | https://winter-range.vercel.app/ask/long-distance ("장거리 주행에 좋은 전기차는?"), /ask/city-small | 6 |
 | 지역별(시·군·구) | https://winter-range.vercel.app/region/41460 (경기 용인시), /region/51110 (강원 춘천시) | 230 |
-| 목록 | https://winter-range.vercel.app/car (차급별·제조사별), /region (시·도별, 검색) | 2 |
+| 목록 | https://winter-range.vercel.app/car (차급별·제조사별), /region (시·도별, 검색), /ask (질문 6개) | 3 |
 | 소개·방법 | https://winter-range.vercel.app/about | 1 |
 | 공유된 결과 | https://winter-range.vercel.app/?cars=kia-ev3,hyundai-ioniq5&region=41460&km=40 | — |
 | 미리보기 이미지 | https://winter-range.vercel.app/car/kia-ev3/opengraph-image | 페이지마다 |
 
 사이트맵: https://winter-range.vercel.app/sitemap.xml · robots: https://winter-range.vercel.app/robots.txt (색인 허용)
 
-GenRank.com으로 가는 링크는 데이터 바로 옆에 있습니다: AI 답변 인용마다 그 **질문 페이지**(`genrank.com/ko-kr/q/{질문}`)와 측정 주, 차마다 그 **차 페이지**(`genrank.com/ko-kr/e/{차}`, 예: '기아 EV3 전체 답변 보기').
+GenRank.com으로 가는 링크는 데이터 바로 옆에 있습니다: AI 답변 인용마다 그 **질문 페이지**(`genrank.com/ko-kr/q/{질문}`)와 측정 주, 차마다 그 **차 페이지**(`genrank.com/ko-kr/e/{차}`, 예: '기아 EV3 전체 답변 보기'), 질문별 페이지마다 그 **질문 페이지**('이 질문의 AI 답변 보기').
+
+질문별 페이지(`/ask/…`)는 GenRank가 AI에게 매주 묻는 질문(예: "장거리 주행에 좋은 전기차는?")에서 AI가 말한 차들을 모아, **영하 7도 인증 주행거리(국립환경과학원)** 긴 순으로 놓고 하루 거리로 며칠에 한 번 충전할지 보여 줍니다. 예: 장거리 질문에 나온 29대 중 영하 7도에서 400km를 넘는 차는 14대. 순서는 공공 인증값으로만 정하고, GenRank 언급 수는 "AI 답변 n개에서 말함"이라는 사실로만 적습니다(가공한 값을 GenRank 결과처럼 보이지 않게). 3대까지 골라 바로 우리 동네 계산으로 넘어갑니다.
 
 ## 데이터와 API
 

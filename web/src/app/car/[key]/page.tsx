@@ -7,6 +7,7 @@ import { CATALOG } from "@/lib/cars";
 import { comparatorData } from "@/lib/comparatorData";
 import { kmRange, shortWeek, wonRange } from "@/lib/format";
 import { GENRANK_PAGES, QUOTES } from "@/lib/quotes";
+import { ASKS } from "@/lib/asks";
 import { carFacts, findCar } from "@/lib/carFacts";
 
 const find = findCar;
@@ -38,6 +39,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
   const page = GENRANK_PAGES[key];
   const data = comparatorData();
   const same = CATALOG.cars.filter((c) => c.group === car.group && c.key !== key);
+  const asked = ASKS.filter((a) => a.cars.some((c) => c.key === key)); // 이 차가 나온 질문
 
   return (
     <>
@@ -151,6 +153,16 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
             <a href={page.url} target="_blank" rel="noopener" className="self-start py-1.5 text-xs text-sub underline underline-offset-2">
               GenRank.com에서 &lsquo;{page.name}&rsquo; 전체 답변 보기 ↗
             </a>
+          )}
+          {asked.length > 0 && (
+            <div className="flex flex-col gap-1 border-t border-line pt-3">
+              <p className="text-[13px] text-sub">이 차가 나온 질문 · 같이 나온 차들과 겨울 주행거리 보기</p>
+              <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
+                {asked.map((a) => (
+                  <li key={a.slug}><Link href={`/ask/${a.slug}`} className="flex min-h-10 items-center underline underline-offset-2">&ldquo;{a.question}&rdquo;</Link></li>
+                ))}
+              </ul>
+            </div>
           )}
         </section>
 

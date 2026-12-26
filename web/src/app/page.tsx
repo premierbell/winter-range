@@ -3,6 +3,7 @@ import SharedComparator from "@/components/SharedComparator";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { comparatorData } from "@/lib/comparatorData";
 import talk from "@/data/winter_talk.json";
+import { ASKS } from "@/lib/asks";
 import { shortWeek } from "@/lib/format";
 
 export default function Home() {
@@ -34,7 +35,22 @@ export default function Home() {
 
         <SharedComparator {...data} />
 
-        <nav aria-label="차종별·지역별로 보기" className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <section aria-labelledby="ask-title" className="mt-2 flex flex-col gap-2 rounded-3xl bg-card p-5 sm:p-6">
+          <h2 id="ask-title" className="text-[17px] font-bold">아직 차를 못 골랐다면</h2>
+          <p className="text-[13px] text-sub">AI에게 물은 질문에서 AI가 말한 차들을 영하 7도 주행거리와 나란히 봐요</p>
+          <ul className="flex flex-col">
+            {ASKS.map((a) => (
+              <li key={a.slug} className="border-t border-line first:border-0">
+                <Link href={`/ask/${a.slug}`} className="flex min-h-12 items-center justify-between gap-2 py-2 hover:underline">
+                  <span className="text-[15px]">&ldquo;{a.question}&rdquo;</span>
+                  <span className="shrink-0 text-[13px] text-sub">{a.cars.length}대 ›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <nav aria-label="차종별·지역별로 보기" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link href="/car" className="flex items-center justify-between rounded-3xl bg-card p-5 hover:bg-white/70">
             <span>
               <span className="block text-[17px] font-bold">차종별 겨울 주행거리</span>

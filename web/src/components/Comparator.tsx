@@ -80,6 +80,11 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
   }, [step, active]);
 
+  // 질문 페이지에서 차를 골라 왔으면(#q-region) 바로 '어디 사세요?'로
+  useEffect(() => {
+    if (step === 1 && window.location.hash === "#q-region") requestAnimationFrame(() => document.getElementById("q-region")?.scrollIntoView({ block: "start" }));
+  }, [step]);
+
   // 결과가 나오면 주소창을 공유 링크로(새 기록 없이 바꿈). 결과 전이면 쿼리 없앰
   const stnNow = local && region && local.code === region.code ? local.stn : null;
   useEffect(() => {
