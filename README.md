@@ -21,6 +21,18 @@ ChatGPT·Claude·Gemini·구글·네이버 AI에게 전기차를 물으면 주�
    - 우리 동네 **공용 충전소 지도**(급속·지하 주차장 거르기), **보조금 계산기**로 가는 길
    - **결과 링크 복사**: 차·트림·지역·거리·길·관측소가 주소에 담겨 그대로 공유됨(위치 좌표는 넣지 않음)
 
+## 휴대폰 화면
+
+갤럭시(삼성 인터넷)에서 실제 배포 사이트를 찍은 화면입니다(상태 표시줄만 잘라 냄). 예시는 강원 강릉시 주문진읍, 하루 80km.
+
+| 첫 화면 | 동네까지 고르기 | 결과 |
+|---|---|---|
+| <img src="docs/screenshots/1-home.jpg" width="240" alt="첫 화면: 우리 동네 겨울엔 며칠에 한 번 충전할까?"> | <img src="docs/screenshots/2-dong.jpg" width="240" alt="강릉시를 고르면 동네 관측소 10곳 목록"> | <img src="docs/screenshots/3-result.jpg" width="240" alt="차마다 며칠에 한 번 충전, 주문진읍 기온 기록"> |
+
+| 동네 주변 충전소 | AI에게 물은 질문별 |
+|---|---|
+| <img src="docs/screenshots/4-charger.jpg" width="240" alt="주문진읍 주변 충전소 지도"> | <img src="docs/screenshots/5-ask.jpg" width="240" alt="장거리 질문에 AI가 말한 29대 중 영하 7도 400km를 넘는 트림이 있는 차 14대"> |
+
 ## 주소
 
 모든 페이지는 미리 만든 HTML(정적 생성)로 제공되고, 페이지마다 제목·설명·링크 미리보기 이미지(og:image)가 따로 있습니다.
