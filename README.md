@@ -80,7 +80,7 @@ GenRank 데이터가 없으면 이 서비스의 출발점(문제)도, 고를 차
 ```mermaid
 flowchart TB
   A(["GitHub Actions<br/>매일 03:00"]):::trigger
-  S["외부 데이터 5곳<br/>GenRank · 저온 인증<br/>표시연비 · 기상청<br/>충전소"]:::src
+  S["외부 데이터 5곳<br/>GenRank AI 답변<br/>저온 인증 · 연비<br/>기상청 · 충전소"]:::src
   P["Python 스크립트<br/>수집 · 매칭 · 검증"]:::step
   J[("JSON 파일")]:::step
   T{"npm test"}:::gate
