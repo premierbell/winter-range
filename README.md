@@ -69,7 +69,7 @@ GenRank 데이터가 없으면 이 서비스의 출발점(문제)도, 고를 차
 - 이 결과를 어디까지 믿을 수 있는지:
   - 실제로 달려 잰 값이 아니라 **인증 시험 값**입니다. 운전 습관, 난방, 타이어, 배터리 상태에 따라 달라집니다.
   - 배터리를 20% 남기고 충전한다고 가정했습니다.
-  - '영하 7도 이하였던 날'은 집 앞이 아니라 **가장 가까운 기상청 관측소** 기록입니다. 기록이 빠진 날은 따로 세어 보여 줍니다.
+  - '영하 7도 이하였던 날'은 집 앞이 아니라 **선택한 기상청 관측소** 기록입니다(기본은 시·군·구 대표 관측소). 기록이 빠진 날은 따로 세어 보여 줍니다.
   - **지난 기록**이지 예보가 아닙니다.
   - 충전소는 매주 갱신되는 목록이고, 지금 비어 있는지는 알려 주지 않습니다.
 
@@ -78,21 +78,27 @@ GenRank 데이터가 없으면 이 서비스의 출발점(문제)도, 고를 차
 상시 돌아가는 서버 없이, 매일 데이터를 받아 JSON으로 만들고 정적 페이지로 배포합니다. 계산은 브라우저에서 합니다.
 
 ```mermaid
-flowchart LR
-  subgraph src [공공·외부 API]
-    G[GenRank API]
-    K[국립환경과학원<br/>저온 인증]
-    E[한국에너지공단<br/>표시연비]
-    W[기상청<br/>ASOS·AWS]
-    C[한국환경공단<br/>충전소]
-  end
-  A([GitHub Actions<br/>매일 03:00]) --> P
-  G & K & E & W & C --> P[Python 스크립트<br/>수집·차 이름 매칭·검증]
-  P --> J[(JSON<br/>web/src/data<br/>web/public)]
-  J --> T{npm test}
-  T -- 통과 --> V[Vercel<br/>Next.js 정적 페이지 약 600개]
-  V --> U[휴대폰 브라우저<br/>충전 주기 계산]
-  M[카카오맵 JS SDK] --> U
+flowchart TB
+  A(["GitHub Actions · 매일 03:00"]):::trigger
+  S["외부 데이터 5곳<br/>GenRank AI 답변 · 저온 인증<br/>표시연비 · 기상청 관측 · 충전소"]:::src
+  P["Python 스크립트<br/>수집 · 차 이름 매칭 · 검증"]:::step
+  J[("JSON 파일")]:::step
+  T{"npm test"}:::gate
+  V["Vercel · Next.js 정적 페이지 595개"]:::step
+  X["올리지 않음<br/>마지막 정상 배포 유지"]:::stop
+  U["휴대폰 브라우저<br/>충전 주기 계산 · 카카오맵"]:::user
+
+  A --> P
+  S --> P --> J --> T
+  T -- 통과 --> V --> U
+  T -- 실패 --> X
+
+  classDef trigger fill:#eef2f6,stroke:#8a96a3,color:#1b2330
+  classDef src fill:#e6f2fb,stroke:#5b8db8,color:#1b2330
+  classDef step fill:#ffffff,stroke:#8a96a3,color:#1b2330
+  classDef gate fill:#fff7e0,stroke:#c99a2e,color:#1b2330
+  classDef stop fill:#f6f6f6,stroke:#b0b0b0,color:#666666,stroke-dasharray:4 3
+  classDef user fill:#1b2330,stroke:#1b2330,color:#ffffff
 ```
 
 ## 주소
@@ -129,7 +135,7 @@ flowchart LR
 
 ## 자동 갱신
 
-[`.github/workflows/update-data.yml`](.github/workflows/update-data.yml)이 매일 03:00(한국 시간, 12:00에 예비 실행) 실행되고, 바뀐 데이터를 main에 올리면 Vercel이 다시 배포합니다. 올리기 전에 `npm test`를 돌려 **실패하면 올리지 않습니다**(사이트는 전날 데이터 그대로).
+[`.github/workflows/update-data.yml`](.github/workflows/update-data.yml)이 매일 03:00(한국 시간, 12:00에 예비 실행) 실행되고, 바뀐 데이터를 main에 올리면 Vercel이 다시 배포합니다. 올리기 전에 `npm test`를 돌려 **실패하면 올리지 않습니다**(사이트는 마지막으로 정상 배포된 데이터를 유지).
 
 | 단계 | 스크립트 | 호출 |
 |---|---|---|
@@ -142,7 +148,7 @@ API 키는 GitHub Actions 비밀값(`GENRANK_API_KEY`, `DATA_GO_KR_KEY`, `KMA_AP
 
 ## 테스트와 확인
 
-**자동 테스트** (`cd web && npm test`, Node 내장 테스트, 10개): 매일 데이터 갱신 때도 돕니다.
+**자동 테스트** (`cd web && npm test`, Node 내장 테스트, 10개): 매일 데이터 갱신 때도 실행됩니다.
 
 | 파일 | 확인하는 것 |
 |---|---|
@@ -158,7 +164,7 @@ API 키는 GitHub Actions 비밀값(`GENRANK_API_KEY`, `DATA_GO_KR_KEY`, `KMA_AP
 
 ## 실행
 
-Node.js 22.18 이상(테스트가 TypeScript를 그대로 실행), 자동 갱신은 Node 24에서 돕니다.
+Node.js 22.18 이상(테스트가 TypeScript를 그대로 실행), 자동 갱신은 Node 24에서 실행합니다.
 
 ```bash
 cd web
