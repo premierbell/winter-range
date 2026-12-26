@@ -1,8 +1,9 @@
 import Link from "next/link";
 import SharedComparator from "@/components/SharedComparator";
-import { SiteFooter, SiteHeader, SourceLine } from "@/components/SiteChrome";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { comparatorData } from "@/lib/comparatorData";
 import talk from "@/data/winter_talk.json";
+import { shortWeek } from "@/lib/format";
 
 export default function Home() {
   const data = comparatorData();
@@ -10,16 +11,25 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className="mx-auto flex max-w-[760px] flex-col gap-4 px-4 pt-6 pb-16 sm:px-5">
-        <section className="flex flex-col gap-2 px-1">
-          <SourceLine week={data.latestWeek} />
-          <h1 className="text-[26px] leading-tight font-bold sm:text-[30px]">
-            AI가 말한 전기차 주행거리,{" "}
+        <section className="flex flex-col gap-3 rounded-3xl bg-ink p-5 text-white sm:p-7">
+          <h1 className="text-[27px] leading-tight font-bold sm:text-[32px]">
+            우리 동네 겨울엔
             <br />
-            우리 동네 겨울에도 맞을까?
+            며칠에 한 번 충전할까?
           </h1>
-          <Link href="/about#why" className="flex min-h-10 items-center self-start text-[14px] text-sub underline decoration-line underline-offset-4 hover:text-ink">
-            최근 4주 AI 답변 속 주행거리 숫자 {talk.km}개 중 겨울 숫자는 {talk.coldKm}개였어요 ›
-          </Link>
+          <p className="text-[15px] leading-relaxed text-white/80">
+            차와 사는 시·군·구, 하루 거리를 넣으면 전기차 <strong className="text-white">영하 7도 인증 주행거리</strong>와
+            {" "}우리 동네 <strong className="text-white">기상청 관측 기록</strong>으로 계산해요.
+          </p>
+          <div className="mt-1 border-t border-white/15 pt-3">
+            <Link href="/about#why" className="flex min-h-10 items-center text-[15px] font-medium text-[#9cc8ff] underline decoration-[#9cc8ff]/40 underline-offset-4 hover:decoration-[#9cc8ff]">
+              AI 답변 속 주행거리 숫자 {talk.km}개 중 겨울 숫자는 {talk.coldKm}개뿐이었어요 ›
+            </Link>
+            <p className="text-[12px] text-white/60">
+              최근 4주 · AI 답변: GenRank {shortWeek(data.latestWeek)} 주 측정 ·{" "}
+              <a href="https://www.genrank.com" className="underline underline-offset-2">Source: GenRank.com</a>
+            </p>
+          </div>
         </section>
 
         <SharedComparator {...data} />

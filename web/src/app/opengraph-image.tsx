@@ -2,7 +2,7 @@ import { C, OG_SIZE, ogImage } from "@/lib/og";
 import { CATALOG } from "@/lib/cars";
 import { shortWeek } from "@/lib/format";
 
-export const alt = "겨울 주행거리 — AI가 말한 전기차 주행거리, 우리 동네 겨울에도 맞을까?";
+export const alt = "겨울 주행거리 — 우리 동네 겨울엔 며칠에 한 번 충전할까?";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -11,8 +11,8 @@ export default async function Image() {
   return ogImage(
     <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
       <div style={{ display: "flex", flexDirection: "column", fontSize: 66, fontWeight: 700, lineHeight: 1.25 }}>
-        <div>AI가 말한 전기차 주행거리,</div>
-        <div style={{ color: C.cold }}>우리 동네 겨울에도 맞을까?</div>
+        <div>우리 동네 겨울엔</div>
+        <div style={{ color: C.cold }}>며칠에 한 번 충전할까?</div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
         {steps.map(([t, s], i) => (

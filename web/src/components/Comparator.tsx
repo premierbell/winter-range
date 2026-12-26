@@ -10,6 +10,7 @@ import Results from "./Results";
 import { kmRange, wonRange } from "@/lib/format";
 import CarPicker from "./CarPicker";
 import { encode } from "@/lib/share";
+import { regionLabel } from "@/lib/place";
 
 export type Pick = { key: string; trim: string | null }; // trim null = 전체 트림(범위)
 
@@ -26,11 +27,12 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     return [0, 1, 2].map((i) => first[i] ?? null);
   });
   const [active, setActive] = useState<number | null>(null);
+  const [editing, setEditing] = useState(false); // 결과가 나온 뒤 조건 카드를 펼쳐 고치는 중
   const [region, setRegion] = useState<Region | null>(initialRegion ?? null);
   const [km, setKm] = useState<number | null>(initialKm ?? null);
   const [road, setRoad] = useState<Road>(initialRoad ?? "mix");
   // 결과 화면에서 고른 동네 관측소(AWS). 지역이 바뀌면 code가 달라져 무시됨
-  const [local, setLocal] = useState<{ code: string; stn: number } | null>(
+  const [local, setLocal] = useState<{ code: string; stn: number; pt?: { lat: number; lng: number; label: string } } | null>(
     initialStn && initialRegion ? { code: initialRegion.code, stn: initialStn } : null,
   );
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -84,31 +86,70 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(window.history.state, "", url);
   }, [qs]);
 
+  if (step === 3 && !editing && active === null)
+    return (
+      <>
+      <section aria-label="고른 조건" className="flex items-start justify-between gap-3 rounded-3xl bg-card p-5 sm:p-6">
+        <dl className="grid min-w-0 grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[14px]">
+          <dt className="text-sub">차</dt>
+          <dd className="min-w-0 font-medium">{chosen.map((c) => byKey(c.key).name + (c.trim ? ` (${c.trim})` : "")).join(", ")}</dd>
+          <dt className="text-sub">사는 곳</dt>
+          <dd className="font-medium">{regionLabel(region!)}</dd>
+          <dt className="text-sub">하루</dt>
+          <dd className="font-medium">{km}km</dd>
+        </dl>
+        <button
+          type="button"
+          onClick={() => { setEditing(true); requestAnimationFrame(() => document.getElementById("pick-title")?.scrollIntoView({ block: "start" })); }}
+          className="min-h-10 shrink-0 rounded-lg bg-bg px-3 text-sm font-medium text-sub hover:bg-line"
+        >
+          바꾸기
+        </button>
+      </section>
+      <Results cars={cars} picks={chosen} region={region!} km={km!} road={road} onRoad={setRoad} quotes={quotes} pages={pages} local={local} onLocal={setLocal} />
+      </>
+    );
+
   return (
     <>
     <section aria-labelledby="pick-title" className="flex flex-col gap-4 rounded-3xl bg-card p-5 sm:p-6">
       <h2 id="pick-title" className="text-[20px] font-bold">
-        어떤 차가 궁금해요? <span className="text-[15px] font-normal text-faint">1대, 비교하려면 3대까지</span>
+        어떤 차가 궁금해요?
+        <span className="mt-0.5 block text-[14px] font-normal text-sub">1대도 되고, 비교하려면 3대까지</span>
       </h2>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
+      <div className={`grid grid-cols-1 gap-2 ${chosen.length ? "sm:grid-cols-3 sm:gap-3" : ""}`}>
         {slots.map((s, i) => {
           const isActive = active === i;
           const firstEmpty = slots.findIndex((x) => !x);
           if (!s)
             return (
-              <div key={i} ref={(el) => { slotRefs.current[i] = el; }} className={i === firstEmpty || isActive ? "" : "hidden sm:block"}>
-                <button
-                  type="button"
-                  onClick={() => setActive(isActive ? null : i)}
-                  aria-expanded={isActive}
-                  className={`flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-[15px] transition-colors sm:min-h-32 sm:flex-col sm:gap-1 ${
-                    isActive ? "border-brand bg-brand-soft text-brand" : "border-line bg-bg text-sub hover:border-faint"
-                  }`}
-                >
-                  <span aria-hidden className="text-2xl leading-none">+</span>
-                  {chosen.length >= 1 ? "비교할 차 추가 (선택)" : "차 추가"}
-                </button>
+              <div key={i} ref={(el) => { slotRefs.current[i] = el; }} className={i === firstEmpty || isActive ? "" : "hidden"}>
+                {chosen.length === 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setActive(isActive ? null : i)}
+                    aria-expanded={isActive}
+                    className={`flex min-h-14 w-full items-center justify-between rounded-2xl px-5 text-[17px] font-bold transition-colors ${
+                      isActive ? "bg-brand-soft text-brand ring-2 ring-brand" : "bg-ink text-white hover:bg-ink/90"
+                    }`}
+                  >
+                    차 고르기
+                    <span aria-hidden className="text-xl font-normal">{isActive ? "▴" : "›"}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActive(isActive ? null : i)}
+                    aria-expanded={isActive}
+                    className={`flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-[15px] transition-colors sm:min-h-32 sm:flex-col sm:gap-1 ${
+                      isActive ? "border-brand bg-brand-soft text-brand" : "border-line bg-bg text-sub hover:border-faint"
+                    }`}
+                  >
+                    <span aria-hidden className="text-2xl leading-none">+</span>
+                    비교할 차 추가 (선택)
+                  </button>
+                )}
               </div>
             );
           const car = byKey(s.key);
@@ -187,7 +228,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     {ready && (
       <section id="q-region" aria-labelledby="q-region-title" className="rise flex scroll-mt-4 flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
         <h2 id="q-region-title" className="text-[20px] font-bold">어디 사세요?</h2>
-        <RegionQuestion regions={regions} value={region} onChange={setRegion} />
+        <RegionQuestion regions={regions} value={region} onChange={setRegion} onLocal={setLocal} />
       </section>
     )}
 
@@ -195,6 +236,15 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
       <section id="q-km" aria-labelledby="q-km-title" className="rise flex scroll-mt-4 flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
         <h2 id="q-km-title" className="text-[20px] font-bold">하루에 얼마나 달려요?</h2>
         <KmQuestion value={km} onChange={setKm} road={road} onRoad={setRoad} />
+        {step === 3 && editing && (
+          <button
+            type="button"
+            onClick={() => { setEditing(false); requestAnimationFrame(() => document.getElementById("result")?.scrollIntoView({ block: "start" })); }}
+            className="mt-1 flex min-h-12 items-center justify-center rounded-2xl bg-ink text-[16px] font-bold text-white"
+          >
+            다 골랐어요 · 결과 보기
+          </button>
+        )}
       </section>
     )}
 

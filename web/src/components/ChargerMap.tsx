@@ -1,5 +1,7 @@
 "use client";
 
+import { loadKakao as loadKakaoSdk } from "@/lib/kakao";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 
 export type Station = {
@@ -28,26 +30,7 @@ type Kakao = {
   };
 };
 
-const JS_KEY = process.env.NEXT_PUBLIC_KAKAO_JS_KEY;
-let sdk: Promise<Kakao> | null = null;
-function loadKakao(): Promise<Kakao> {
-  if (sdk) return sdk;
-  sdk = new Promise((resolve, reject) => {
-    if (!JS_KEY) return reject(new Error("no key"));
-    const s = document.createElement("script");
-    s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${JS_KEY}&autoload=false&libraries=clusterer`;
-    s.async = true;
-    s.onload = () => {
-      const k = (window as unknown as { kakao?: Kakao }).kakao;
-      if (!k) return reject(new Error("sdk"));
-      k.maps.load(() => resolve(k));
-    };
-    s.onerror = () => reject(new Error("sdk"));
-    document.head.appendChild(s);
-  });
-  sdk.catch(() => { sdk = null; });
-  return sdk;
-}
+const loadKakao = () => loadKakaoSdk<Kakao>();
 
 const files = new Map<string, Promise<ChargerFile>>();
 function loadChargers(code: string) {
@@ -62,9 +45,14 @@ function loadChargers(code: string) {
   return files.get(code)!;
 }
 
-type Props = { code: string; place: string; lat: number; lng: number };
+type Focus = { lat: number; lng: number; label: string };
+type Props = { code: string; place: string; lat: number; lng: number; focus?: Focus | null };
 
-export default function ChargerMap({ code, place, lat, lng }: Props) {
+export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
+  const focusKey = focus ? `${focus.lat},${focus.lng}` : null;
+  const [wideFor, setWideFor] = useState<string | null>(null); // 이 동네에선 시·군·구 전체로 보기
+  const near = focus && wideFor !== focusKey ? focus : null;
+  const cLat = near?.lat ?? lat, cLng = near?.lng ?? lng, level = near ? 6 : 7; // 6: 반경 약 3~4km(이웃 동까지)
   const [got, setGot] = useState<ChargerFile | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
@@ -96,7 +84,7 @@ export default function ChargerMap({ code, place, lat, lng }: Props) {
     loadKakao().then(
       (k) => {
         if (!live || !box.current) return;
-        const map = new k.maps.Map(box.current, { center: new k.maps.LatLng(lat, lng), level: 7 });
+        const map = new k.maps.Map(box.current, { center: new k.maps.LatLng(cLat, cLng), level });
         map.setZoomable(false); // 페이지 스크롤이 지도 확대로 바뀌지 않게
         map.addControl(new k.maps.ZoomControl(), k.maps.ControlPosition.RIGHT);
         mapRef.current = { k, map };
@@ -109,13 +97,13 @@ export default function ChargerMap({ code, place, lat, lng }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 지역 바뀌면 중심 이동
+  // 지역·동네(검색한 곳, 현재 위치, 고른 관측소) 바뀌면 중심 이동. 동네가 있으면 그 주변을 확대
   useEffect(() => {
     const m = mapRef.current;
     if (mapState !== "ok" || !m) return;
-    m.map.setCenter(new m.k.maps.LatLng(lat, lng));
-    m.map.setLevel(7);
-  }, [lat, lng, mapState]);
+    m.map.setLevel(level);
+    m.map.setCenter(new m.k.maps.LatLng(cLat, cLng));
+  }, [cLat, cLng, level, mapState]);
 
   // 핀
   useEffect(() => {
@@ -165,6 +153,15 @@ export default function ChargerMap({ code, place, lat, lng }: Props) {
           </button>
         ))}
       </div>
+
+      {focus && (
+        <p className="-mb-1 flex flex-wrap items-center justify-between gap-x-2 text-[13px] text-sub">
+          <span>{near ? <>{focus.label} 주변이에요</> : <>{place} 전체예요</>}</span>
+          <button type="button" onClick={() => setWideFor(near ? focusKey : null)} className="min-h-10 text-[13px] font-medium text-brand">
+            {near ? `${place} 전체 보기` : `${focus.label} 주변으로`}
+          </button>
+        </p>
+      )}
 
       <div className="relative -mx-1 overflow-hidden rounded-2xl bg-bg sm:mx-0">
         <div ref={box} className="h-[320px] w-full sm:h-[380px]" aria-label={`${place} 충전소 지도`} role="application" />

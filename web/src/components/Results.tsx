@@ -5,6 +5,8 @@ import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
 import type { GenPage, Quote } from "@/lib/quotes";
 import CarCard from "./CarCard";
+import { ROAD_LABEL, chargeEvery, dayRange, winterLows } from "@/lib/charge";
+import { kmRange } from "@/lib/format";
 import ChargerMap from "./ChargerMap";
 import { ROADS, type Road } from "./KmQuestion";
 import { coldDays, DEFAULT_HOURS, loadArea, loadNow, loadStation, nowVsLast, recentDays, type AreaStation, type NowWeather, type Src, type StationWeather } from "@/lib/weather";
@@ -22,7 +24,7 @@ const WINDOWS: { id: string; label: string; short: string; hours: number[] }[] =
 type Props = {
   cars: Car[]; picks: Pick[]; region: Region; km: number; road: Road; onRoad: (r: Road) => void;
   quotes: Record<string, Quote[]>; pages: Record<string, GenPage>;
-  local: { code: string; stn: number } | null; onLocal: (v: { code: string; stn: number } | null) => void;
+  local: { code: string; stn: number; pt?: { lat: number; lng: number; label: string } } | null; onLocal: (v: { code: string; stn: number } | null) => void;
 };
 
 export default function Results({ cars, picks, region, km, road, onRoad, quotes, pages, local, onLocal }: Props) {
@@ -91,8 +93,38 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
       </div>
 
       <div className="flex flex-col gap-3 rounded-3xl bg-ink p-5 text-white sm:p-6">
+        <section aria-labelledby="cycle-title">
+          <h3 id="cycle-title" className="text-[15px] font-bold">영하 7도인 날, 하루 {km}km면</h3>
+          <ul className="mt-1 divide-y divide-white/10">
+            {picks.map((p) => {
+              const car = cars.find((c) => c.key === p.key)!;
+              const lows = winterLows(car, p.trim, road);
+              const c = chargeEvery(lows, km);
+              return (
+                <li key={p.key} className="flex items-center justify-between gap-3 py-3">
+                  <span className="min-w-0">
+                    <span className="block text-[16px] font-medium">{car.name}</span>
+                    <span className="block text-[12px] text-white/60">{p.trim ?? "전체 트림"} · 겨울 {kmRange(lows)}</span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    {c.lo < 1 ? (
+                      <span className="text-[15px] font-bold text-[#9cc8ff]">하루를 다 못 달릴 수 있어요</span>
+                    ) : (
+                      <>
+                        <span className="text-[30px] leading-none font-bold text-[#9cc8ff] tabular-nums">{dayRange(c)}</span>
+                        <span className="ml-1 text-[14px] text-white/80">일에 한 번 충전</span>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-[12px] text-white/60">겨울 = 영하 7도 인증({ROAD_LABEL[road]}) · 인증 × 80%(20% 남기는 가정) ÷ 하루 거리 · 실제로는 운전·난방에 따라 달라요</p>
+        </section>
+        <div className="mt-1 border-t border-white/15 pt-4" />
         <p className="text-[13px] text-white/70">
-          {regionLabel(region)} 겨울, <strong className="text-white">영하 7도 이하</strong>였던 날 · 어느 시간대 기온으로 볼까요?
+          {regionLabel(region)}, <strong className="text-white">영하 7도 이하</strong>였던 날은 며칠이었을까요?
         </p>
         <div role="group" aria-label="어느 시간대 기온으로 볼까요" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 [scrollbar-width:none]">
           {WINDOWS.map((x) => (
@@ -269,7 +301,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
         ))}
       </div>
 
-      <ChargerMap code={region.code} place={regionLabel(region)} lat={region.lat} lng={region.lng} />
+      <ChargerMap code={region.code} place={regionLabel(region)} lat={region.lat} lng={region.lng} focus={mine ? (local?.pt ?? { lat: mine.lat, lng: mine.lng, label: `${mine.name} 관측소` }) : null} />
 
       <Subsidy region={region} names={picks.map((p) => cars.find((c) => c.key === p.key)!.name)} />
 

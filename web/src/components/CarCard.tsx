@@ -6,22 +6,20 @@ import type { Car } from "@/lib/cars";
 import type { GenPage, Quote } from "@/lib/quotes";
 import { kmRange, shortWeek, wonRange } from "@/lib/format";
 import type { Road } from "./KmQuestion";
-
-const RESERVE = 0.8; // 배터리를 다 쓰지 않고 20% 남겨 두는 가정
+import { ROAD_LABEL, chargeEvery, winterLows } from "@/lib/charge";
 
 type Props = { car: Car; trim: string | null; quotes: Quote[]; page?: GenPage; km: number; road: Road };
-const ROAD_LABEL: Record<Road, string> = { city: "도심", mix: "복합", hwy: "고속도로" };
 
 export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
   const [more, setMore] = useState(false);
   const [oldOpen, setOldOpen] = useState(false);
 
   const trims = trim ? car.trims.filter((t) => t.name === trim) : car.trims;
-  const lows = trims.map((t) => (road === "city" ? t.lowCityKm : road === "hwy" ? t.lowHwyKm : t.lowKm));
+  const lows = winterLows(car, trim, road);
   const lowsMix = trims.map((t) => t.lowKm);
   const labels = trims.flatMap((t) => (t.labelKm ? [t.labelKm, t.labelKmMax ?? t.labelKm] : [t.roomKm]));
   const keeps = trims.map((t) => Math.round((t.lowKm / t.roomKm) * 100));
-  const lo = Math.floor((Math.min(...lows) * RESERVE) / km), hi = Math.floor((Math.max(...lows) * RESERVE) / km);
+  const { lo, hi } = chargeEvery(lows, km);
 
   // 고른 트림을 말한 인용을 앞으로
   const ordered = trim ? [...quotes].sort((a, b) => Number(b.trims.includes(trim)) - Number(a.trims.includes(trim))) : quotes;
@@ -56,7 +54,7 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
           <span className="block text-[13px] font-normal text-sub">그렇게 추운 날 하루 {km}km면</span>
           {lo < 1 ? "하루를 다 못 달릴 수 있어요" : lo === hi ? `약 ${lo}일에 한 번 충전` : `약 ${lo}~${hi}일에 한 번 충전`}
         </p>
-        <p className="mt-1 text-[11px] text-faint">
+        <p className="mt-1 text-[12px] text-sub">
           겨울 인증 × 80%(20% 남기는 가정) ÷ 하루 거리
           {aiNums.length > 0 && " · AI 숫자는 아래 '공식값과 같아요' 답변에서"}
         </p>

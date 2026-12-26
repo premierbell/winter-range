@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { siteName: "겨울 주행거리", locale: "ko_KR", type: "website" },
   twitter: { card: "summary_large_image" },
-  title: "겨울 주행거리 — AI가 말한 전기차 주행거리, 우리 동네 겨울에도 맞을까?",
+  title: "겨울 주행거리 — 우리 동네 겨울엔 며칠에 한 번 충전할까?",
   description:
-    "ChatGPT·네이버·구글 AI가 말한 전기차 주행거리를 국내 공식 저온(−7°C) 인증값과 우리 동네 지난 겨울 기온으로 다시 봅니다. AI 답변: Source GenRank.com",
+    "전기차와 사는 시·군·구, 하루 거리를 넣으면 영하 7도 인증 주행거리와 우리 동네 기상청 관측 기록(지난 세 겨울·올겨울)으로 추운 날 며칠에 한 번 충전할지 계산해요. AI가 말한 주행거리(Source: GenRank.com)와도 나란히 봅니다.",
 };
 
 export const viewport: Viewport = { themeColor: "#f2f4f6" };
