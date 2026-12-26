@@ -22,7 +22,7 @@ export default function Home() {
             {" "}우리 동네 <strong className="text-white">기상청 관측 기록</strong>으로 계산해요.
           </p>
           <div className="mt-1 border-t border-white/15 pt-3">
-            <Link href="/about#why" className="flex min-h-10 items-center text-[15px] font-medium text-[#9cc8ff] underline decoration-[#9cc8ff]/40 underline-offset-4 hover:decoration-[#9cc8ff]">
+            <Link href="/about#why" className="flex min-h-10 items-center text-[15px] font-medium text-[#b8dbf3] underline decoration-[#b8dbf3]/40 underline-offset-4 hover:decoration-[#b8dbf3]">
               AI 답변 속 주행거리 숫자 {talk.km}개 중 겨울 숫자는 {talk.coldKm}개뿐이었어요 ›
             </Link>
             <p className="text-[12px] text-white/60">

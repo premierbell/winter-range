@@ -17,8 +17,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
   const r = REGIONS.find((x) => x.code === code);
   if (!r) notFound();
   const w = regionWinters(r.stn);
-  const cols = w ? w.past.map((x) => ({ t: winterLabel(x.label), v: x.days })) : [];
-  const max = Math.max(1, ...cols.map((c) => c.v));
+  const cols = w ? w.past.map((x) => ({ t: winterLabel(x.label), v: x.days, total: x.total })) : []; // 막대 = 겨울 전체 날 중 비율(화면과 같게)
   return ogImage(
     <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
       <div style={{ display: "flex", flexDirection: "column" }}>
@@ -31,7 +30,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
             <div style={{ fontSize: 26, color: "#b0b8c1" }}>{c.t}</div>
             <div style={{ fontSize: 64, fontWeight: 700, color: "#fff" }}>{`${c.v}일`}</div>
             <div style={{ display: "flex", height: 12, borderRadius: 6, background: "rgba(255,255,255,0.12)" }}>
-              <div style={{ width: `${(c.v / max) * 100}%`, borderRadius: 6, background: "#64a8ff" }} />
+              <div style={{ width: `${Math.max(2, (c.v / c.total) * 100)}%`, borderRadius: 6, background: "#7fb6dc" }} />
             </div>
           </div>
         ))}

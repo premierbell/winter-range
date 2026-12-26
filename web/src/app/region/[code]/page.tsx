@@ -72,20 +72,31 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
             <p className="text-[15px]">
               올겨울 지금까지(12/1–{md(w.now.through)}) <strong className="text-[22px]">{w.now.days}일</strong>
               {w.now.prevDays !== null && <span className="text-white/80"> · 지난겨울 같은 기간 {w.now.prevDays}일</span>}
-              {w.now.severe > 0 && <span className="text-[#9cc8ff]"> · 그중 영하 15도 이하 {w.now.severe}일</span>}
+              {w.now.severe > 0 && <span className="text-[#b8dbf3]"> · 그중 영하 15도 이하 {w.now.severe}일</span>}
             </p>
           )}
           {w && (
-            <ul className="flex flex-col gap-1 text-[15px]">
+            <>
+            <ul className="flex flex-col gap-2" aria-label="지난 세 겨울">
               {w.past.map((x) => (
-                <li key={x.label}>
-                  {winterLabel(x.label)} <strong>{x.days}일</strong>
-                  <span className="text-white/60"> / {x.total}일</span>
-                  {anySevere && <span className="text-[#9cc8ff]"> · 그중 영하 15도 이하 {x.severe}일</span>}
-                  {x.missing > 0 && <span className="text-[12px] text-white/50"> · 기록 빠진 날 {x.missing}일</span>}
+                <li key={x.label} className="grid grid-cols-[76px_1fr_auto] items-center gap-x-3">
+                  <span className="text-[13px] text-white/70">{winterLabel(x.label)}</span>
+                  <span className="h-2.5 overflow-hidden rounded-full bg-white/10">
+                    <span className="block h-full rounded-full bg-[#7fb6dc]" style={{ width: `${Math.max(2, (x.days / x.total) * 100)}%` }} />
+                  </span>
+                  <span className="min-w-12 text-right text-[20px] leading-tight font-bold tabular-nums">{x.days}일</span>
+                  {(anySevere || x.missing > 0) && (
+                    <span className="col-start-2 col-end-4 text-[12px] text-white/60">
+                      {anySevere && <span className="text-[#b8dbf3]">그중 영하 15도 이하 {x.severe}일</span>}
+                      {anySevere && x.missing > 0 && " · "}
+                      {x.missing > 0 && <>기록 빠진 날 {x.missing}일</>}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
+            <p className="-mt-1 text-[11px] text-white/50">막대 = 겨울(12월~2월) {w.past[0]?.total ?? 90}일 중 그런 날의 비율</p>
+            </>
           )}
           <p className="text-xs leading-relaxed text-white/60">
             {anySevere && <span className="block">영하 15도 이하는 인증 조건(영하 7도)보다 훨씬 추운 날이라, 주행거리가 인증값보다 더 줄 수 있어요.</span>}

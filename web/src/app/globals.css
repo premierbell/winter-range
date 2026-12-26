@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #f2f4f6;
+  --color-bg: #f2f5f7;
   --color-card: #ffffff;
-  --color-ink: #191f28;
-  --color-sub: #4e5968;
-  --color-faint: #8b95a1;
-  --color-line: #e5e8eb;
-  --color-brand: #3182f6;
-  --color-brand-soft: #e8f3ff;
-  --color-cold: #1b64da;
+  --color-ink: #18232e;
+  --color-sub: #4a5867;
+  --color-faint: #627080;
+  --color-line: #e2e7eb;
+  --color-brand: #2b6a94;
+  --color-brand-soft: #e7f0f6;
+  --color-cold: #1f5f8a;
   --font-sans: var(--font-noto), system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
 }
 

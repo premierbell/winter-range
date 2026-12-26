@@ -111,9 +111,9 @@ export default function About() {
 
 const LEVELS = [
   { id: "none", label: "겨울 이야기 없음", color: "#d1d6db" },
-  { id: "warn", label: "“겨울엔 줄어요” 경고만", color: "#90c2ff" },
-  { id: "rate", label: "“20~30% 줄어요” 같은 일반 비율만", color: "#3182f6" },
-  { id: "car", label: "그 차의 겨울 숫자", color: "#1b64da" },
+  { id: "warn", label: "“겨울엔 줄어요” 경고만", color: "#a9d0ec" },
+  { id: "rate", label: "“20~30% 줄어요” 같은 일반 비율만", color: "#2b6a94" },
+  { id: "car", label: "그 차의 겨울 숫자", color: "#1f5f8a" },
 ] as const;
 
 function WhySection() {

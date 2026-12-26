@@ -192,7 +192,7 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
             else if (!hits.length && places?.q !== q.trim()) findPlace();
           }}
         />
-        <button type="button" onClick={locate} disabled={geo === "busy"} className={`${btn} shrink-0 bg-brand-soft font-medium text-brand hover:bg-[#d6e9ff] disabled:opacity-60`}>
+        <button type="button" onClick={locate} disabled={geo === "busy"} className={`${btn} shrink-0 bg-brand-soft font-medium text-brand hover:bg-[#d5e5f0] disabled:opacity-60`}>
           {geo === "busy" ? "찾는 중…" : "현재 위치"}
         </button>
       </div>

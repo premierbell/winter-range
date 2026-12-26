@@ -105,7 +105,7 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
         )}
       </section>
 
-      <section className="flex flex-col gap-1.5 text-sm" aria-label="공식값">
+      <section className="mt-auto flex flex-col gap-1.5 text-sm" aria-label="공식값">
         <h4 className="text-[13px] font-medium text-sub">국내 공식값 · {trim ? "이 트림" : `트림 ${trims.length}개`}</h4>
         <div className="flex justify-between"><span className="text-sub">표시 주행거리(상온)</span><strong>{kmRange(labels)}</strong></div>
         <div className="flex justify-between"><span className="text-sub">겨울 (−7°C 인증, 복합)</span><strong className="text-cold">{kmRange(lowsMix)}</strong></div>

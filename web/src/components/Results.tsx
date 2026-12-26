@@ -108,10 +108,10 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
                   </span>
                   <span className="shrink-0 text-right">
                     {c.lo < 1 ? (
-                      <span className="text-[15px] font-bold text-[#9cc8ff]">하루를 다 못 달릴 수 있어요</span>
+                      <span className="text-[15px] font-bold text-[#b8dbf3]">하루를 다 못 달릴 수 있어요</span>
                     ) : (
                       <>
-                        <span className="text-[30px] leading-none font-bold text-[#9cc8ff] tabular-nums">{dayRange(c)}</span>
+                        <span className="text-[30px] leading-none font-bold text-[#b8dbf3] tabular-nums">{dayRange(c)}</span>
                         <span className="ml-1 text-[14px] text-white/80">일에 한 번 충전</span>
                       </>
                     )}
@@ -151,7 +151,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
           <div className="flex flex-col gap-2.5">
             <p className="text-[15px] leading-snug">
               {dayName(last.date)} {win.short} 최저{" "}
-              <strong className={`text-[22px] ${last.cold ? "text-[#9cc8ff]" : "text-white"}`}>{fmtC(last.min)}</strong>
+              <strong className={`text-[22px] ${last.cold ? "text-[#b8dbf3]" : "text-white"}`}>{fmtC(last.min)}</strong>
               <span className="block text-[13px] text-white/75">
                 {last.cold ? "영하 7도 이하였어요. 그런 날엔 아래 충전 주기대로 생각하세요." : "영하 7도보다 따뜻했어요."}
               </span>
@@ -159,8 +159,8 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
             <ol className="flex max-w-md items-end justify-between gap-1" aria-label={`최근 ${recent.length}일 ${win.label} 최저 기온`}>
               {recent.map((d) => (
                 <li key={d.date} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-                  <span className={`text-[11px] tabular-nums ${d.cold ? "text-[#9cc8ff]" : "text-white/70"}`}>{d.min === null ? "–" : fmtC(d.min, true)}</span>
-                  <span aria-hidden className={`size-2.5 rounded-full ${d.cold ? "bg-[#64a8ff]" : "border border-white/35"}`} />
+                  <span className={`text-[11px] tabular-nums ${d.cold ? "text-[#b8dbf3]" : "text-white/70"}`}>{d.min === null ? "–" : fmtC(d.min, true)}</span>
+                  <span aria-hidden className={`size-2.5 rounded-full ${d.cold ? "bg-[#7fb6dc]" : "border border-white/35"}`} />
                   <span className="text-[11px] text-white/50">{wd(d.date)}</span>
                   <span className="sr-only">{d.cold ? "영하 7도 이하" : ""}</span>
                 </li>
@@ -176,7 +176,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
               {now.prevDays !== null && (
                 <span className="text-[13px] text-white/80">지난겨울 같은 기간 {now.prevDays}일</span>
               )}
-              {now.severe > 0 && <span className="text-[12px] text-[#9cc8ff]">그중 −15도 이하 {now.severe}일</span>}
+              {now.severe > 0 && <span className="text-[12px] text-[#b8dbf3]">그중 −15도 이하 {now.severe}일</span>}
               {now.missing > 0 && <span className="text-[11px] text-white/50">기록 빠진 날 {now.missing}일</span>}
             </div>
             <span className="text-[11px] text-white/50">매일 새벽 전날까지 기록으로 갱신</span>
@@ -185,17 +185,16 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
         {!err && (
           <ul className="flex flex-col gap-2" aria-busy={!counts} aria-label="지난 세 겨울">
             {(counts ?? [0, 1, 2].map(() => null)).map((c, i) => {
-              const max = Math.max(1, ...(counts ?? []).map((x) => x.days));
               return (
                 <li key={i} className="grid grid-cols-[76px_1fr_auto] items-center gap-x-3">
                   <span className="text-[13px] text-white/70">{c ? winterLabel(c.label) : "…"}</span>
                   <span className="h-2.5 overflow-hidden rounded-full bg-white/10">
-                    {c && <span className="block h-full rounded-full bg-[#64a8ff]" style={{ width: `${Math.max(2, (c.days / max) * 100)}%` }} />}
+                    {c && <span className="block h-full rounded-full bg-[#7fb6dc]" style={{ width: `${Math.max(2, (c.days / c.total) * 100)}%` }} />}
                   </span>
                   <span className="min-w-12 text-right text-[20px] leading-tight font-bold tabular-nums">{c ? `${c.days}일` : "—"}</span>
                   {c && (c.severe > 0 || c.missing > 0) && (
                     <span className="col-start-2 col-end-4 -mt-0.5 text-[12px] text-white/55">
-                      {counts!.some((x) => x.severe > 0) && <span className="text-[#9cc8ff]">그중 −15도 이하 {c.severe}일</span>}
+                      {counts!.some((x) => x.severe > 0) && <span className="text-[#b8dbf3]">그중 −15도 이하 {c.severe}일</span>}
                       {c.severe > 0 && c.missing > 0 && " · "}
                       {c.missing > 0 && `기록 빠진 날 ${c.missing}일`}
                     </span>
@@ -204,6 +203,9 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
               );
             })}
           </ul>
+        )}
+        {!err && (
+          <p className="-mt-1 text-[11px] text-white/50">막대 = 겨울(12월~2월) 전체 날 중 그런 날의 비율</p>
         )}
         <p className="text-xs leading-relaxed text-white/60">
           {counts?.some((x) => x.severe > 0) && (
@@ -256,7 +258,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
                     <span className="flex-1">
                       {useAlt && region.alt ? region.altName : region.stnName} <span className="text-white/50">· 시군구 대표(기본)</span>
                     </span>
-                    {!mine && <span className="text-[12px] text-[#9cc8ff]">보는 중</span>}
+                    {!mine && <span className="text-[12px] text-[#b8dbf3]">보는 중</span>}
                   </button>
                 </li>
                 {list.map((x) => {
@@ -275,7 +277,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
                         </span>
                         <span className="shrink-0 text-right text-[12px]">
                           {on ? (
-                            <span className="text-[#9cc8ff]">보는 중</span>
+                            <span className="text-[#b8dbf3]">보는 중</span>
                           ) : lastKey && x.full[lastKey] ? (
                             <span className="text-white/80">{winterLabel(lastKey)} {x.days[lastKey]}일</span>
                           ) : (
@@ -400,7 +402,7 @@ function Subsidy({ region, names }: { region: Region; names: string[] }) {
         href="https://ev.or.kr/nportal/buySupprt/initSubsiCalcAction.do"
         target="_blank"
         rel="noopener"
-        className="flex min-h-11 items-center self-start rounded-xl bg-brand-soft px-4 text-[14px] font-medium text-brand hover:bg-[#d6e9ff]"
+        className="flex min-h-11 items-center self-start rounded-xl bg-brand-soft px-4 text-[14px] font-medium text-brand hover:bg-[#d5e5f0]"
       >
         보조금 계산기 열기 ↗
       </a>
