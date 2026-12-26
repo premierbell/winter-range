@@ -41,6 +41,9 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
         ))}
       </div>
 
+      <p className="text-[13px] text-sub">
+        <strong className="text-ink">순서 = 영하 7도 인증이 가장 긴 트림 기준, 긴 차부터.</strong> AI 답변에 나온 횟수와는 관계없어요.
+      </p>
       {picked.length === 0 && <p className="rounded-xl bg-brand-soft px-3 py-2.5 text-[13px] text-sub">오른쪽 칸을 눌러 3대까지 고르면 우리 동네 기온으로 계산해요</p>}
 
       <ol className="flex flex-col">
@@ -76,13 +79,13 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
           );
         })}
       </ol>
-      <p className="text-[12px] text-faint">순서 = 지금 파는 트림 중 영하 7도 인증(국립환경과학원)이 가장 긴 것 기준, 긴 차부터 · AI 답변 수는 이 질문의 답변 {totalAnswers}개 중 그 차를 말한 답변(같은 AI라도 측정 주가 다르면 따로 셈)이고 순서에는 쓰지 않아요</p>
+      <p className="text-[12px] text-faint">영하 7도 인증: 국립환경과학원(지금 파는 트림) · AI 답변 수는 이 질문의 답변 {totalAnswers}개 중 그 차를 말한 답변(같은 AI라도 측정 주가 다르면 따로 셈)이고 순서에는 쓰지 않아요</p>
 
       {picked.length > 0 && (
         <div className="sticky bottom-3 z-10">
           {/* 보통 링크(새로 불러오기): 사이트 안 이동이면 Next가 아까 본 첫 화면을 상태째 다시 꺼내 써서
               계산기가 새 주소(?cars=)를 읽지 않고 빈 채로 남았다 */}
-          <a href={`/?cars=${picked.join(",")}#q-region`} className="flex min-h-12 items-center justify-center rounded-2xl bg-ink px-4 text-[15px] font-bold text-white shadow-lg">
+          <a href={`/?cars=${picked.join(",")}&km=${km}#q-region`} className="flex min-h-12 items-center justify-center rounded-2xl bg-ink px-4 text-[15px] font-bold text-white shadow-lg">
             고른 {picked.length}대로 우리 동네 계산하기 ›
           </a>
         </div>

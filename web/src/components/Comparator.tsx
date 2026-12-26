@@ -19,10 +19,10 @@ type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regio
   /** 차종 페이지·지역 페이지에서 미리 채워 두는 값 */
   initialCar?: string; initialRegion?: Region;
   /** 공유 링크(?cars=…)에서 읽은 값 */
-  initialPicks?: Pick[]; initialKm?: number | null; initialRoad?: Road; initialStn?: number | null;
+  initialPicks?: Pick[]; initialKm?: number | null; draftKm?: number | null; initialRoad?: Road; initialStn?: number | null;
 };
 
-export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages, initialCar, initialRegion, initialPicks, initialKm, initialRoad, initialStn }: Props) {
+export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages, initialCar, initialRegion, initialPicks, initialKm, draftKm, initialRoad, initialStn }: Props) {
   const [slots, setSlots] = useState<(Pick | null)[]>(() => {
     const first: Pick[] = initialPicks?.length ? initialPicks : initialCar ? [{ key: initialCar, trim: null }] : [];
     return [0, 1, 2].map((i) => first[i] ?? null);
@@ -260,7 +260,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     {ready && region && (
       <section id="q-km" aria-labelledby="q-km-title" className="rise flex scroll-mt-4 flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
         <h2 id="q-km-title" className="text-[20px] font-bold">하루에 얼마나 달려요?</h2>
-        <KmQuestion value={km} onChange={setKm} road={road} onRoad={setRoad} />
+        <KmQuestion value={km} onChange={setKm} road={road} onRoad={setRoad} start={draftKm ?? undefined} />
         {step === 3 && editing && (
           <button
             type="button"

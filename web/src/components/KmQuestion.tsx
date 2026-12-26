@@ -11,10 +11,10 @@ export const ROADS: { id: Road; label: string; note: string }[] = [
   { id: "hwy", label: "거의 고속도로", note: "저온 고속도로 인증값" },
 ];
 
-type Props = { value: number | null; onChange: (km: number | null) => void; road: Road; onRoad: (r: Road) => void };
+type Props = { value: number | null; onChange: (km: number | null) => void; road: Road; onRoad: (r: Road) => void; start?: number };
 
-export default function KmQuestion({ value, onChange, road, onRoad }: Props) {
-  const [draft, setDraft] = useState(40);
+export default function KmQuestion({ value, onChange, road, onRoad, start }: Props) {
+  const [draft, setDraft] = useState(start && start >= MIN && start <= MAX ? start : 40);
 
   if (value !== null)
     return (

@@ -28,7 +28,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <div style={{ fontSize: 62, fontWeight: 700, lineHeight: 1.2 }}>{`“${a.question}”`}</div>
       </div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 16, borderTop: "2px solid rgba(255,255,255,0.15)", paddingTop: 26, fontSize: 36 }}>
-        <span style={{ color: "rgba(255,255,255,0.8)" }}>{`AI가 말한 전기차 ${best.length}대 중 영하 7도에서 400km 넘는 차`}</span>
+        <span style={{ color: "rgba(255,255,255,0.8)" }}>{`AI가 말한 ${best.length}대 중 영하 7도 400km 넘는 트림이 있는 차`}</span>
         <span style={{ fontWeight: 700, color: C.ice }}>{`${over}대`}</span>
       </div>
     </div>,

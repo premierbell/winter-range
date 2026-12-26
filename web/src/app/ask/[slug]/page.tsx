@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/ask/[slug]">): Pr
   if (!findAsk(slug)) return {};
   const { a, rows, over400 } = rowsOf(slug);
   const title = `AI에게 "${a.question}" — 말한 전기차 ${rows.length}대의 겨울 주행거리`;
-  const description = `최근 4주 AI ${a.ais}곳의 답변에 나온 전기차 ${rows.length}대를 영하 7도 인증 주행거리로 놓고 보면, 400km를 넘는 차는 ${over400}대예요. 하루 거리로 며칠에 한 번 충전할지도 계산해요.`;
+  const description = `최근 4주 AI ${a.ais}곳의 답변에 나온 전기차 ${rows.length}대를 영하 7도 인증 주행거리로 놓고 보면, 400km를 넘는 트림이 있는 차는 ${over400}대예요. 하루 거리로 며칠에 한 번 충전할지도 계산해요.`;
   return { title, description, alternates: { canonical: `/ask/${slug}` }, openGraph: { title, description, url: `/ask/${slug}` } };
 }
 
@@ -52,8 +52,9 @@ export default async function AskPage({ params }: PageProps<"/ask/[slug]">) {
             최근 4주 AI {a.ais}곳의 답변 {a.answers}개에 전기차 <strong className="text-white">{rows.length}대</strong>가 나왔어요. 이 차들을 영하 7도 인증 주행거리로 놓고 보면,
           </p>
           <ul className="flex flex-col gap-1.5 border-t border-white/15 pt-3 text-[15px]">
-            <li>영하 7도에서 <strong className="text-[#b8dbf3]">400km를 넘는 차는 {over400}대</strong>{under300 > 0 && <>, 300km가 안 되는 차는 {under300}대</>}</li>
-            <li className="text-white/80">가장 긴 차 {max}km · 가장 짧은 차 {min}km (지금 파는 트림 중 가장 긴 값)</li>
+            <li>영하 7도 인증 <strong className="text-[#b8dbf3]">400km를 넘는 트림이 있는 차는 {over400}대</strong></li>
+            {under300 > 0 && <li>가장 긴 트림도 300km가 안 되는 차는 {under300}대</li>}
+            <li className="text-white/80">차마다 가장 긴 트림 기준, 가장 긴 차 {max}km · 가장 짧은 차 {min}km</li>
           </ul>
           <p className="text-[12px] text-white/60">
             AI 답변: GenRank {weeks} 측정 ·{" "}

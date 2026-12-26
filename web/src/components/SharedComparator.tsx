@@ -28,6 +28,7 @@ function FromLink(props: Props) {
       initialPicks={s.picks.length ? s.picks : undefined}
       initialRegion={region}
       initialKm={s.picks.length && region ? s.km : null}
+      draftKm={s.km} // 지역이 아직 없으면 결과로 바로 가지 않고, 하루 거리 칸의 처음 값으로만(질문 페이지에서 고른 거리)
       initialRoad={s.road}
       initialStn={s.stn}
     />
