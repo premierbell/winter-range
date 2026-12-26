@@ -62,8 +62,19 @@ jobs:
             echo "오늘은 충전소 갱신 안 함"
           fi
 
-      - name: 바뀐 데이터 올리기 (main에 올라가면 Vercel이 배포)
+      - uses: actions/setup-node@v4
         if: ${{ !cancelled() }}
+        with:
+          node-version: 24
+
+      - name: 데이터·계산 테스트 (실패하면 올리지 않음 → 사이트는 어제 데이터 그대로)
+        id: check
+        if: ${{ !cancelled() }}
+        working-directory: web
+        run: npm test
+
+      - name: 바뀐 데이터 올리기 (main에 올라가면 Vercel이 배포)
+        if: ${{ !cancelled() && steps.check.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
