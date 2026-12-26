@@ -31,8 +31,9 @@ export default function CarCard({ car, trim, quotes, page, road }: Props) {
     .filter((n) => n > 0))];
   const first = aiNums.length ? kmRange(aiNums) : kmRange(labels);
 
+  // 카드의 다섯 칸(이름·흐름·AI가 한 말·공식값·이전 버전)이 옆 카드와 같은 줄에서 시작하게: 바깥 격자의 행을 함께 씀(subgrid)
   return (
-    <article className="flex min-w-0 flex-col gap-4 rounded-3xl bg-card p-5">
+    <article className="row-span-5 grid min-w-0 grid-rows-subgrid gap-4 rounded-3xl bg-card p-5">
       <header>
         <h3 className="text-[19px] font-bold"><Link href={`/car/${car.key}`} className="hover:underline">{car.name}</Link></h3>
         <p className="text-xs text-faint">{trim ?? `지금 파는 트림 ${car.trims.length}개 전체`}</p>
@@ -98,7 +99,7 @@ export default function CarCard({ car, trim, quotes, page, road }: Props) {
         )}
       </section>
 
-      <section className="mt-auto flex flex-col gap-1.5 text-sm" aria-label="공식값">
+      <section className="flex flex-col gap-1.5 text-sm" aria-label="공식값">
         <h4 className="text-[13px] font-medium text-sub">국내 공식값 · {trim ? "이 트림" : `트림 ${trims.length}개`}</h4>
         <div className="flex justify-between"><span className="text-sub">표시 주행거리(상온)</span><strong>{kmRange(labels)}</strong></div>
         <div className="flex justify-between"><span className="text-sub">겨울 (−7°C 인증, 복합)</span><strong className="text-cold">{kmRange(lowsMix)}</strong></div>
