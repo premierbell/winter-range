@@ -10,7 +10,8 @@ import Results from "./Results";
 import { kmRange, wonRange } from "@/lib/format";
 import CarPicker from "./CarPicker";
 import { encode } from "@/lib/share";
-import { regionLabel } from "@/lib/place";
+import { dongOf, regionLabel } from "@/lib/place";
+import { loadArea } from "@/lib/weather";
 
 export type Pick = { key: string; trim: string | null }; // trim null = 전체 트림(범위)
 
@@ -27,7 +28,8 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     return [0, 1, 2].map((i) => first[i] ?? null);
   });
   const [active, setActive] = useState<number | null>(null);
-  const [editing, setEditing] = useState(false); // 결과가 나온 뒤 조건 카드를 펼쳐 고치는 중
+  const [editing, setEditing] = useState(false);
+  const [stnInfo, setStnInfo] = useState<{ stn: number; label: string } | null>(null); // 고른 동네 관측소 이름(요약 카드용) // 결과가 나온 뒤 조건 카드를 펼쳐 고치는 중
   const [region, setRegion] = useState<Region | null>(initialRegion ?? null);
   const [km, setKm] = useState<number | null>(initialKm ?? null);
   const [road, setRoad] = useState<Road>(initialRoad ?? "mix");
@@ -73,13 +75,23 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
   useEffect(() => {
     if (step <= seen.current || active !== null) return;
     seen.current = step;
-    const id = ["", "q-region", "q-km", "result"][step];
+    const id = ["", "q-region", "q-region", "result"][step]; // 지역을 고른 뒤에도 지역 카드에 머물러 동네 목록이 보이게(하루 거리는 바로 아래)
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
   }, [step, active]);
 
   // 결과가 나오면 주소창을 공유 링크로(새 기록 없이 바꿈). 결과 전이면 쿼리 없앰
   const stnNow = local && region && local.code === region.code ? local.stn : null;
+  useEffect(() => {
+    if (!region || stnNow === null) return;
+    let alive = true;
+    loadArea(region.code).then((list) => {
+      const x = list.find((y) => y.stn === stnNow);
+      if (alive && x) setStnInfo({ stn: x.stn, label: `${dongOf(x.addr)} · ${x.name} 관측소` });
+    });
+    return () => { alive = false; };
+  }, [region, stnNow]);
+  const placeNote = stnNow !== null && stnInfo?.stn === stnNow ? stnInfo.label : null;
   const qs = step === 3 ? encode(chosen, cars, region, km, road, stnNow) : "";
   useEffect(() => {
     const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
@@ -94,7 +106,10 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
           <dt className="text-sub">차</dt>
           <dd className="min-w-0 font-medium">{chosen.map((c) => byKey(c.key).name + (c.trim ? ` (${c.trim})` : "")).join(", ")}</dd>
           <dt className="text-sub">사는 곳</dt>
-          <dd className="font-medium">{regionLabel(region!)}</dd>
+          <dd className="font-medium">
+            {regionLabel(region!)}
+            {placeNote && <span className="block text-[13px] font-normal text-sub">{placeNote}</span>}
+          </dd>
           <dt className="text-sub">하루</dt>
           <dd className="font-medium">{km}km</dd>
         </dl>

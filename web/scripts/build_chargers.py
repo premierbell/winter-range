@@ -19,10 +19,12 @@ OUT = os.path.join(WEB, "public", "chargers")
 FAST_KW = 50
 RESTRICT = re.compile(r'외부인|거주자|입주민|입주자|주민\s*전용|출입\s*(제한|불가)|(사용|이용)\s*(불가|금지)|관계자\s*외|직원\s*전용')
 APT_NAME = re.compile(r'아파트|APT', re.I)
+# 이름에 이런 말이 있으면 '이용 제한 없음'으로 등록돼 있어도 일반 차가 쓰기 어려운 곳(버스 차고지, 관공서 업무용)
+DEPOT_NAME = re.compile(r'차고지|버스\s*충전소|버스전용|관용|업무용')
 
 
 def restricted(i):
-    if i.get('kindDetail') == 'H001' or APT_NAME.search(i.get('statNm') or ''):
+    if i.get('kindDetail') == 'H001' or APT_NAME.search(i.get('statNm') or '') or DEPOT_NAME.search(i.get('statNm') or ''):
         return True
     text = f"{i.get('limitDetail') or ''} {i.get('note') or ''}"
     return bool(RESTRICT.search(text)) and '수 있' not in text

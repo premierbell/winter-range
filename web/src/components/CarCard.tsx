@@ -6,11 +6,11 @@ import type { Car } from "@/lib/cars";
 import type { GenPage, Quote } from "@/lib/quotes";
 import { kmRange, shortWeek, wonRange } from "@/lib/format";
 import type { Road } from "./KmQuestion";
-import { ROAD_LABEL, chargeEvery, winterLows } from "@/lib/charge";
+import { ROAD_LABEL, winterLows } from "@/lib/charge";
 
-type Props = { car: Car; trim: string | null; quotes: Quote[]; page?: GenPage; km: number; road: Road };
+type Props = { car: Car; trim: string | null; quotes: Quote[]; page?: GenPage; road: Road };
 
-export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
+export default function CarCard({ car, trim, quotes, page, road }: Props) {
   const [more, setMore] = useState(false);
   const [oldOpen, setOldOpen] = useState(false);
 
@@ -19,7 +19,6 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
   const lowsMix = trims.map((t) => t.lowKm);
   const labels = trims.flatMap((t) => (t.labelKm ? [t.labelKm, t.labelKmMax ?? t.labelKm] : [t.roomKm]));
   const keeps = trims.map((t) => Math.round((t.lowKm / t.roomKm) * 100));
-  const { lo, hi } = chargeEvery(lows, km);
 
   // 고른 트림을 말한 인용을 앞으로
   const ordered = trim ? [...quotes].sort((a, b) => Number(b.trims.includes(trim)) - Number(a.trims.includes(trim))) : quotes;
@@ -50,14 +49,8 @@ export default function CarCard({ car, trim, quotes, page, km, road }: Props) {
             <span className="text-sub">영하 7도 인증({ROAD_LABEL[road]})</span> <strong className="text-cold">{kmRange(lows)}</strong>
           </li>
         </ol>
-        <p className="mt-2 text-[22px] leading-snug font-bold text-cold">
-          <span className="block text-[13px] font-normal text-sub">그렇게 추운 날 하루 {km}km면</span>
-          {lo < 1 ? "하루를 다 못 달릴 수 있어요" : lo === hi ? `약 ${lo}일에 한 번 충전` : `약 ${lo}~${hi}일에 한 번 충전`}
-        </p>
-        <p className="mt-1 text-[12px] text-sub">
-          겨울 인증 × 80%(20% 남기는 가정) ÷ 하루 거리
-          {aiNums.length > 0 && " · AI 숫자는 아래 '공식값과 같아요' 답변에서"}
-        </p>
+        {/* 충전 주기는 결과 맨 위 요약에 있으니 여기선 '숫자가 겨울에 얼마나 줄어드는지'만 */}
+        {aiNums.length > 0 && <p className="mt-1.5 text-[12px] text-sub">AI 숫자는 아래 &lsquo;공식값과 같아요&rsquo; 답변에서</p>}
       </div>
 
       <section className="flex flex-col gap-2" aria-label="AI가 한 말">

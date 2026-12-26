@@ -18,7 +18,7 @@ export default function Home() {
             며칠에 한 번 충전할까?
           </h1>
           <p className="text-[15px] leading-relaxed text-white/80">
-            차와 사는 시·군·구, 하루 거리를 넣으면 전기차 <strong className="text-white">영하 7도 인증 주행거리</strong>와
+            차와 사는 동네(읍·면·동까지), 하루 거리를 넣으면 전기차 <strong className="text-white">영하 7도 인증 주행거리</strong>와
             {" "}우리 동네 <strong className="text-white">기상청 관측 기록</strong>으로 계산해요.
           </p>
           <div className="mt-1 border-t border-white/15 pt-3">

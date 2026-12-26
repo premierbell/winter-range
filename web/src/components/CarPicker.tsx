@@ -146,7 +146,7 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
         )}
         {list.now.length > 0 && (
           <section>
-            <h4 className="px-5 pt-3 pb-1 text-xs font-medium text-faint">이번 주({shortWeek(latestWeek)}) AI가 말한 차</h4>
+            <h4 className="px-5 pt-3 pb-1 text-xs font-medium text-faint">이번 주({shortWeek(latestWeek)}) AI 답변에 나온 차 · 추천 순위 아님</h4>
             <ul>{list.now.map(row)}</ul>
           </section>
         )}

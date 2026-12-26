@@ -77,6 +77,16 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
     const s = data?.stations ?? [];
     return filter === "fast" ? s.filter((x) => x.fast > 0) : filter === "under" ? s.filter((x) => x.under) : s;
   }, [data, filter]);
+  // 동네(검색한 곳·현재 위치·고른 관측소)가 있으면 목록은 거기서 가까운 순
+  const listed = useMemo(() => {
+    if (!focus) return shown.map((s) => ({ s, km: null as number | null }));
+    const rad = Math.PI / 180;
+    const d = (s: Station) => {
+      const x = (s.lng - focus.lng) * rad * Math.cos(focus.lat * rad), y = (s.lat - focus.lat) * rad;
+      return Math.sqrt(x * x + y * y) * 6371;
+    };
+    return shown.map((s) => ({ s, km: d(s) })).sort((a, b) => a.km - b.km);
+  }, [shown, focus]);
 
   // 지도 만들기(한 번)
   useEffect(() => {
@@ -126,8 +136,10 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
   return (
     <section aria-labelledby="charger-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
       <div>
-        <h3 id="charger-title" className="text-[17px] font-bold">{place}의 충전소</h3>
-        <p className="mt-0.5 text-[13px] text-sub">누구나 쓸 수 있는 곳만 보여요(아파트처럼 이용이 제한된 곳은 뺌).</p>
+        <h3 id="charger-title" className="scroll-mt-4 text-[17px] font-bold">{place}의 충전소</h3>
+        <p className="mt-0.5 text-[13px] text-sub">
+          누구나 쓸 수 있는 곳만 보여요(아파트·버스 차고지처럼 이용이 제한된 곳은 뺌).{focus && <> 아래 숫자는 {place} 전체 기준이에요.</>}
+        </p>
       </div>
 
       {failed === code && (
@@ -180,22 +192,25 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
 
       <div>
         <button type="button" onClick={() => setListOpen(!listOpen)} aria-expanded={listOpen || mapState === "off"} className="min-h-10 rounded-xl bg-bg px-3 text-[13px] text-sub hover:bg-line">
-          목록으로 보기 ({shown.length.toLocaleString()}곳) {listOpen || mapState === "off" ? "▲" : "▼"}
+          {focus ? `${focus.label}에서 가까운 순으로 보기` : `목록으로 보기 (${shown.length.toLocaleString()}곳)`} {listOpen || mapState === "off" ? "▲" : "▼"}
         </button>
         {(listOpen || mapState === "off") && (
           <ul className="mt-2 flex max-h-[420px] flex-col overflow-y-auto rounded-xl border border-line">
-            {shown.slice(0, 100).map((s) => (
+            {listed.slice(0, 100).map(({ s, km }) => (
               <li key={s.id} className="border-b border-line last:border-0">
                 <button type="button" onClick={() => setSel(s)} className="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left hover:bg-bg">
                   <span className="min-w-0">
                     <span className="block truncate text-[14px] font-medium">{s.name}</span>
                     <span className="block truncate text-[12px] text-faint">{s.addr}</span>
                   </span>
-                  <span className="shrink-0 text-right text-[12px] text-sub">{summary(s)}</span>
+                  <span className="shrink-0 text-right text-[12px] text-sub">
+                    {summary(s)}
+                    {km !== null && <span className="block text-faint">{km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`}</span>}
+                  </span>
                 </button>
               </li>
             ))}
-            {shown.length > 100 && <li className="px-3 py-2 text-[12px] text-faint">급속 많은 순 100곳까지만 보여요. 지도에서 전체를 볼 수 있어요.</li>}
+            {shown.length > 100 && <li className="px-3 py-2 text-[12px] text-faint">{focus ? "가까운" : "급속 많은"} 순 100곳까지만 보여요. 지도에서 전체를 볼 수 있어요.</li>}
           </ul>
         )}
       </div>

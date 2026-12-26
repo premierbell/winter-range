@@ -87,7 +87,7 @@ export default function KmQuestion({ value, onChange, road, onRoad }: Props) {
         </div>
       </fieldset>
       <button type="button" onClick={() => onChange(draft)} className="h-13 min-h-12 rounded-2xl bg-brand text-[16px] font-bold text-white hover:bg-[#1f5f8a]">
-        하루 {draft}km로 보기
+        하루 {draft}km로 충전 주기 보기
       </button>
     </div>
   );

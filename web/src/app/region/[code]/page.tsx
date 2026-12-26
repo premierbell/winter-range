@@ -95,7 +95,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
                 </li>
               ))}
             </ul>
-            <p className="-mt-1 text-[11px] text-white/50">막대 = 겨울(12월~2월) {w.past[0]?.total ?? 90}일 중 그런 날의 비율</p>
+            <p className="-mt-1 text-[11px] text-white/50">막대 = 겨울(12월~2월) 전체 날 중 그런 날의 비율</p>
             </>
           )}
           <p className="text-xs leading-relaxed text-white/60">

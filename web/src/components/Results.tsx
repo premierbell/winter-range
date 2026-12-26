@@ -7,6 +7,7 @@ import type { GenPage, Quote } from "@/lib/quotes";
 import CarCard from "./CarCard";
 import { ROAD_LABEL, chargeEvery, dayRange, winterLows } from "@/lib/charge";
 import { kmRange } from "@/lib/format";
+import { dongOf } from "@/lib/place";
 import ChargerMap from "./ChargerMap";
 import { ROADS, type Road } from "./KmQuestion";
 import { coldDays, DEFAULT_HOURS, loadArea, loadNow, loadStation, nowVsLast, recentDays, type AreaStation, type NowWeather, type Src, type StationWeather } from "@/lib/weather";
@@ -121,10 +122,14 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
             })}
           </ul>
           <p className="text-[12px] text-white/60">겨울 = 영하 7도 인증({ROAD_LABEL[road]}) · 인증 × 80%(20% 남기는 가정) ÷ 하루 거리 · 실제로는 운전·난방에 따라 달라요</p>
+          <a href="#charger-title" className="mt-2 inline-flex min-h-10 items-center text-[14px] font-medium text-[#b8dbf3] underline decoration-[#b8dbf3]/40 underline-offset-4">
+            {local?.pt?.label ?? (mine ? dongOf(mine.addr) : regionLabel(region))} 근처 충전소 보기 ↓
+          </a>
         </section>
         <div className="mt-1 border-t border-white/15 pt-4" />
-        <p className="text-[13px] text-white/70">
-          {regionLabel(region)}, <strong className="text-white">영하 7도 이하</strong>였던 날은 며칠이었을까요?
+        <h3 className="text-[15px] font-bold">우리 동네 기온 기록</h3>
+        <p className="-mt-2 text-[13px] text-white/70">
+          {regionLabel(region)}{mine ? ` ${dongOf(mine.addr)}` : ""}, <strong className="text-white">영하 7도 이하</strong>였던 날은 며칠이었을까요?
         </p>
         <div role="group" aria-label="어느 시간대 기온으로 볼까요" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 [scrollbar-width:none]">
           {WINDOWS.map((x) => (
@@ -240,7 +245,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
               <span className="text-[13px]">
                 <strong className="text-white">{regionLabel(region)} 안 동네 관측소 {list.length}곳</strong>
                 {spread && spread[0] !== spread[1] && (
-                  <span className="text-white/70"> · {winterLabel(lastKey!)} {spread[0]}~{spread[1]}일로 차이 나요</span>
+                  <span className="text-white/70"> · {winterLabel(lastKey!)} {spread[0]}~{spread[1]}일로 차이 나요(기록이 온전한 곳끼리)</span>
                 )}
                 <span className="block text-[12px] text-white/60">사는 곳과 가까운 관측소를 고르면 그 기록으로 다시 세요</span>
               </span>
@@ -299,7 +304,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
 
       <div className={`grid gap-3 ${picks.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {picks.map((p) => (
-          <CarCard key={p.key} car={cars.find((c) => c.key === p.key)!} trim={p.trim} quotes={quotes[p.key] ?? []} page={pages[p.key]} km={km} road={road} />
+          <CarCard key={p.key} car={cars.find((c) => c.key === p.key)!} trim={p.trim} quotes={quotes[p.key] ?? []} page={pages[p.key]} road={road} />
         ))}
       </div>
 

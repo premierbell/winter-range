@@ -11,6 +11,10 @@ export const sidoOrder = (a: string, b: string) => {
   const k = Object.keys(SHORT);
   return (k.indexOf(a) + 1 || 99) - (k.indexOf(b) + 1 || 99);
 };
+/** "강릉시 주문진읍 주문리" → "주문진읍" (동네 관측소 주소에서 읍·면·동) */
+export const dongOf = (addr: string) =>
+  addr.split(/\s+/).filter((w) => /(읍|면|동|가|로)$/.test(w) && !/(시|군|구)$/.test(w)).at(0) ?? addr.split(/\s+/).at(-1) ?? addr;
+
 export const shortSido = (s: string) => SHORT[s] ?? s;
 export const regionLabel = (r: Region) => (r.sido === r.name ? shortSido(r.sido) : `${shortSido(r.sido)} ${r.name}`);
 

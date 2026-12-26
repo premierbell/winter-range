@@ -2,15 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Region } from "@/lib/regions";
-import { regionLabel, shortSido, sidoOrder } from "@/lib/place";
+import { dongOf, regionLabel, shortSido, sidoOrder } from "@/lib/place";
 import { loadArea, type AreaStation } from "@/lib/weather";
 import { searchPlace, type Place } from "@/lib/kakao";
 
 const norm = (s: string) => s.replace(/\s+/g, "").toLowerCase();
-
-/** "강릉시 주문진읍 주문리" → "주문진읍" */
-const dongOf = (addr: string) =>
-  addr.split(/\s+/).filter((w) => /(읍|면|동|가|로)$/.test(w) && !/(시|군|구)$/.test(w)).at(0) ?? addr.split(/\s+/).at(-1) ?? addr;
 
 const kmBetween = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
   const rad = Math.PI / 180;
@@ -152,6 +148,12 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
               <p className="text-[14px] font-medium">
                 동네까지 고르면 더 가까운 기록으로 계산해요 <span className="font-normal text-sub">(선택 · 동네 관측소 {dongs.length}곳)</span>
               </p>
+              <button type="button" onClick={() => { onLocal(null); setNear(null); setDongOpen(false); }} className="flex min-h-12 items-center justify-between rounded-lg border border-line px-3 py-1.5 text-left hover:bg-bg">
+                <span>
+                  <span className="block text-[14px]">{regionLabel(value)} 대표 관측소 그대로</span>
+                  <span className="block text-[11px] text-sub">{value.stnName} 관측소 · 고르지 않으면 이걸로 계산해요</span>
+                </span>
+              </button>
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                 {dongs.map((x) => (
                   <button key={x.stn} type="button" onClick={() => pickDong(value, x)} className="flex min-h-12 flex-col items-start justify-center rounded-lg bg-bg px-3 py-1.5 text-left hover:bg-line">
@@ -160,9 +162,9 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
                   </button>
                 ))}
               </div>
-              <p className="text-xs text-sub">
-                목록에 없는 동네는 &lsquo;수정&rsquo;을 누르고 동 이름으로 찾으면 가장 가까운 관측소를 골라 드려요. 고르지 않으면 {regionLabel(value)} 대표 관측소 기록으로 계산해요.
-              </p>
+              <button type="button" onClick={() => { onChange(null); requestAnimationFrame(() => document.getElementById("region-search")?.focus()); }} className="flex min-h-11 items-center gap-1 self-start text-[14px] font-medium text-brand">
+                목록에 없는 동네 검색 ›
+              </button>
             </div>
           ) : (
             <button type="button" onClick={() => setDongOpen(true)} className="min-h-10 self-start text-[13px] text-sub underline underline-offset-2">
@@ -182,7 +184,7 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
           id="region-search"
           value={q}
           onChange={(e) => { setQ(e.target.value); setSido(null); setLook("idle"); }}
-          placeholder="시·군·구나 동 이름 (예: 춘천, 보정동)"
+          placeholder="시군구·동·아파트·역 이름"
           className="h-12 min-w-0 flex-1 rounded-xl bg-bg px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
           autoComplete="off"
           enterKeyHint="search"
