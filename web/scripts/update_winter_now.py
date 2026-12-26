@@ -172,6 +172,9 @@ def main():
     for n, stn in enumerate(stns, 1):
         p = prev[stn]
         frm = start
+        if p and date.fromisoformat(p["through"]) >= end:  # 오늘 이미 받음(하루 두 번 실행 중 두 번째)
+            fresh += 1
+            continue
         if p:  # 마지막 날 다음 날부터, 단 최근 RECENT일은 다시
             recent = max(start, today - timedelta(days=TEMP_DAYS))
             frm = min(date.fromisoformat(p["through"]) + timedelta(days=1), recent)

@@ -59,6 +59,9 @@ def main():
         d = json.loads(f.read_text()) if f.exists() else None
         prev[s] = d if d and d.get("winter") == name and d.get("start") == start.isoformat() else None
     oldest = min((date.fromisoformat(p["through"]) for p in prev.values() if p), default=start - timedelta(days=1))
+    if prev and all(p and date.fromisoformat(p["through"]) >= end for p in prev.values()):
+        print(f"{name} 겨울 ~{end} | 이미 최신 (오늘 받음)")
+        return
     frm = max(start, min(oldest + timedelta(days=1), today - timedelta(days=RECENT)))
     days = [frm + timedelta(n) for n in range((end - frm).days + 1)]
     print(f"{name} 겨울 · {frm}~{end} {len(days)}일 · 관측소 {len(stns)}곳", flush=True)
