@@ -1,10 +1,154 @@
 {
  "note": "아직 판정하지 않은 이름(화면에 안 나옴). 검토 후 name_overrides/별칭표에 반영",
  "weeks": [
-  "2026-11-29",
   "2026-12-06",
   "2026-12-13",
-  "2026-12-20"
+  "2026-12-20",
+  "2026-12-27"
  ],
- "names": []
+ "names": [
+  {
+   "name": "쉐보레 이쿼녹스 EV",
+   "slug": "쉐보레-이쿼녹스-ev",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "electric-cars-offer-value-money-ko"
+   ]
+  },
+  {
+   "name": "2026 리프",
+   "slug": "2026-리프",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "electric-cars-offer-value-money-ko"
+   ]
+  },
+  {
+   "name": "아이오닉 시리즈",
+   "slug": "아이오닉-시리즈",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "electric-cars-offer-value-money-ko"
+   ]
+  },
+  {
+   "name": "테슬라 모델 Y 롱레인지 AWD",
+   "slug": "테슬라-모델-y-롱레인지-awd",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "electric-cars-long-distance-driving-ko"
+   ]
+  },
+  {
+   "name": "모델 Y L AWD",
+   "slug": "모델-y-l-awd",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "electric-cars-long-distance-driving-ko"
+   ]
+  },
+  {
+   "name": "롱레인지 인스퍼레이션",
+   "slug": "롱레인지-인스퍼레이션",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "electric-cars-long-distance-driving-ko"
+   ]
+  },
+  {
+   "name": "EV 35.2kWh 에어",
+   "slug": "ev-35-2kwh-에어",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "electric-cars-long-distance-driving-ko"
+   ]
+  },
+  {
+   "name": "MINI 에이스맨",
+   "slug": "mini-에이스맨",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "vehicles-ev-best-general"
+   ]
+  },
+  {
+   "name": "스코다 에냐크",
+   "slug": "스코다-에냐크",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "vehicles-ev-best-general-2"
+   ]
+  },
+  {
+   "name": "메르세데스-벤츠 EQA",
+   "slug": "메르세데스-벤츠-eqa",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "vehicles-ev-best-general-2"
+   ]
+  },
+  {
+   "name": "EV5 롱레인지",
+   "slug": "ev5-롱레인지",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "vehicles-ev-best-general-2"
+   ]
+  },
+  {
+   "name": "벤츠 EQC",
+   "slug": "벤츠-eqc",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "vehicles-ev-best-general-3"
+   ]
+  },
+  {
+   "name": "평안모터스 스타 4륜",
+   "slug": "평안모터스-스타-4륜",
+   "count": 1,
+   "weeks": [
+    "2026-12-27"
+   ],
+   "questions": [
+    "vehicles-ev-best-general-4"
+   ]
+  }
+ ]
 }
