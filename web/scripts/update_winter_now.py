@@ -13,14 +13,16 @@ API는 전날 자료까지 준다(12/24 확인). 매일 GitHub Actions에서 돌
 - 실패한 관측소는 이전 파일을 그대로 둔다. 전부 실패하면 종료코드 1.
 """
 import json, os, subprocess, sys, time, urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[1]
-OUT = WEB / "public" / "weather" / "now"
+OUT = Path(os.environ["OUT_DIR"]) if os.environ.get("OUT_DIR") else WEB / "public" / "weather" / "now"  # OUT_DIR: 시험용
 URL = "https://apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList"
 THRESH, SEVERE = -7.0, -15.0
 RECENT = 3  # 어제 포함 최근 며칠을 매일 다시 받나(AWS: 시간당 1번 호출이라 3일)
+WORKERS = int(os.environ.get("WORKERS", "5"))  # 동시 요청 수. 해외(GitHub 러너)에서 한 번 기다리는 시간이 길어 하나씩이면 93곳에 ~17분
 TEMP_DAYS = 7  # 화면의 '최근 7일 기온'용으로 정시 기온을 남기는 날 수. ASOS는 관측소당 1번 호출에 7일이 다 와서 7일을 다시 받는다
 
 
@@ -43,6 +45,10 @@ def winter_range(today):
     return f"{y}-{(y + 1) % 100:02d}", start, min(today - timedelta(days=1), feb_end)
 
 
+class Stop(Exception):
+    pass
+
+
 def call(k, stn, s, e, page):
     q = (f"serviceKey={k}&pageNo={page}&numOfRows=900&dataType=JSON&dataCd=ASOS&dateCd=HR"
          f"&startDt={s:%Y%m%d}&startHh=00&endDt={e:%Y%m%d}&endHh=23&stnIds={stn}")
@@ -60,7 +66,7 @@ def call(k, stn, s, e, page):
             if code == "03":
                 return [], 0
             if code in ("22", "30", "31", "32", "33"):  # 한도 초과·키 문제
-                sys.exit(f"중단: 응답코드 {code}")
+                raise Stop(f"중단: 응답코드 {code}")
         except (ValueError, KeyError):
             pass
         time.sleep(2 + attempt * 2)
@@ -169,41 +175,72 @@ def main():
     # 가장 뒤처진 관측소부터: 중간에 멈춰도 다음 실행이 이어서 받는다
     stns.sort(key=lambda s: prev[s]["through"] if prev[s] else "")
     ok, fresh, failed, left = 0, 0, [], []
-    for n, stn in enumerate(stns, 1):
+    jobs = []
+    for stn in stns:
         p = prev[stn]
-        frm = start
         if p and date.fromisoformat(p["through"]) >= end:  # 오늘 이미 받음(하루 두 번 실행 중 두 번째)
             fresh += 1
             continue
-        if p:  # 마지막 날 다음 날부터, 단 최근 RECENT일은 다시
+        frm = start
+        if p:  # 마지막 날 다음 날부터, 단 최근 TEMP_DAYS일은 다시
             recent = max(start, today - timedelta(days=TEMP_DAYS))
             frm = min(date.fromisoformat(p["through"]) + timedelta(days=1), recent)
         if frm > end:
             fresh += 1
             continue
-        if time.time() > budget:
-            left.append(stn)
-            continue
-        try:
-            rows = fetch(k, stn, frm, end)
-        except RuntimeError:
-            failed.append(stn)
-            print(f"[{n}/{len(stns)}] {stn} 실패", flush=True)
-            if ok == 0 and len(failed) >= 3:
-                sys.exit("처음 3곳이 모두 실패 → API에 닿지 않는 것으로 보고 중단(이전 파일 유지)")
-            continue
+        jobs.append((stn, frm))
+
+    def work(stn, frm):
+        if time.time() > budget:  # 시간 제한 전에 멈추고 받은 것까지 저장
+            return "left", None
+        return "ok", fetch(k, stn, frm, end)
+
+    def save(stn, frm, rows):
+        p = prev[stn]
         cold, miss, severe = encode(rows, frm, end)
         if p:
             cold, miss, severe = merge(p, start, frm, cold, miss, severe)
-        print(f"[{n}/{len(stns)}] {stn} {frm}~{end} {len(rows)}행", flush=True)
         out = {"stn": stn, "winter": name, "start": start.isoformat(), "through": end.isoformat(),
                "thresholdC": THRESH, "cold": cold, "miss": miss, "severe": severe,
                "temps": merge_temps(p, rows_temps(rows), end)}
         tmp = OUT / f".{stn}.tmp"
         tmp.write_text(json.dumps(out, separators=(",", ":")))
         tmp.rename(OUT / f"{stn}.json")
-        ok += 1
-        time.sleep(0.2)
+
+    def run(batch, workers):
+        nonlocal ok
+        bad = []
+        with ThreadPoolExecutor(workers) as ex:
+            futs = {ex.submit(work, stn, frm): (stn, frm) for stn, frm in batch}
+            for f in as_completed(futs):
+                stn, frm = futs[f]
+                try:
+                    kind, rows = f.result()
+                except Stop as e:
+                    for g in futs:
+                        g.cancel()
+                    sys.exit(str(e))
+                except RuntimeError:
+                    bad.append((stn, frm))
+                    print(f"[{ok + len(bad)}/{len(jobs)}] {stn} 실패", flush=True)
+                    if ok == 0 and len(bad) >= 3:
+                        for g in futs:
+                            g.cancel()
+                        sys.exit("처음 3곳이 모두 실패 → API에 닿지 않는 것으로 보고 중단(이전 파일 유지)")
+                    continue
+                if kind == "left":
+                    left.append(stn)
+                    continue
+                save(stn, frm, rows)
+                ok += 1
+                print(f"[{ok}/{len(jobs)}] {stn} {frm}~{end} {len(rows)}행", flush=True)
+        return bad
+
+    bad = run(jobs, WORKERS)
+    if bad and WORKERS > 1:  # 동시 요청에서 실패한 곳은 하나씩 다시(서버가 동시 요청을 싫어하는 경우 대비)
+        print(f"동시 요청 실패 {len(bad)}곳 → 하나씩 다시", flush=True)
+        bad = run(bad, 1)
+    failed = [stn for stn, _ in bad]
     print(f"{name} 겨울 ~{end} | 갱신 {ok} · 이미 최신 {fresh} · 시간 부족으로 다음에 {len(left)} · 실패 {failed}")
     if ok == 0 and fresh == 0:
         sys.exit(1)
