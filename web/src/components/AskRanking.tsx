@@ -80,9 +80,11 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
 
       {picked.length > 0 && (
         <div className="sticky bottom-3 z-10">
-          <Link href={`/?cars=${picked.join(",")}#q-region`} className="flex min-h-12 items-center justify-center rounded-2xl bg-ink px-4 text-[15px] font-bold text-white shadow-lg">
+          {/* 보통 링크(새로 불러오기): 사이트 안 이동이면 Next가 아까 본 첫 화면을 상태째 다시 꺼내 써서
+              계산기가 새 주소(?cars=)를 읽지 않고 빈 채로 남았다 */}
+          <a href={`/?cars=${picked.join(",")}#q-region`} className="flex min-h-12 items-center justify-center rounded-2xl bg-ink px-4 text-[15px] font-bold text-white shadow-lg">
             고른 {picked.length}대로 우리 동네 계산하기 ›
-          </Link>
+          </a>
         </div>
       )}
     </section>
