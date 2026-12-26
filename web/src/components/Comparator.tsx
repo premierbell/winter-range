@@ -98,7 +98,12 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
   }, [region, stnNow]);
   const placeNote = stnNow !== null && stnInfo?.stn === stnNow ? stnInfo.label : null;
   const qs = step === 3 ? encode(chosen, cars, region, km, road, stnNow) : "";
+  // 받아 온 링크(?cars=… 등)는 지우지 않는다: 느린 브라우저(삼성 인터넷)에서는 주소를 읽기 전의 빈 계산기가 먼저 그려져
+  // 여기서 주소를 지워 버리면 고른 차가 사라졌다. 그래서 이 계산기가 직접 써 넣은 주소만 나중에 지운다.
+  const wrote = useRef(false);
   useEffect(() => {
+    if (!qs && !wrote.current) return;
+    wrote.current = !!qs;
     const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
     if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(window.history.state, "", url);
   }, [qs]);
