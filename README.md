@@ -12,7 +12,9 @@ https://winter-range.vercel.app
 | 쓴 GenRank API | `GET /api/v2/categories/products-vehicles-ev/questions` · `GET /api/v2/questions/{slug}/history` · `GET /api/v2/questions/{slug}/results?week=` (서버·GitHub Actions에서만 호출, 키는 Secrets) |
 | GenRank 링크 | 첫 화면: 측정 주 + 질문 6개마다 그 질문의 GenRank 답변 링크, 예시 결과의 AI 인용 원문 링크 · 차 카드: 인용마다 질문 페이지(`/ko-kr/q/…`) + 차 페이지(`/ko-kr/e/…`) · 질문별 페이지: 그 질문 링크 |
 | 다시 올 이유 | 기상청 기록이 **매일 새벽** 갱신돼 "올겨울 지금까지 추운 날"이 늘어남 · 결과에서 **이 조건 기억하기**(이 기기에만, 좌표 없음)를 누르면 다음에 첫 화면 맨 위에서 바로 다시 열림 · 결과 링크 공유 |
-| 오류·빈 결과·느린 응답 | 기온 기록: 불러오는 중 → 8초 넘으면 "평소보다 오래 걸려요"+다시 불러오기 → 실패 시 원인 문구+다시 불러오기 · 충전소: 불러오는 중/실패+다시 불러오기/조건에 맞는 곳 없음 안내, 지도가 안 뜨면 목록으로 · 검색 결과 없음 안내(차·지역·동네) · 데이터 갱신 실패 시 테스트가 막아 이전 배포 유지 |
+| 결과 뒤 할 일 | 추운 날 충전 주기로 할 일을 정해 줌: **7일 이상에 한 번 → 주 1회 급속충전으로 충분**, **3~6일 → 주 2회쯤, 집·회사 완속충전이 있으면 편함**, **2일 이하 → 집·회사 충전기가 사실상 필요**(가장 짧은 트림 기준, `web/src/lib/charge.ts` `chargePlan`, 테스트 있음) → 바로 아래 동네 충전소 지도·보조금으로 이어짐 |
+| 오류·빈 결과·느린 응답 | 기온 기록(`web/src/components/Results.tsx`): 불러오는 중 → 8초 넘으면 "평소보다 오래 걸려요"+다시 불러오기 → 실패 시 원인 문구+다시 불러오기 · 충전소(`web/src/components/ChargerMap.tsx`): 불러오는 중 / 실패+다시 불러오기 / "이 조건에 맞는 공용 충전소가 없어요", 지도가 안 뜨면 목록으로 · 검색 결과 없음 안내(`CarPicker.tsx`·`RegionQuestion.tsx`·`RegionIndex.tsx`) · 데이터 갱신 실패 시 테스트가 막아 이전 배포 유지 |
+| 따로 열리는 주소와 미리보기 | 차종 49개 `/car/{차}`(예: [/car/hyundai-ioniq6](https://winter-range.vercel.app/car/hyundai-ioniq6)), 지역 `/region/{코드}`(예: [/region/51150](https://winter-range.vercel.app/region/51150) 강릉시), 질문 6개 `/ask/{질문}` · 페이지마다 제목·설명(`generateMetadata`)과 공유 그림(`opengraph-image.tsx`)을 그 페이지 숫자로 따로 만듦 |
 | 휴대폰 | 휴대폰 폭(360~430px)에서 한 열, 누르는 곳은 높이 40~44px · 색은 겨울 밤 남색(#18232e)과 추운 날 하늘색(#7fb6dc) 두 가지로 '영하 7도 이하'만 강조, 그 밖은 회색 · 글꼴 Noto Sans KR · 갤럭시(삼성 인터넷)에서 실제 배포 사이트로 확인(아래 사진) |
 
 <img src="docs/screenshots/1-home.jpg" width="200" alt="휴대폰 첫 화면"> <img src="docs/screenshots/3-result.jpg" width="200" alt="휴대폰 결과 화면: 차마다 며칠에 한 번 충전"> <img src="docs/screenshots/4-charger.jpg" width="200" alt="휴대폰 동네 주변 충전소 지도">

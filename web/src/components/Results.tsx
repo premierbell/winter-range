@@ -5,7 +5,7 @@ import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
 import type { GenPage, Quote } from "@/lib/quotes";
 import CarCard from "./CarCard";
-import { ROAD_LABEL, chargeEvery, dayRange, winterLows } from "@/lib/charge";
+import { ROAD_LABEL, chargeEvery, chargePlan, dayRange, winterLows } from "@/lib/charge";
 import { kmRange } from "@/lib/format";
 import { dongOf } from "@/lib/place";
 import ChargerMap from "./ChargerMap";
@@ -117,6 +117,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
                   <span className="min-w-0">
                     <span className="block text-[16px] font-medium">{car.name}</span>
                     <span className="block text-[12px] text-white/60">{p.trim ?? "전체 트림"} · 겨울 {kmRange(lows)}</span>
+                    {picks.length > 1 && <span className="mt-0.5 block text-[13px] text-white/85">→ {chargePlan(c.lo).title}</span>}
                   </span>
                   <span className="shrink-0 text-right">
                     {c.lo < 1 ? (
@@ -133,9 +134,29 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
             })}
           </ul>
           <p className="text-[12px] text-white/60">겨울 = 영하 7도 인증({ROAD_LABEL[road]}) · 인증 × 80%(20% 남기는 가정) ÷ 하루 거리 · 실제로는 운전·난방에 따라 달라요</p>
-          <a href="#charger-title" className="mt-2 inline-flex min-h-10 items-center text-[14px] font-medium text-[#b8dbf3] underline decoration-[#b8dbf3]/40 underline-offset-4">
-            {local?.pt?.label ?? (mine ? dongOf(mine.addr) : regionLabel(region))} 근처 충전소 보기 ↓
-          </a>
+          {(() => {
+            // 가장 짧게 가는 차·트림 기준(여러 대면 가장 불리한 차로 할 일을 정함)
+            const rows = picks.map((p) => { const car = cars.find((c) => c.key === p.key)!; return { name: car.name, lo: chargeEvery(winterLows(car, p.trim, road), km).lo }; });
+            const worst = rows.reduce((a, b) => (b.lo < a.lo ? b : a));
+            const plan = chargePlan(worst.lo);
+            const place = local?.pt?.label ?? (mine ? dongOf(mine.addr) : regionLabel(region));
+            return (
+              <div aria-labelledby="plan-title" role="group" className="mt-3 rounded-2xl bg-white p-4 text-ink">
+                <p className="text-[12px] font-medium text-sub">그래서 할 일{picks.length > 1 ? ` · 가장 짧게 가는 ${worst.name} 기준` : ""}</p>
+                <p id="plan-title" className="mt-0.5 text-[18px] leading-snug font-bold">{plan.title}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-sub">{plan.todo}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <a href="#charger-title" className="inline-flex h-11 items-center rounded-xl bg-ink px-4 text-[14px] font-semibold text-white">
+                    {place} 근처 충전소 보기 ↓
+                  </a>
+                  <a href="#subsidy-title" className="inline-flex h-11 items-center rounded-xl bg-bg px-4 text-[14px] font-medium text-ink hover:bg-line">
+                    보조금 보기 ↓
+                  </a>
+                </div>
+                <p className="mt-2 text-[11px] text-faint">기준: 추운 날 7일 이상에 한 번 · 3~6일 · 2일 이하(가장 짧은 트림 기준)</p>
+              </div>
+            );
+          })()}
         </section>
         <div className="mt-1 border-t border-white/15 pt-4" />
         <h3 className="text-[15px] font-bold">우리 동네 기온 기록</h3>
@@ -467,7 +488,7 @@ function Subsidy({ region, names }: { region: Region; names: string[] }) {
   const place = region.sido === region.name ? region.sido : `${region.sido} › ${region.name}`;
   return (
     <section aria-labelledby="subsidy-title" className="flex flex-col gap-2 rounded-3xl bg-card p-5">
-      <h3 id="subsidy-title" className="text-[17px] font-bold">보조금은 지역마다 달라요</h3>
+      <h3 id="subsidy-title" className="scroll-mt-4 text-[17px] font-bold">보조금은 지역마다 달라요</h3>
       <p className="text-[14px] leading-relaxed text-sub">
         무공해차 통합누리집 보조금 계산기에서 <strong className="text-ink">{place}</strong>와 차종({names.join(", ")})을 고르면 예상 보조금이 나와요. 지자체 예산이 떨어지면 마감될 수 있어요.
       </p>

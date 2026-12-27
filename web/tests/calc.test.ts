@@ -1,7 +1,7 @@
 // 계산 규칙 테스트: node --test (Node 22.18+ 는 TypeScript를 그대로 실행)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chargeEvery, dayRange, winterLows, RESERVE } from "../src/lib/charge.ts";
+import { chargeEvery, chargePlan, dayRange, winterLows, RESERVE } from "../src/lib/charge.ts";
 import { coldDays, hoursMask, DEFAULT_HOURS, type StationWeather } from "../src/lib/weather.ts";
 
 const trim = (name: string, lowKm: number, lowCityKm: number, lowHwyKm: number) => ({ name, lowKm, lowCityKm, lowHwyKm });
@@ -43,4 +43,14 @@ test("추운 날 세기: 고른 시간대에 한 번이라도 영하 7도 이하
   assert.equal(commute.total, 4);
   const [allDay] = coldDays(w, Array.from({ length: 24 }, (_, h) => h));
   assert.equal(allDay.days, 2);
+});
+
+test("chargePlan: 7일 이상 / 3~6일 / 2일 이하 / 1일 미만", () => {
+  assert.equal(chargePlan(9).tier, "weekly");
+  assert.equal(chargePlan(7).tier, "weekly");
+  assert.equal(chargePlan(6).tier, "twice");
+  assert.equal(chargePlan(3).tier, "twice");
+  assert.equal(chargePlan(2).tier, "home");
+  assert.equal(chargePlan(1).tier, "home");
+  assert.equal(chargePlan(0).tier, "short");
 });

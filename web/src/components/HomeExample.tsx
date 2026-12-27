@@ -2,9 +2,9 @@ import "server-only";
 import Link from "next/link";
 import area from "@/data/region_aws.json";
 import { CATALOG } from "@/lib/cars";
-import { QUOTES } from "@/lib/quotes";
+import { GENRANK_PAGES, QUOTES } from "@/lib/quotes";
 import { ASKS } from "@/lib/asks";
-import { chargeEvery, dayRange, winterLows } from "@/lib/charge";
+import { chargeEvery, chargePlan, dayRange, winterLows } from "@/lib/charge";
 import { shortWeek } from "@/lib/format";
 
 /** 첫 화면에 미리 계산해 둔 예시 결과(정적 HTML) — 입력 전에도 '무엇이 나오는지' 보이게.
@@ -22,6 +22,8 @@ export default function HomeExample() {
   const last = Object.keys(here.days).sort().at(-1)!;
   const lows = winterLows(car, null, "mix");
   const every = chargeEvery(lows, EX.km);
+  const plan = chargePlan(every.lo);
+  const gp = GENRANK_PAGES[EX.car];
   const said = (QUOTES[EX.car] ?? []).find((q) => q.verdict === "same");
   const href = `/?cars=${EX.car}&region=${EX.region}&km=${EX.km}&stn=${EX.stn}#result`;
 
@@ -57,13 +59,25 @@ export default function HomeExample() {
           {Math.min(...lows)}~{Math.max(...lows)}km <span className="text-[12px] text-sub">(국립환경과학원, 트림별)</span>
         </dd>
         <dt className="text-sub">추운 날 충전</dt>
-        <dd className="font-bold">{dayRange(every)}일에 한 번</dd>
+        <dd>
+          <strong>{dayRange(every)}일에 한 번</strong> → {plan.title}
+        </dd>
         <dt className="text-sub">지난겨울 추운 날</dt>
         <dd>
           출퇴근 시간 영하 7도 이하 <strong>주문진읍 {here.days[last]}일</strong> · 같은 시 강릉 시내 {city.days[last]}일
           <span className="block text-[12px] text-sub">기상청 동네 관측소 기록(재가공)</span>
         </dd>
       </dl>
+      <p className="text-[13px] text-sub">
+        따로 열리는 페이지:{" "}
+        <Link href={`/car/${EX.car}`} className="underline underline-offset-2">{car.name} 겨울 주행거리</Link> ·{" "}
+        <Link href={`/region/${EX.region}`} className="underline underline-offset-2">강릉시 추운 날</Link>
+        {gp && (
+          <>
+            {" "}· <a href={gp.url} className="underline underline-offset-2">GenRank의 {gp.name} 페이지</a>
+          </>
+        )}
+      </p>
       {/* 전체 새로 불러오기: 사이트 안 이동이면 Next가 상태째 남은 첫 화면 계산기를 다시 써서 주소를 안 읽는다 */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href={href} className="inline-flex h-11 w-fit items-center rounded-xl bg-ink px-4 text-[14px] font-semibold text-white">

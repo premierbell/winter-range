@@ -16,3 +16,12 @@ export function chargeEvery(lows: number[], km: number) {
 }
 
 export const dayRange = ({ lo, hi }: { lo: number; hi: number }) => (lo === hi ? `${lo}` : `${lo}~${hi}`);
+
+/** 추운 날 충전 주기(가장 짧은 트림 기준, 일)로 정하는 할 일. 기준: 7일 이상 / 3~6일 / 2일 이하 */
+export type Plan = { tier: "weekly" | "twice" | "home" | "short"; title: string; todo: string };
+export function chargePlan(lo: number): Plan {
+  if (lo < 1) return { tier: "short", title: "하루를 다 못 달릴 수 있어요", todo: "하루 중간에 충전할 곳을 먼저 찾아 두세요" };
+  if (lo <= 2) return { tier: "home", title: "집·회사 충전기가 사실상 필요해요", todo: "아파트·회사 주차장에 완속충전기가 있는지 먼저 확인하세요" };
+  if (lo <= 6) return { tier: "twice", title: "주 2회쯤 충전해요", todo: "집·회사 완속충전이 있으면 편하고, 없으면 동네 급속충전소를 정해 두세요" };
+  return { tier: "weekly", title: "주 1회 급속충전으로 충분해요", todo: "집 충전기가 없어도 동네 급속충전소 한 곳이면 돼요" };
+}
