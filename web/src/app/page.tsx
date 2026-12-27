@@ -14,13 +14,11 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className="mx-auto flex max-w-[760px] flex-col gap-8 px-4 pt-6 pb-16 sm:px-5">
-        <HomeHero />
-
         <SavedResult />
 
-        <SharedComparator {...data} />
+        <HomeHero />
 
-        <HomeFindings />
+        <SharedComparator {...data} />
 
         <section aria-labelledby="ask-title" className="mt-2 flex flex-col gap-2 border-t-2 border-ink pt-5 pb-2">
           <h2 id="ask-title" className="text-[17px] font-bold">아직 차를 못 골랐다면</h2>
@@ -39,6 +37,9 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <HomeFindings />
+
 
         <nav aria-label="차종별·지역별로 보기" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Link href="/car" className="flex items-center justify-between border-t-2 border-ink py-5 hover:bg-line/40">

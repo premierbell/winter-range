@@ -8,18 +8,18 @@
 
 | 화면 | 폭 | 가로 넘침 | 잘린 요소 | 가장 작은 글자 | 가장 낮은 누르는 곳 | 40px 미만 누르는 곳 | 페이지 길이 |
 |---|---|---|---|---|---|---|---|
-| 첫 화면 `/` | 320 | 0px | 0 | 11px | 40px | 0 | 4395px |
-| 첫 화면 `/` | 360 | 0px | 0 | 11px | 40px | 0 | 4152px |
-| 첫 화면 `/` | 390 | 0px | 0 | 11px | 40px | 0 | 3937px |
-| 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 3801px |
-| 첫 화면 `/` | 768 | 0px | 0 | 11px | 40px | 0 | 3229px |
-| 첫 화면 `/` | 1280 | 0px | 0 | 11px | 40px | 0 | 3229px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 9612px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 9078px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 8679px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 8483px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 6929px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 6929px |
+| 첫 화면 `/` | 320 | 0px | 0 | 11px | 40px | 0 | 4422px |
+| 첫 화면 `/` | 360 | 0px | 0 | 11px | 40px | 0 | 4128px |
+| 첫 화면 `/` | 390 | 0px | 0 | 11px | 40px | 0 | 3912px |
+| 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 3777px |
+| 첫 화면 `/` | 768 | 0px | 0 | 11px | 40px | 0 | 3204px |
+| 첫 화면 `/` | 1280 | 0px | 0 | 11px | 40px | 0 | 3204px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 9683px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 9073px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 8655px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 8478px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 6905px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 6905px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 320 | 0px | 0 | 11px | 40px | 0 | 2855px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 360 | 0px | 0 | 11px | 40px | 0 | 2578px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 390 | 0px | 0 | 11px | 40px | 0 | 2499px |

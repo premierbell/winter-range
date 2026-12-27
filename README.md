@@ -12,15 +12,15 @@ https://winter-range.vercel.app
 
 - AI가 말한 숫자에서 출발해, **우리 동네가 실제로 그만큼 추웠던 날 수**에 도착합니다. 순위표나 AI 비교가 아닙니다.
 - 같은 시·군·구 안에서도 추운 날이 크게 다릅니다(지난겨울 강릉 시내 7일, 바닷가 주문진 20일). 그래서 시·군·구 대표 관측소가 아니라 **읍·면·동 관측소(전국 737곳)**까지 골라 셉니다.
-- 결과는 "며칠에 한 번 충전"과 **그래서 할 일**(주 1회 급속충전으로 충분 / 주 2회쯤 / 집·회사 충전기 필요)로 끝나고, 바로 그 동네 충전소 지도로 이어집니다.
+- 결과는 "며칠에 한 번 충전"과 **그래서 할 일**(주 1회 충전 계획 / 주 2회쯤 / 집·회사에서 자주 충전할 수 있는지)로 끝나고, 바로 그 동네 충전소 지도로 이어집니다.
 
-## 심사 항목마다 볼 곳
+## 기능별로 볼 곳
 
 | 항목 | 화면 | 코드 |
 |---|---|---|
 | 독창성 | 첫 화면: 기본값(아이오닉 6 · 강릉 주문진읍 · 하루 40km)이 들어간 답 "7~9일에 한 번"과 지난겨울 90일 달력(주문진 20칸 vs 강릉 시내 7칸) | [`HomeHero.tsx`](web/src/components/HomeHero.tsx)의 `Calendar`, `calOf` |
 | 데이터의 새 쓰임 | 첫 화면 아래 'AI 답변에서 찾은 것': 숫자 426개 중 겨울 숫자 2개(점 426개), AI 원문 + 공식값 대조, 장거리 질문 23대 중 12대는 영하 7도 400km 미만(막대) | [`HomeFindings.tsx`](web/src/components/HomeFindings.tsx), [`build_winter_talk.py`](web/scripts/build_winter_talk.py), [`build_quotes.py`](web/scripts/build_quotes.py) |
-| 사용자와 문제 | 첫 화면 첫 줄과 기본값 답, 표의 칸(차·사는 곳·하루)을 눌러 바로 계산 · 결과 아래 '이 조건 기억해 두기' → 다음에 첫 화면 맨 위 · 기온은 매일 새벽 갱신 | [`saved.ts`](web/src/lib/saved.ts), [`SavedResult.tsx`](web/src/components/SavedResult.tsx), `Results.tsx`의 `RememberCard` |
+| 사용자와 문제 | 첫 화면 첫 줄과 기본값 답, '내 차·동네로 계산하기'로 바로 아래 계산기 · 결과 아래 '이 조건 기억해 두기' → 다음에 첫 화면 맨 위 · 기온은 매일 새벽 갱신 | [`saved.ts`](web/src/lib/saved.ts), [`SavedResult.tsx`](web/src/components/SavedResult.tsx), `Results.tsx`의 `RememberCard` |
 | 핵심 기능 | 결과: 차마다 AI가 말한 거리 → 영하 7도 인증 → 며칠에 한 번 → **그래서 할 일** → 근처 충전소 지도·보조금 · 결과 링크 보내기 | [`charge.ts`](web/src/lib/charge.ts)의 `chargeEvery`, `chargePlan`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), [`Results.tsx`](web/src/components/Results.tsx), [`ChargerMap.tsx`](web/src/components/ChargerMap.tsx) |
 | 디자인과 만듦새 | 카드·그림자·그라데이션·이모지 없이 2px 가로줄로 나눔. 색은 남색(#18232e)과 '영하 7도 이하'만 칠하는 겨울 파랑(#1f5f8a) · 큰 답은 Noto Sans KR 900 · 휴대폰 6폭 점검표 [`docs/phone.md`](docs/phone.md) | [`globals.css`](web/src/app/globals.css), [`phone_check.mjs`](web/scripts/phone_check.mjs) |
 | 검색 노출 | 차종 49개 `/car/{차}`, 지역 `/region/{코드}`, 질문 6개 `/ask/{질문}`, 모두 정적 HTML · 페이지마다 제목·설명·공유 그림 | 각 `page.tsx`의 `generateMetadata`, `opengraph-image.tsx`, [`sitemap.ts`](web/src/app/sitemap.ts) |

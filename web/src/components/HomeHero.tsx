@@ -9,7 +9,7 @@ import { DEFAULT_HOURS, hoursMask, type StationWeather } from "@/lib/weather";
 import { shortWeek } from "@/lib/format";
 import { KMA_AWS } from "@/lib/source";
 
-/** 첫 화면 = 기본값을 넣은 결과(입력 전에도 답이 보이게). 표의 칸을 눌러 내 차·동네로 바꾼다.
+/** 첫 화면 = 기본값을 넣은 결과(입력 전에도 답이 보이게). 아래 '내 차·동네로 계산하기'로 바꾼다.
  *  기본값: 강원 강릉시 주문진읍 · 현대 아이오닉 6 · 하루 40km (같은 시 안에서 추운 날 차이가 큰 예) */
 const EX = { car: "hyundai-ioniq6", region: "51150", km: 40, stn: 523 };
 const WINTER = "2025-26";
@@ -71,21 +71,21 @@ export default function HomeHero() {
       <div>
         <h1 id="hero-title" className="text-[26px] leading-tight font-bold sm:text-[32px]">우리 동네 겨울엔 며칠에 한 번 충전할까?</h1>
         <p className="mt-1.5 text-[15px] leading-relaxed text-sub">
-          전기차 <strong className="text-ink">영하 7도 인증 주행거리</strong>와 우리 동네 <strong className="text-ink">기상청 관측 기록</strong>으로 계산해요. 아래는 예시예요. 칸을 눌러 내 차·동네로 바꾸세요.
+          전기차 <strong className="text-ink">영하 7도 인증 주행거리</strong>와 우리 동네 <strong className="text-ink">기상청 관측 기록</strong>으로 계산해요. 아래는 예시 조건이에요.
         </p>
       </div>
 
-      {/* 기차표처럼 한 줄: 누르면 아래 계산기로 */}
+      {/* 기차표처럼 한 줄: 예시 조건 표시(누르는 곳 아님) */}
       <dl className="grid grid-cols-[1.4fr_1.4fr_0.8fr] border-y-2 border-ink text-[15px]">
         {[
           ["차", car.name],
           ["사는 곳", "강릉시 주문진읍"],
           ["하루", `${EX.km}km`],
         ].map(([k, v], i) => (
-          <a key={k} href="#pick-title" className={`flex min-h-14 flex-col justify-center px-2.5 py-2 hover:bg-line/50 ${i ? "border-l border-dashed border-faint/60" : ""}`}>
+          <div key={k} className={`flex min-h-14 flex-col justify-center px-2.5 py-2 ${i ? "border-l border-dashed border-faint/60" : ""}`}>
             <dt className="text-[12px] text-sub">{k}</dt>
             <dd className="font-bold">{v}</dd>
-          </a>
+          </div>
         ))}
       </dl>
 
