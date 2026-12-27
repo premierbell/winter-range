@@ -5696,6 +5696,14 @@
   }
  ],
  "names": {
+  "2026 리프": {
+   "status": "제외",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
   "A6 e-tron": {
    "status": "확인됨",
    "checked": "2026-12-24",
@@ -6037,6 +6045,20 @@
    ],
    "code": "NOT_A_CAR"
   },
+  "EV 35.2kWh 에어": {
+   "status": "확인됨",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "car": "kia-ray-ev",
+   "trims": [
+    "레이 EV"
+   ],
+   "notes": [],
+   "verdict": null,
+   "memo": "'2027 레이 EV 주요 특징' 아래 줄 → 레이 EV 에어 트림"
+  },
   "EV3 롱레인지 에어": {
    "status": "확인됨",
    "checked": "2026-12-24",
@@ -6064,6 +6086,18 @@
    ],
    "notes": [],
    "verdict": null
+  },
+  "EV5 롱레인지": {
+   "status": "확인됨",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "car": "kia-ev5",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "memo": "롱레인지=항속형, 2WD/4WD 몰라 트림 특정 안 함"
   },
   "EV6 스탠다드": {
    "status": "확인됨",
@@ -6234,6 +6268,18 @@
    ],
    "notes": [],
    "verdict": null
+  },
+  "MINI 에이스맨": {
+   "status": "확인됨",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "car": "mini-aceman",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "memo": "미니 에이스맨 SE와 같은 차종"
   },
   "Model 3 롱레인지": {
    "status": "확인됨",
@@ -6740,6 +6786,18 @@
    "notes": [],
    "verdict": null
   },
+  "롱레인지 인스퍼레이션": {
+   "status": "확인됨",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "car": "hyundai-kona-ev",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "memo": "네이버 AI 답변의 '2025 코나 일렉트릭 주요 특징' 아래 줄 → 코나 일렉트릭 항속형. 17/19인치 몰라 트림 특정 안 함"
+  },
   "루시드 에어": {
    "status": "제외",
    "checked": "2026-12-24",
@@ -6787,6 +6845,20 @@
    "trims": [],
    "notes": [],
    "verdict": null
+  },
+  "메르세데스-벤츠 EQA": {
+   "status": "확인됨",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "car": "benz-eqa",
+   "trims": [
+    "Mercedes-Benz EQA 250"
+   ],
+   "notes": [],
+   "verdict": null,
+   "memo": "국내 EQA는 250 하나(유럽 비교 자료 맥락, 숫자 없음)"
   },
   "메르세데스-벤츠 EQA 250": {
    "status": "확인됨",
@@ -6870,6 +6942,18 @@
    ],
    "verdict": "diff",
    "memo": "'공인 약 752km'(AI도 블로그 기준이라 밝힘). 국내 최대 620"
+  },
+  "모델 Y L AWD": {
+   "status": "확인됨",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "car": "tesla-model-y-l",
+   "trims": [],
+   "notes": [],
+   "verdict": null,
+   "memo": "모델 Y 롱레인지 AWD 줄 안에서 함께 언급(543km). 트림 특정 안 함"
   },
   "미니 에이스맨 SE": {
    "status": "확인됨",
@@ -7060,6 +7144,14 @@
    ],
    "code": "NOT_A_CAR"
   },
+  "스코다 에냐크": {
+   "status": "제외",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "code": "NO_DOMESTIC_CERT"
+  },
   "신일테크 SR9": {
    "status": "제외",
    "checked": "2026-12-24",
@@ -7138,6 +7230,14 @@
    "checked": "2026-12-24",
    "weeks": [
     "2026-12-20"
+   ],
+   "code": "AMBIGUOUS"
+  },
+  "아이오닉 시리즈": {
+   "status": "제외",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
    ],
    "code": "AMBIGUOUS"
   },
@@ -7469,6 +7569,20 @@
    "notes": [],
    "verdict": null
   },
+  "테슬라 모델 Y 롱레인지 AWD": {
+   "status": "확인됨",
+   "checked": "2026-12-27",
+   "weeks": [
+    "2026-12-27"
+   ],
+   "car": "tesla-model-y",
+   "trims": [
+    "Model Y Long Range"
+   ],
+   "notes": [],
+   "verdict": null,
+   "memo": "원문 505km(공식 500/514 아님) — 판정 없이 인용만"
+  },
   "테슬라 모델 Y 주니퍼 2026년형 프리미엄 RWD": {
    "status": "확인됨",
    "checked": "2026-12-24",
@@ -7568,6 +7682,14 @@
    "checked": "2026-12-24",
    "weeks": [
     "2026-12-13",
+    "2026-12-27"
+   ],
+   "code": "NOT_PASSENGER"
+  },
+  "평안모터스 스타 4륜": {
+   "status": "제외",
+   "checked": "2026-12-27",
+   "weeks": [
     "2026-12-27"
    ],
    "code": "NOT_PASSENGER"

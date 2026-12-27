@@ -1291,6 +1291,24 @@
     ]
    },
    {
+    "entity": "테슬라 모델 Y 롱레인지 AWD",
+    "ai": "구글 AI 개요",
+    "question": "장거리 주행에 좋은 전기차는?",
+    "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
+    "week": "2026-12-27",
+    "text": "테슬라 모델 Y 롱레인지 AWD: 공간 활용성과 주행거리(505km 기준, 파생 트림인 모델 Y L AWD는 543km)를 함께 챙길 수 있어 가족 단위 장거리 이동에 무난합니다.",
+    "kms": [
+     505,
+     543
+    ],
+    "verdict": null,
+    "evidence": null,
+    "notes": [],
+    "trims": [
+     "Model Y Long Range"
+    ]
+   },
+   {
     "entity": "Tesla Model Y RWD",
     "ai": "구글 AI 개요",
     "question": "전기 SUV 추천해 줘",
@@ -4924,6 +4942,22 @@
   ],
   "tesla-model-y-l": [
    {
+    "entity": "모델 Y L AWD",
+    "ai": "구글 AI 개요",
+    "question": "장거리 주행에 좋은 전기차는?",
+    "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
+    "week": "2026-12-27",
+    "text": "테슬라 모델 Y 롱레인지 AWD: 공간 활용성과 주행거리(505km 기준, 파생 트림인 모델 Y L AWD는 543km)를 함께 챙길 수 있어 가족 단위 장거리 이동에 무난합니다.",
+    "kms": [
+     505,
+     543
+    ],
+    "verdict": null,
+    "evidence": null,
+    "notes": [],
+    "trims": []
+   },
+   {
     "entity": "테슬라 모델 Y L",
     "ai": "Claude",
     "question": "장거리 주행에 좋은 전기차는?",
@@ -8101,6 +8135,19 @@
     "trims": []
    },
    {
+    "entity": "롱레인지 인스퍼레이션",
+    "ai": "네이버 AI탭",
+    "question": "장거리 주행에 좋은 전기차는?",
+    "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
+    "week": "2026-12-27",
+    "text": "롱레인지 인스퍼레이션은 4,992만 원입니다. G80보다 주행 거리는 짧지만, 소형 SUV라 짐을 싣고 다니기 편해요.",
+    "kms": [],
+    "verdict": null,
+    "evidence": null,
+    "notes": [],
+    "trims": []
+   },
+   {
     "entity": "현대 코나 일렉트릭",
     "ai": "네이버 AI 브리핑",
     "question": "전기 SUV 추천해 줘",
@@ -8441,6 +8488,21 @@
     ],
     "verdict": "same",
     "evidence": "원문 205km = 레이 EV 공식값(표시연비)",
+    "notes": [],
+    "trims": [
+     "레이 EV"
+    ]
+   },
+   {
+    "entity": "EV 35.2kWh 에어",
+    "ai": "네이버 AI탭",
+    "question": "장거리 주행에 좋은 전기차는?",
+    "qUrl": "https://www.genrank.com/ko-kr/q/electric-cars-long-distance-driving-ko",
+    "week": "2026-12-27",
+    "text": "EV 35.2kWh 에어는 3,062만 원입니다. 경형이라 주차와 좁은 길 주행이 편하지만, 장거리 이동에서는 중간에 충전할 기회를 더 자주 잡아야 해요.",
+    "kms": [],
+    "verdict": null,
+    "evidence": null,
     "notes": [],
     "trims": [
      "레이 EV"
@@ -9271,6 +9333,19 @@
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
     "week": "2026-12-27",
     "text": "BYD 돌핀, 볼보 EX30 등: 2026년 기준 관심도가 높은 가성비 전기차로 BYD 돌핀, 현대 캐스퍼 일렉트릭, 기아 EV5, 볼보 EX30, KGM 무쏘 EV, BYD 씨라이언 7, 테슬라 모델 Y RWD가 꼽힙니다.",
+    "kms": [],
+    "verdict": null,
+    "evidence": null,
+    "notes": [],
+    "trims": []
+   },
+   {
+    "entity": "EV5 롱레인지",
+    "ai": "ChatGPT",
+    "question": "전기 SUV 추천해 줘",
+    "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
+    "week": "2026-12-27",
+    "text": "한국에서 살 전기 SUV라면, 가족용은 기아 EV5 롱레인지, 도심·가성비는 EV3, 급속충전과 공간의 균형은 아이오닉 5부터 비교해 보세요.",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -10939,6 +11014,36 @@
     "trims": []
    }
   ],
+  "benz-eqa": [
+   {
+    "entity": "메르세데스-벤츠 EQA",
+    "ai": "Claude",
+    "question": "전기 SUV 추천해 줘",
+    "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-2",
+    "week": "2026-12-27",
+    "text": "유럽 비교 자료에서는 스코다 에냐크, 테슬라 모델 Y, 아이오닉 5, 기아 EV6, 메르세데스 EQA가 효율적인 모델로 꼽혔습니다.",
+    "kms": [],
+    "verdict": null,
+    "evidence": null,
+    "notes": [],
+    "trims": [
+     "Mercedes-Benz EQA 250"
+    ]
+   },
+   {
+    "entity": "메르세데스-벤츠 EQA 250",
+    "ai": "네이버 AI 브리핑",
+    "question": "수입 전기차 추천해 줘",
+    "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
+    "week": "2026-12-13",
+    "text": "고급감/승차감 중시 · 메르세데스-벤츠 EQA 250 · 고급스러운 실내 분위기, 부드러운 승차감 제공",
+    "kms": [],
+    "verdict": null,
+    "evidence": null,
+    "notes": [],
+    "trims": []
+   }
+  ],
   "porsche-macan-ev": [
    {
     "entity": "포르쉐 마칸 EV",
@@ -11386,21 +11491,6 @@
     "trims": []
    }
   ],
-  "benz-eqa": [
-   {
-    "entity": "메르세데스-벤츠 EQA 250",
-    "ai": "네이버 AI 브리핑",
-    "question": "수입 전기차 추천해 줘",
-    "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general-3",
-    "week": "2026-12-13",
-    "text": "고급감/승차감 중시 · 메르세데스-벤츠 EQA 250 · 고급스러운 실내 분위기, 부드러운 승차감 제공",
-    "kms": [],
-    "verdict": null,
-    "evidence": null,
-    "notes": [],
-    "trims": []
-   }
-  ],
   "mini-cooper-se": [
    {
     "entity": "MINI Cooper SE",
@@ -11458,6 +11548,21 @@
     "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
     "week": "2026-12-13",
     "text": "프리미엄: 제네시스 GV60이나 GV70 전동화 모델 같은 국산 럭셔리 전기차가 있고, 수입 중에는 BMW iX, 벤츠 EQE가 자주 언급됩니다.",
+    "kms": [],
+    "verdict": null,
+    "evidence": null,
+    "notes": [],
+    "trims": []
+   }
+  ],
+  "mini-aceman": [
+   {
+    "entity": "MINI 에이스맨",
+    "ai": "Gemini",
+    "question": "요즘 살 만한 전기차 추천해 줘",
+    "qUrl": "https://www.genrank.com/ko-kr/q/vehicles-ev-best-general",
+    "week": "2026-12-27",
+    "text": "볼보 EX30 또는 MINI 에이스맨 (컴팩트 수입 EV)",
     "kms": [],
     "verdict": null,
     "evidence": null,
@@ -11642,6 +11747,11 @@
    "name": "Audi Q4 e-tron",
    "url": "https://www.genrank.com/ko-kr/e/audi-q4-e-tron"
   },
+  "benz-eqa": {
+   "slug": "메르세데스-벤츠-eqa",
+   "name": "메르세데스-벤츠 EQA",
+   "url": "https://www.genrank.com/ko-kr/e/메르세데스-벤츠-eqa"
+  },
   "porsche-macan-ev": {
    "slug": "포르쉐-마칸-ev",
    "name": "포르쉐 마칸 EV",
@@ -11687,11 +11797,6 @@
    "name": "Porsche Taycan",
    "url": "https://www.genrank.com/ko-kr/e/porsche-taycan"
   },
-  "benz-eqa": {
-   "slug": "메르세데스-벤츠-eqa-250",
-   "name": "메르세데스-벤츠 EQA 250",
-   "url": "https://www.genrank.com/ko-kr/e/메르세데스-벤츠-eqa-250"
-  },
   "mini-cooper-se": {
    "slug": "mini-cooper-se-3",
    "name": "MINI Cooper SE",
@@ -11706,6 +11811,11 @@
    "slug": "제네시스-gv70-전동화-모델",
    "name": "제네시스 GV70 전동화 모델",
    "url": "https://www.genrank.com/ko-kr/e/제네시스-gv70-전동화-모델"
+  },
+  "mini-aceman": {
+   "slug": "mini-에이스맨",
+   "name": "MINI 에이스맨",
+   "url": "https://www.genrank.com/ko-kr/e/mini-에이스맨"
   }
  }
 }
