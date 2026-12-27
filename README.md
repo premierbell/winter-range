@@ -35,6 +35,74 @@ https://winter-range.vercel.app
 
 헤드리스 Chrome 390px 화면입니다([`phone_check.mjs`](web/scripts/phone_check.mjs)). 실제 갤럭시(삼성 인터넷)에서 찍은 화면은 아래 [휴대폰 화면](#휴대폰-화면)에 있습니다(12/26, 개편 전).
 
+## 확인할 수 있는 증거
+
+위 표의 내용을 코드·측정값으로 바로 볼 수 있게 모았습니다. 줄 번호는 이 커밋 기준입니다.
+
+### 휴대폰 폭 측정(헤드리스 Chrome, 2026-12-27, 프로덕션 빌드)
+
+화면 6개를 폭 320·360·390·412·768·1280px로 열어 잰 값입니다. 전체 36칸 표는 [`docs/phone.md`](docs/phone.md), 측정 스크립트는 [`phone_check.mjs`](web/scripts/phone_check.mjs)입니다(의존성 없이 Chrome DevTools Protocol로 `Emulation.setDeviceMetricsOverride` → 문서 폭·요소 위치·누르는 곳 높이 측정 → 390px 화면 저장).
+
+| 화면 | 6폭 모두 가로 넘침 | 잘린 요소 | 가장 작은 글자 | 가장 낮은 누르는 곳 | 40px 미만 누르는 곳 | 390px 페이지 길이 |
+|---|---|---|---|---|---|---|
+| 첫 화면 `/` | 0px | 0 | 11px | 40px | 0 | 3912px |
+| 결과(예시 링크) | 0px | 0 | 11px | 40px | 0 | 8759px |
+| 차종 `/car/hyundai-ioniq6` | 0px | 0 | 11px | 40px | 0 | 2499px |
+| 지역 `/region/51150` | 0px | 0 | 11px | 40px | 0 | 2119px |
+| 질문 `/ask/long-distance` | 0px | 0 | 12px | 40px | 0 | 4222px |
+| 소개 `/about` | 0px | 0 | 12px | 40px | 0 | 3561px |
+
+처음 쟀을 때는 40px 미만 누르는 곳이 화면마다 2~47곳(차 이름 칩 19px, 체크박스 20px 등)이었고, 모두 40px 이상으로 키운 뒤 다시 잰 값입니다. 글줄 속 출처 밑줄 링크는 WCAG 2.5.8 inline 예외라 뺐습니다.
+
+반응형은 휴대폰 폭을 기본으로 짜고 넓은 화면에서만 바꿉니다.
+
+```tsx
+// web/src/app/page.tsx:16 — 본문 폭 760px, 휴대폰 좌우 16px
+<main className="mx-auto flex max-w-[760px] flex-col gap-8 px-4 pt-6 pb-16 sm:px-5">
+// web/src/components/HomeHero.tsx:72, 94 — 제목 26→32px, 큰 답 44→56px
+<h1 className="text-[26px] leading-tight font-bold sm:text-[32px]">
+<p className="mt-0.5 text-[44px] leading-none font-black ... sm:text-[56px]">
+// web/src/app/page.tsx:44 — 차종별·지역별 링크: 휴대폰 1열, 넓은 화면 2열
+<nav className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+```
+
+### 빈 결과·느린 응답·오류를 화면에서 알림
+
+| 상황 | 화면에 나오는 말 | 코드 |
+|---|---|---|
+| 기온 기록을 받는 중 | "기상청 관측 기록을 불러오는 중…" (`role="status"`) | [`Results.tsx:186-187`](web/src/components/Results.tsx#L186-L187) |
+| 8초 넘게 안 옴 | "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." + **다시 불러오기** 버튼 | [`Results.tsx:69`](web/src/components/Results.tsx#L69)(`setTimeout(…, 8000)`), [`:186-192`](web/src/components/Results.tsx#L186-L192) |
+| 기온 파일 응답 오류 | "기온 자료를 못 불러왔어요." + 다시 불러오기 (`role="alert"`) | [`weather.ts:34`](web/src/lib/weather.ts#L34), [`Results.tsx:196`](web/src/components/Results.tsx#L196) |
+| 인터넷 끊김 | "인터넷 연결이 끊겨 기온 자료를 못 불러왔어요." | [`weather.ts:37`](web/src/lib/weather.ts#L37) |
+| 충전소 받는 중 / 실패 | "충전소 목록을 불러오는 중…" / "충전소 정보를 불러오지 못했어요." + 다시 불러오기 | [`ChargerMap.tsx:146-147, 169`](web/src/components/ChargerMap.tsx#L146-L169) |
+| 충전소 0곳 | "○○에는 이 조건에 맞는 공용 충전소가 없어요." + '공용'을 눌러 보라는 안내 | [`ChargerMap.tsx:171-172`](web/src/components/ChargerMap.tsx#L171-L172) |
+| 지도 실패 | "지도를 불러오지 못했어요. 아래 목록으로 볼 수 있어요." | [`ChargerMap.tsx:190`](web/src/components/ChargerMap.tsx#L190) |
+| 지역 검색 0건 | "'○○'로 찾은 곳이 없어요. 시·군·구 이름이나 동 이름으로 다시 찾아 주세요." | [`RegionQuestion.tsx:224`](web/src/components/RegionQuestion.tsx#L224) |
+| 차 검색 0건 | "최근 4주 AI 답변에 나온 차 중에 '○○'가 없어요." | [`CarPicker.tsx:144`](web/src/components/CarPicker.tsx#L144) |
+| 데이터 갱신 실패 | 테스트가 배포를 막아 마지막 정상 데이터가 그대로 보임 | [`update-data.yml`](.github/workflows/update-data.yml) |
+
+### 페이지마다 다른 제목·설명·공유 그림
+
+배포된 페이지의 첫 HTML에서 그대로 읽은 값입니다(2026-12-28). 각 페이지의 `generateMetadata`([`car/[key]/page.tsx:24`](web/src/app/car/%5Bkey%5D/page.tsx#L24), [`region/[code]/page.tsx:22`](web/src/app/region/%5Bcode%5D/page.tsx#L22), [`ask/[slug]/page.tsx:29`](web/src/app/ask/%5Bslug%5D/page.tsx#L29))와 폴더마다 있는 `opengraph-image.tsx`가 만듭니다.
+
+| 주소 | `<title>` | `og:image` |
+|---|---|---|
+| `/` | 겨울 주행거리 — 우리 동네 겨울엔 며칠에 한 번 충전할까? | `/opengraph-image` |
+| `/car/hyundai-ioniq6` | 현대 아이오닉 6 겨울 주행거리 — AI가 말한 숫자와 영하 7도 인증값 | `/car/hyundai-ioniq6/opengraph-image` |
+| `/region/51150` | 강원 강릉시 겨울 전기차 주행거리 — 영하 7도 이하인 날은 며칠? | `/region/51150/opengraph-image` |
+| `/ask/long-distance` | AI에게 "장거리 주행에 좋은 전기차는?" — 말한 전기차 23대의 겨울 주행거리 | `/ask/long-distance/opengraph-image` |
+| `/about` | 소개·방법 — AI 답변 속 주행거리는 왜 겨울에 안 맞을까 | `/about/opengraph-image` |
+
+설명(meta description)도 페이지마다 그 페이지 숫자로 씁니다. 예: `/car/hyundai-ioniq6` "현대 아이오닉 6 표시 주행거리 428~562km, 영하 7도 인증 382~453km(겨울에 80~91% 남음). 최근 4주 AI 답변 8개와 나란히 보고…"
+
+### GenRank.com 링크가 붙은 곳
+
+배포된 첫 HTML에 들어 있는 서로 다른 GenRank.com 링크 수: 첫 화면 8개, `/car/hyundai-ioniq6` 5개, `/ask/long-distance` 2개, `/about` 3개, `/region/51150` 1개.
+
+- 첫 화면: 예시 답의 AI 인용 → 그 답변의 GenRank 질문 페이지, 예시 차 → GenRank 차 페이지, 'AI 답변에서 찾은 것' 인용 2개 → 원문, 장거리 막대 → 그 질문, 질문 6개마다 → 그 질문의 AI 답변
+- 결과·차종 페이지: 차 카드마다 AI 인용 옆에 AI 이름·질문·측정 주 + 원문 링크, 차 이름 옆 GenRank 차 페이지 링크([`CarCard.tsx`](web/src/components/CarCard.tsx))
+- 질문 페이지: 맨 위 그 질문의 GenRank 페이지
+
 ## 왜 만들었나
 
 ChatGPT·Claude·Gemini·구글·네이버 AI에게 전기차를 물으면 주행거리를 숫자로 알려 줍니다. 그런데 그 숫자가 겨울 기준이라고 밝힌 경우는 거의 없습니다. GenRank.com이 저장한 최근 4주(12/6~12/27 주) AI 답변에서 주행거리 숫자 426개를 세어 보니 **겨울 주행거리라고 밝힌 숫자는 2개**뿐이었습니다([소개 페이지](https://winter-range.vercel.app/about), 매주 새 측정이 나오면 다시 셈. 바로 전 4주는 527개 중 2개). 나머지 424개가 모두 상온값이라는 뜻은 아니고, 겨울에 얼마나 줄어드는지를 숫자로 알려 주지 않는다는 뜻입니다.
