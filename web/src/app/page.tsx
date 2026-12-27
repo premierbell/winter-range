@@ -5,6 +5,8 @@ import { comparatorData } from "@/lib/comparatorData";
 import talk from "@/data/winter_talk.json";
 import { ASKS } from "@/lib/asks";
 import { shortWeek } from "@/lib/format";
+import HomeExample from "@/components/HomeExample";
+import SavedResult from "@/components/SavedResult";
 
 export default function Home() {
   const data = comparatorData();
@@ -33,18 +35,25 @@ export default function Home() {
           </div>
         </section>
 
+        <SavedResult />
+
         <SharedComparator {...data} />
+
+        <HomeExample />
 
         <section aria-labelledby="ask-title" className="mt-2 flex flex-col gap-2 rounded-3xl bg-card p-5 sm:p-6">
           <h2 id="ask-title" className="text-[17px] font-bold">아직 차를 못 골랐다면</h2>
-          <p className="text-[13px] text-sub">AI에게 물은 질문에서 AI가 말한 차들을 영하 7도 주행거리와 나란히 봐요</p>
+          <p className="text-[13px] text-sub">AI에게 물은 질문에서 AI가 말한 차들을 영하 7도 주행거리와 나란히 봐요 · GenRank {shortWeek(data.latestWeek)} 주까지 4주 측정</p>
           <ul className="flex flex-col">
             {ASKS.map((a) => (
               <li key={a.slug} className="border-t border-line first:border-0">
-                <Link href={`/ask/${a.slug}`} className="flex min-h-12 items-center justify-between gap-2 py-2 hover:underline">
+                <Link href={`/ask/${a.slug}`} className="flex min-h-12 items-center justify-between gap-2 pt-2 hover:underline">
                   <span className="text-[15px]">&ldquo;{a.question}&rdquo;</span>
                   <span className="shrink-0 text-[13px] text-sub">{a.cars.length}대 ›</span>
                 </Link>
+                <a href={a.qUrl} className="inline-flex min-h-8 items-center pb-1 text-[12px] text-sub underline underline-offset-2">
+                  GenRank에서 이 질문의 AI 답변 보기
+                </a>
               </li>
             ))}
           </ul>

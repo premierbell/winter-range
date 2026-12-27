@@ -13,6 +13,8 @@ import { ROADS, type Road } from "./KmQuestion";
 import { coldDays, DEFAULT_HOURS, loadArea, loadNow, loadStation, nowVsLast, recentDays, type AreaStation, type NowWeather, type Src, type StationWeather } from "@/lib/weather";
 import { regionLabel, winterLabel } from "@/lib/place";
 import { KMA_ASOS, KMA_AWS } from "@/lib/source";
+import { getSaved, getSavedServer, setSaved, subscribeSaved } from "@/lib/saved";
+import { encode } from "@/lib/share";
 import type { Pick } from "./Comparator";
 
 const WINDOWS: { id: string; label: string; short: string; hours: number[] }[] = [
@@ -59,6 +61,15 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
   }, [region.code]);
   const cur = got?.key === key ? got : null; // 관측소를 바꾸면 새 자료가 올 때까지 비움
   const w = cur?.w ?? null, err = cur?.err ?? null;
+  // 8초 넘게 안 오면 '느려요' 안내 + 다시 불러오기
+  const [slowKey, setSlowKey] = useState<string | null>(null);
+  const waiting = !cur;
+  useEffect(() => {
+    if (!waiting) return;
+    const t = setTimeout(() => setSlowKey(`${key}#${tries}`), 8000);
+    return () => clearTimeout(t);
+  }, [waiting, key, tries]);
+  const slow = waiting && slowKey === `${key}#${tries}`;
 
   const counts = w ? coldDays(w, win.hours) : null;
   const nowData = nowGot?.key === key ? nowGot.n : null;
@@ -144,8 +155,18 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
             </button>
           ))}
         </div>
+        {waiting && (
+          <div role="status" className="flex flex-wrap items-center gap-2 text-[13px] text-white/75">
+            <p>{slow ? "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." : "기상청 관측 기록을 불러오는 중…"}</p>
+            {slow && (
+              <button type="button" onClick={() => { setGot(null); setTries((t) => t + 1); }} className="h-10 rounded-lg bg-white px-3 font-medium text-ink">
+                다시 불러오기
+              </button>
+            )}
+          </div>
+        )}
         {err && (
-          <div className="flex flex-wrap items-center gap-2 text-sm">
+          <div role="alert" className="flex flex-wrap items-center gap-2 text-sm">
             <p>{err}</p>
             <button type="button" onClick={() => { setGot(null); setTries((t) => t + 1); }} className="h-10 rounded-lg bg-white px-3 font-medium text-ink">
               다시 불러오기
@@ -314,6 +335,8 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
 
       <Factors road={road} />
 
+      <RememberCard qs={encode(picks, cars, region, km, road, local?.code === region.code ? local.stn : null)} label={`${picks.map((p) => cars.find((c) => c.key === p.key)!.name).join(", ")} · ${regionLabel(region)}${mine ? ` ${dongOf(mine.addr)}` : ""} · 하루 ${km}km`} />
+
       <section aria-labelledby="share-title" className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-card p-5">
         <div>
           <h3 id="share-title" className="text-[17px] font-bold">이 결과 그대로 보내기</h3>
@@ -362,6 +385,32 @@ const canShareNow = () => typeof navigator.share === "function" && window.matchM
 
 /** 지금 주소(결과가 담긴 공유 링크) 복사. 복사가 막히면 링크를 보여 줌.
  *  휴대폰 공유 창(최근 대화 상대가 보임)은 '다른 앱으로 보내기'를 따로 눌렀을 때만 연다 */
+/** 이 기기에 조건 기억하기(누를 때만 저장, 좌표 없음) → 다음에 첫 화면 맨 위에서 바로 다시 열림 */
+function RememberCard({ qs, label }: { qs: string; label: string }) {
+  const saved = useSyncExternalStore(subscribeSaved, getSaved, getSavedServer);
+  const isThis = !!saved && saved.qs === qs;
+  return (
+    <section aria-labelledby="remember-title" className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-card p-5">
+      <div className="min-w-0">
+        <h3 id="remember-title" className="text-[17px] font-bold">이 조건 기억해 두기</h3>
+        <p className="mt-1 text-[13px] text-sub">
+          {isThis
+            ? "기억했어요. 다음에 첫 화면을 열면 맨 위에 바로 나와요."
+            : "기온 기록은 매일 새벽 갱신돼요. 기억해 두면 다음에 첫 화면에서 바로 다시 볼 수 있어요(이 기기에만 저장)."}
+        </p>
+      </div>
+      <button
+        type="button"
+        aria-pressed={isThis}
+        onClick={() => setSaved(isThis ? null : { qs, label, at: new Date().toISOString().slice(0, 10) })}
+        className={`h-11 shrink-0 rounded-xl px-4 text-[14px] font-semibold ${isThis ? "bg-bg text-sub" : "bg-ink text-white"}`}
+      >
+        {isThis ? "기억 지우기" : "기억하기"}
+      </button>
+    </section>
+  );
+}
+
 function ShareButton({ strong = false }: { strong?: boolean }) {
   const [state, setState] = useState<"idle" | "done" | string>("idle");
   const canShare = useSyncExternalStore(noSub, canShareNow, () => false);

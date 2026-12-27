@@ -143,7 +143,7 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
       </div>
 
       {failed === code && (
-        <div className="flex flex-wrap items-center gap-2 text-sm text-sub">
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-sub">
           <p>충전소 정보를 불러오지 못했어요.</p>
           <button type="button" onClick={() => { setFailed(null); setTries((t) => t + 1); }} className="h-10 rounded-lg bg-bg px-3 font-medium text-ink hover:bg-line">
             다시 불러오기
@@ -165,6 +165,14 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
           </button>
         ))}
       </div>
+
+      {!data && failed !== code && <p role="status" className="text-[13px] text-sub">충전소 목록을 불러오는 중…</p>}
+      {data && shown.length === 0 && (
+        <p role="status" className="rounded-xl bg-bg px-3 py-2.5 text-[13px] text-sub">
+          {near ? `${focus!.label} 주변에는` : `${place}에는`} 이 조건에 맞는 공용 충전소가 없어요.{" "}
+          {filter !== "all" ? "위에서 '공용'을 눌러 보세요." : near ? `${place} 전체로 넓혀 보세요.` : ""}
+        </p>
+      )}
 
       {focus && (
         <p className="-mb-1 flex flex-wrap items-center justify-between gap-x-2 text-[13px] text-sub">
