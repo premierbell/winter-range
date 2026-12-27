@@ -175,7 +175,7 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
       </div>
     );
 
-  const btn = "min-h-11 rounded-xl px-4 text-[15px] transition-colors";
+  const btn = "min-h-11 rounded-md px-4 text-[15px] transition-colors";
   return (
     <div className="flex flex-col gap-3">
       <div className="flex gap-2">
@@ -185,7 +185,7 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
           value={q}
           onChange={(e) => { setQ(e.target.value); setSido(null); setLook("idle"); }}
           placeholder="시군구·동·아파트·역 이름"
-          className="h-12 min-w-0 flex-1 rounded-xl bg-bg px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
+          className="h-12 min-w-0 flex-1 rounded-md bg-bg px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
           autoComplete="off"
           enterKeyHint="search"
           onKeyDown={(e) => {
@@ -202,7 +202,7 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
       {geo === "fail" && <p className="text-xs text-sub">위치를 찾지 못했어요. 이름으로 찾거나 아래에서 골라 주세요.</p>}
 
       {q.trim() !== "" && (
-        <ul className="overflow-hidden rounded-2xl border border-line">
+        <ul className="overflow-hidden rounded-md border border-line">
           {hits.map((r) => (
             <li key={r.code} className="border-b border-line last:border-0">
               <button type="button" onClick={() => choose(r)} className="w-full px-4 py-3 text-left text-[15px] hover:bg-bg">
@@ -244,7 +244,7 @@ export default function RegionQuestion({ regions, value, onChange, onLocal }: Pr
                 type="button"
                 onClick={() => setSido(sido === s ? null : s)}
                 aria-pressed={sido === s}
-                className={`h-9 rounded-full px-3.5 text-sm ${sido === s ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"}`}
+                className={`h-10 rounded-full px-3.5 text-sm ${sido === s ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"}`}
               >
                 {shortSido(s)}
               </button>

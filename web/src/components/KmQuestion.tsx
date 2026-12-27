@@ -39,7 +39,7 @@ export default function KmQuestion({ value, onChange, road, onRoad, start }: Pro
           max={MAX}
           value={draft}
           onChange={(e) => set(Number(e.target.value))}
-          className="h-12 w-24 rounded-xl bg-bg px-3 text-right text-[22px] font-bold outline-none focus:ring-2 focus:ring-brand"
+          className="h-12 w-24 rounded-md bg-bg px-3 text-right text-[22px] font-bold outline-none focus:ring-2 focus:ring-brand"
         />
         <span className="text-[17px] font-medium">km / 하루</span>
       </div>
@@ -79,14 +79,14 @@ export default function KmQuestion({ value, onChange, road, onRoad, start }: Pro
               type="button"
               aria-pressed={road === r.id}
               onClick={() => onRoad(r.id)}
-              className={`min-h-11 rounded-xl text-[14px] ${road === r.id ? "bg-ink font-medium text-white" : "bg-bg text-sub hover:bg-line"}`}
+              className={`min-h-11 rounded-md text-[14px] ${road === r.id ? "bg-ink font-medium text-white" : "bg-bg text-sub hover:bg-line"}`}
             >
               {r.label}
             </button>
           ))}
         </div>
       </fieldset>
-      <button type="button" onClick={() => onChange(draft)} className="h-13 min-h-12 rounded-2xl bg-brand text-[16px] font-bold text-white hover:bg-[#1f5f8a]">
+      <button type="button" onClick={() => onChange(draft)} className="h-13 min-h-12 rounded-md bg-brand text-[16px] font-bold text-white hover:bg-[#1f5f8a]">
         하루 {draft}km로 충전 주기 보기
       </button>
     </div>

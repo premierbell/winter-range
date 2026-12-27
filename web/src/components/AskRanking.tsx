@@ -26,7 +26,7 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
   const toggle = (k: string) => setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : p.length < 3 ? [...p, k] : p));
 
   return (
-    <section aria-labelledby="rank-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+    <section aria-labelledby="rank-title" className="flex flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
       <div className="flex flex-col gap-1">
         <h2 id="rank-title" className="text-[18px] font-bold">영하 7도인 날, 하루 {km}km면</h2>
         <p className="text-[13px] text-sub">며칠에 한 번 충전할지 = 영하 7도 인증(복합) × 80%(20% 남기는 가정) ÷ 하루 거리</p>
@@ -44,7 +44,7 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
       <p className="text-[13px] text-sub">
         <strong className="text-ink">순서 = 영하 7도 인증이 가장 긴 트림 기준, 긴 차부터.</strong> AI 답변에 나온 횟수와는 관계없어요.
       </p>
-      {picked.length === 0 && <p className="rounded-xl bg-brand-soft px-3 py-2.5 text-[13px] text-sub">오른쪽 칸을 눌러 3대까지 고르면 우리 동네 기온으로 계산해요</p>}
+      {picked.length === 0 && <p className="rounded-md bg-brand-soft px-3 py-2.5 text-[13px] text-sub">오른쪽 칸을 눌러 3대까지 고르면 우리 동네 기온으로 계산해요</p>}
 
       <ol className="flex flex-col">
         {list.map((r) => {
@@ -55,7 +55,7 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
             <li key={r.key} className="flex gap-3 border-t border-line py-3 first:border-0">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <Link href={`/car/${r.key}`} className="truncate text-[15px] font-bold hover:underline">{r.name}</Link>
+                  <Link href={`/car/${r.key}`} className="flex min-h-10 min-w-0 items-center truncate text-[15px] font-bold hover:underline">{r.name}</Link>
                   <span className="shrink-0 text-[13px] text-sub">
                     <strong className="text-[18px] text-cold tabular-nums">{dHi < 1 ? "1일 미만" : range(dLo, dHi)}</strong>{dHi >= 1 && "일에 한 번"}
                   </span>
@@ -71,7 +71,7 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
                   AI 답변 {r.answers}개에서 말함 · {r.ais.slice(0, 2).join(", ")}{r.ais.length > 2 ? ` 외 ${r.ais.length - 2}곳` : ""}
                 </p>
               </div>
-              <label className="flex shrink-0 cursor-pointer items-start pt-0.5">
+              <label className="-mr-2 -mt-2 flex size-10 shrink-0 cursor-pointer items-center justify-center">
                 <input type="checkbox" checked={on} onChange={() => toggle(r.key)} disabled={!on && picked.length >= 3}
                   className="size-5 accent-[#2b6a94]" aria-label={`${r.name} 비교에 넣기`} />
               </label>
@@ -85,7 +85,7 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
         <div className="sticky bottom-3 z-10">
           {/* 보통 링크(새로 불러오기): 사이트 안 이동이면 Next가 아까 본 첫 화면을 상태째 다시 꺼내 써서
               계산기가 새 주소(?cars=)를 읽지 않고 빈 채로 남았다 */}
-          <a href={`/?cars=${picked.join(",")}&km=${km}#q-region`} className="flex min-h-12 items-center justify-center rounded-2xl bg-ink px-4 text-[15px] font-bold text-white shadow-lg">
+          <a href={`/?cars=${picked.join(",")}&km=${km}#q-region`} className="flex min-h-12 items-center justify-center rounded-md bg-ink px-4 text-[15px] font-bold text-white shadow-lg">
             고른 {picked.length}대로 우리 동네 계산하기 ›
           </a>
         </div>

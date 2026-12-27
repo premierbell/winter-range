@@ -13,7 +13,7 @@ export const metadata: Metadata = { title, description, alternates: { canonical:
 
 function Block({ id, h, children }: { id: string; h: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-2 rounded-3xl bg-card p-5 sm:p-6">
+    <section aria-labelledby={id} className="flex flex-col gap-2 border-t-2 border-ink pt-5 pb-2">
       <h2 id={id} className="text-[18px] font-bold">{h}</h2>
       <div className="flex flex-col gap-2 text-[14px] leading-relaxed text-sub [&_strong]:text-ink">{children}</div>
     </section>
@@ -121,7 +121,7 @@ function WhySection() {
   const total = talk.withKm;
   const pct = (n: number) => Math.round((n / total) * 100);
   return (
-    <section aria-labelledby="why" className="flex flex-col gap-4 rounded-3xl bg-card p-5 sm:p-6">
+    <section aria-labelledby="why" className="flex flex-col gap-4 border-t-2 border-ink pt-5 pb-2">
       <h2 id="why" className="text-[18px] font-bold">AI 답변을 세어 봤어요</h2>
       <p className="text-[15px] leading-relaxed text-sub">
         최근 4주({shortWeek(talk.weeks[0])}~{shortWeek(talk.weeks.at(-1)!)} 주) GenRank.com이 저장한 전기차 질문 답변 {talk.answers}편에서, 주행거리를 숫자로 말한 답은 {total}편이었어요. 그 안의 주행거리 숫자{" "}
@@ -148,7 +148,7 @@ function WhySection() {
         <div className="flex flex-col gap-2">
           <h3 className="text-[15px] font-bold">그 차의 겨울 숫자를 말한 답</h3>
           {talk.examples.map((e) => (
-            <figure key={e.text} className="flex flex-col gap-1.5 rounded-2xl border border-line p-4">
+            <figure key={e.text} className="flex flex-col gap-1.5 rounded-md border border-line p-4">
               {e.verdict && (
                 <span className={`self-start rounded-md px-2 py-0.5 text-[12px] font-medium ${e.verdict === "same" ? "bg-[#e8f7ee] text-[#16794c]" : "bg-[#fff1e6] text-[#b4530b]"}`}>
                   {e.verdict === "same" ? "공식값과 같아요" : "다른 차종 인증값과 같아요"}

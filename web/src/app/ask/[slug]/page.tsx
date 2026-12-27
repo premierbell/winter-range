@@ -45,7 +45,7 @@ export default async function AskPage({ params }: PageProps<"/ask/[slug]">) {
     <>
       <SiteHeader />
       <main className="mx-auto flex max-w-[760px] flex-col gap-4 px-4 pt-6 pb-16 sm:px-5">
-        <section className="flex flex-col gap-3 rounded-3xl bg-ink p-5 text-white sm:p-7">
+        <section className="flex flex-col gap-3 bg-ink p-5 text-white sm:p-7">
           <p className="text-[13px] text-white/70">AI에게 물었어요</p>
           <h1 className="text-[26px] leading-tight font-bold sm:text-[30px]">&ldquo;{a.question}&rdquo;</h1>
           <p className="text-[15px] leading-relaxed text-white/80">
@@ -64,7 +64,7 @@ export default async function AskPage({ params }: PageProps<"/ask/[slug]">) {
 
         <AskRanking rows={rows} totalAnswers={a.answers} />
 
-        <nav aria-labelledby="other-asks" className="flex flex-col gap-2 rounded-3xl bg-card p-5 sm:p-6">
+        <nav aria-labelledby="other-asks" className="flex flex-col gap-2 border-t-2 border-ink pt-5 pb-2">
           <h2 id="other-asks" className="text-[16px] font-bold">AI에게 물은 다른 질문</h2>
           <ul className="flex flex-col">
             {others.map((x) => (

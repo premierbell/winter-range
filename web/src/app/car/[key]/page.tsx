@@ -45,7 +45,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
     <>
       <SiteHeader />
       <main className="mx-auto flex max-w-[760px] flex-col gap-4 px-4 pt-6 pb-16 sm:px-5">
-        <section className="flex flex-col gap-2 rounded-3xl bg-ink p-5 text-white sm:p-7">
+        <section className="flex flex-col gap-2 bg-ink p-5 text-white sm:p-7">
           <h1 className="text-[26px] leading-tight font-bold sm:text-[30px]">{car.name} 겨울 주행거리</h1>
           <p className="flex items-baseline gap-2">
             <span className="text-[34px] leading-none font-bold text-[#b8dbf3] tabular-nums">{lows}</span>
@@ -59,7 +59,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
         <h2 className="mt-2 px-1 text-[18px] font-bold">우리 동네 겨울엔 며칠에 한 번 충전할까?</h2>
         <SharedComparator {...data} initialCar={key} />
 
-        <section aria-labelledby="trim-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+        <section aria-labelledby="trim-title" className="flex flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
           <h2 id="trim-title" className="text-[18px] font-bold">트림별 국내 인증값</h2>
           <div className="-mx-1 overflow-x-auto px-1">
             <table className="w-full min-w-[480px] text-left text-[13px]">
@@ -90,7 +90,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
           </p>
         </section>
 
-        <section aria-labelledby="ai-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+        <section aria-labelledby="ai-title" className="flex flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
           <h2 id="ai-title" className="text-[18px] font-bold">
             AI가 한 말 <span className="text-[14px] font-normal text-faint">· 최근 4주</span>
           </h2>
@@ -98,7 +98,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
           {quotes.length === 0 && <p className="text-sm text-faint">최근 4주 AI 답변에서 이 차를 설명한 문장을 찾지 못했어요.</p>}
           <ul className="flex flex-col gap-2">
             {quotes.slice(0, 2).map((q, i) => (
-              <li key={i} className="rounded-2xl border border-line p-3.5">
+              <li key={i} className="rounded-md border border-line p-3.5">
                 {q.verdict === "same" && (
                   <span className="mb-1.5 inline-block rounded-md bg-[#e8f7ee] px-2 py-0.5 text-[11px] font-medium text-[#0a7d45]">공식값과 같아요</span>
                 )}
@@ -126,7 +126,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
               </summary>
               <ul className="mt-2 flex flex-col gap-2">
                 {quotes.slice(2).map((q, i) => (
-                    <li key={i} className="rounded-2xl border border-line p-3.5">
+                    <li key={i} className="rounded-md border border-line p-3.5">
                 {q.verdict === "same" && (
                   <span className="mb-1.5 inline-block rounded-md bg-[#e8f7ee] px-2 py-0.5 text-[11px] font-medium text-[#0a7d45]">공식값과 같아요</span>
                 )}
@@ -150,7 +150,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
             </details>
           )}
           {page && (
-            <a href={page.url} target="_blank" rel="noopener" className="self-start py-1.5 text-xs text-sub underline underline-offset-2">
+            <a href={page.url} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center self-start text-xs text-sub underline underline-offset-2">
               GenRank.com에서 &lsquo;{page.name}&rsquo; 전체 답변 보기 ↗
             </a>
           )}
@@ -171,7 +171,7 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
             <h2 className="text-[13px] font-medium text-sub">{car.group} 다른 차</h2>
             <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-[13px]">
               {same.map((c) => (
-                <li key={c.key}><Link href={`/car/${c.key}`} className="underline underline-offset-2">{c.name}</Link></li>
+                <li key={c.key}><Link href={`/car/${c.key}`} className="inline-flex min-h-10 items-center underline underline-offset-2">{c.name}</Link></li>
               ))}
             </ul>
             <Link href="/car" className="flex min-h-10 items-center self-start text-[13px] font-medium text-brand">차종 전체 보기 ›</Link>

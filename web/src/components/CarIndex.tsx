@@ -22,14 +22,14 @@ export default function CarIndex({ rows, groups }: { rows: CarRow[]; groups: rea
             role="radio"
             aria-checked={mode === m}
             onClick={() => setMode(m)}
-            className={`h-9 rounded-md px-4 font-medium ${mode === m ? "bg-ink text-white" : "text-sub"}`}
+            className={`h-10 rounded-md px-4 font-medium ${mode === m ? "bg-ink text-white" : "text-sub"}`}
           >
             {label}
           </button>
         ))}
       </div>
       {heads.map((h) => (
-        <section key={h} className="rounded-3xl bg-card py-2">
+        <section key={h} className="border-t-2 border-ink py-2">
           <h2 className="px-5 pt-3 pb-1 text-[13px] font-medium text-faint">{h} · {of(h).length}대</h2>
           <ul>
             {of(h).map((r) => (

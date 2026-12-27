@@ -63,7 +63,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
           </p>
         </section>
 
-        <section aria-labelledby="cold-title" className="flex flex-col gap-3 rounded-3xl bg-ink p-5 text-white sm:p-6">
+        <section aria-labelledby="cold-title" className="flex flex-col gap-3 bg-ink p-5 text-white sm:p-6">
           <h2 id="cold-title" className="text-[13px] font-normal text-white/70">
             출퇴근 시간 기온이 <strong className="text-white">영하 7도 이하</strong>였던 날
           </h2>
@@ -105,7 +105,7 @@ export default async function RegionPage({ params }: PageProps<"/region/[code]">
         </section>
 
         {a.list.length > 0 && (
-          <section aria-labelledby="area-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+          <section aria-labelledby="area-title" className="flex flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
             <h2 id="area-title" className="text-[18px] font-bold">
               {r.name} 안 동네 관측소 {a.list.length}곳
               {a.spread && a.spread[0] !== a.spread[1] && (

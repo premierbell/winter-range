@@ -85,11 +85,11 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
   };
 
   return (
-    <div ref={box} role="dialog" aria-label={`${slotNo}번째 차 고르기`} className="rise -mx-2 overflow-hidden rounded-3xl sm:mx-0 bg-card shadow-[0_8px_32px_rgba(0,23,51,0.12)]">
+    <div ref={box} role="dialog" aria-label={`${slotNo}번째 차 고르기`} className="rise -mx-2 overflow-hidden rounded-md sm:mx-0 bg-card shadow-[0_8px_32px_rgba(0,23,51,0.12)]">
       <div className="flex flex-col gap-3 border-b border-line px-5 pt-5 pb-3">
         <div className="flex items-center justify-between">
           <h3 className="text-[17px] font-bold">{slotNo}번째 차 고르기</h3>
-          <button type="button" onClick={onClose} className="min-h-9 rounded-lg px-3 text-sm text-sub hover:bg-bg">
+          <button type="button" onClick={onClose} className="min-h-10 rounded-lg px-3 text-sm text-sub hover:bg-bg">
             닫기
           </button>
         </div>
@@ -100,7 +100,7 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="차 이름으로 찾기 (예: EV3, 모델 Y)"
-          className="h-12 rounded-xl bg-bg px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
+          className="h-12 rounded-md bg-bg px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
         />
         {!query && (
           <div className="flex flex-col gap-2">
@@ -126,7 +126,7 @@ export default function CarPicker({ cars, groups, taken, slotNo, latestWeek, onP
                   role="tab"
                   aria-selected={g === chip}
                   onClick={() => setChip(g)}
-                  className={`h-9 shrink-0 rounded-full px-4 text-sm font-medium transition-colors ${
+                  className={`h-10 shrink-0 rounded-full px-4 text-sm font-medium transition-colors ${
                     g === chip ? "bg-ink text-white" : "bg-bg text-sub hover:bg-line"
                   }`}
                 >

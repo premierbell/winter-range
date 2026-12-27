@@ -26,7 +26,7 @@ export default function AskList() {
         <ul className="flex flex-col gap-3">
           {ASKS.map((a) => (
             <li key={a.slug}>
-              <Link href={`/ask/${a.slug}`} className="flex items-center justify-between gap-3 rounded-3xl bg-card p-5 hover:bg-white/70">
+              <Link href={`/ask/${a.slug}`} className="flex items-center justify-between gap-3 border-t-2 border-ink py-5 hover:bg-line/40">
                 <span>
                   <span className="block text-[17px] font-bold">&ldquo;{a.question}&rdquo;</span>
                   <span className="text-[13px] text-sub">AI {a.ais}곳 · 답변 {a.answers}개 · 전기차 {a.cars.length}대</span>

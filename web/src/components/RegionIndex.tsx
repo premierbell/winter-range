@@ -36,20 +36,20 @@ export default function RegionIndex({ rows, lastLabel, through }: { rows: Region
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="시·군·구 이름 (예: 춘천, 강남구)"
-        className="h-12 rounded-xl bg-card px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
+        className="h-12 rounded-md bg-card px-4 text-[15px] outline-none placeholder:text-faint focus:ring-2 focus:ring-brand"
       />
       <p className="px-1 text-[12px] text-faint">
         숫자 = 출퇴근 시간(7–9시, 18–20시)에 영하 7도 이하였던 날{through && ` · 올겨울은 12/1–${through}`}
       </p>
       {n ? (
-        <section className="rounded-3xl bg-card py-2">
+        <section className="border-t-2 border-ink py-2">
           {hits.length === 0 ? <p className="px-5 py-6 text-center text-sm text-sub">&lsquo;{q}&rsquo;에 맞는 지역이 없어요.</p> : <ul>{hits.map((r) => row(r, true))}</ul>}
         </section>
       ) : (
         sidos.map((s) => {
           const list = rows.filter((r) => r.sido === s);
           return (
-            <details key={s} className="group rounded-3xl bg-card">
+            <details key={s} className="group border-t-2 border-ink">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-[16px] font-bold">
                 <span>{shortSido(s)} <span className="text-[13px] font-normal text-faint">{list.length}곳</span></span>
                 <span aria-hidden className="text-faint transition-transform group-open:rotate-180">▾</span>

@@ -33,13 +33,13 @@ export default function CarCard({ car, trim, quotes, page, road }: Props) {
 
   // 카드의 다섯 칸(이름·흐름·AI가 한 말·공식값·이전 버전)이 옆 카드와 같은 줄에서 시작하게: 바깥 격자의 행을 함께 씀(subgrid)
   return (
-    <article className="row-span-5 grid min-w-0 grid-rows-subgrid gap-4 rounded-3xl bg-card p-5">
+    <article className="row-span-5 grid min-w-0 grid-rows-subgrid gap-4 border-t-2 border-ink pt-5 pb-2">
       <header>
         <h3 className="text-[19px] font-bold"><Link href={`/car/${car.key}`} className="hover:underline">{car.name}</Link></h3>
         <p className="text-xs text-faint">{trim ?? `지금 파는 트림 ${car.trims.length}개 전체`}</p>
       </header>
 
-      <div className="rounded-2xl bg-brand-soft p-4">
+      <div className="rounded-md bg-brand-soft p-4">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px]" aria-label="주행거리가 겨울에 줄어드는 흐름">
           <li>
             <span className="text-sub">{aiNums.length ? "AI가 말한 주행거리" : "표시 주행거리"}</span>{" "}
@@ -59,7 +59,7 @@ export default function CarCard({ car, trim, quotes, page, road }: Props) {
         {shown.length === 0 && <p className="text-sm text-faint">최근 4주 AI 답변에서 이 차를 설명한 문장을 찾지 못했어요.</p>}
         <ul className="flex flex-col gap-2">
           {shown.map((q, i) => (
-            <li key={i} className="rounded-xl border border-line p-3">
+            <li key={i} className="rounded-md border border-line p-3">
               {q.verdict === "same" && (
                 <span className="mb-1.5 inline-block rounded-md bg-[#e5f8ee] px-2 py-0.5 text-[11px] font-medium text-[#0a7d45]">
                   공식값과 같아요
@@ -88,12 +88,12 @@ export default function CarCard({ car, trim, quotes, page, road }: Props) {
           ))}
         </ul>
         {ordered.length > 1 && (
-          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="self-start py-1.5 text-xs text-sub underline underline-offset-2">
+          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="inline-flex min-h-10 items-center self-start text-xs text-sub underline underline-offset-2">
             {more ? "접기" : `AI 답변 ${ordered.length - 1}개 더 보기`}
           </button>
         )}
         {page && (
-          <a href={page.url} target="_blank" rel="noopener" className="self-start py-1.5 text-xs text-sub underline underline-offset-2">
+          <a href={page.url} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center self-start text-xs text-sub underline underline-offset-2">
             GenRank.com에서 &lsquo;{page.name}&rsquo; 전체 답변 보기 ↗
           </a>
         )}
@@ -116,12 +116,12 @@ export default function CarCard({ car, trim, quotes, page, road }: Props) {
           type="button"
           onClick={() => setOldOpen(!oldOpen)}
           aria-expanded={oldOpen}
-          className="min-h-10 rounded-xl bg-bg px-3 text-[13px] text-sub hover:bg-line"
+          className="min-h-10 rounded-md bg-bg px-3 text-[13px] text-sub hover:bg-line"
         >
           이전 버전 / 중고차라면 {oldOpen ? "▲" : "▼"}
         </button>
         {oldOpen && (
-          <div className="mt-2 flex flex-col gap-1.5 rounded-xl border border-dashed border-line p-3 text-[13px]">
+          <div className="mt-2 flex flex-col gap-1.5 rounded-md border border-dashed border-line p-3 text-[13px]">
             {car.oldTrims.length === 0 && <span className="text-sub">이전 버전 인증 기록이 없어요.</span>}
             {car.oldTrims.map((t) => (
               <div key={t.name + t.certDate} className="flex justify-between gap-2">

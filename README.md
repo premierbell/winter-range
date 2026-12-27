@@ -4,20 +4,38 @@
 
 https://winter-range.vercel.app
 
-## 한눈에
+## 쓰는 사람과 때
 
-| 항목 | 내용 |
-|---|---|
-| 실행 | `cd web && npm install && npm run dev` (Node 22.18+, 키 없이 실행됨) · `npm test` 자동 테스트 10개 · 자세히는 [실행](#실행) |
-| 쓴 GenRank API | `GET /api/v2/categories/products-vehicles-ev/questions` · `GET /api/v2/questions/{slug}/history` · `GET /api/v2/questions/{slug}/results?week=` (서버·GitHub Actions에서만 호출, 키는 Secrets) |
-| GenRank 링크 | 첫 화면: 측정 주 + 질문 6개마다 그 질문의 GenRank 답변 링크, 예시 결과의 AI 인용 원문 링크 · 차 카드: 인용마다 질문 페이지(`/ko-kr/q/…`) + 차 페이지(`/ko-kr/e/…`) · 질문별 페이지: 그 질문 링크 |
-| 다시 올 이유 | 기상청 기록이 **매일 새벽** 갱신돼 "올겨울 지금까지 추운 날"이 늘어남 · 결과에서 **이 조건 기억하기**(이 기기에만, 좌표 없음)를 누르면 다음에 첫 화면 맨 위에서 바로 다시 열림 · 결과 링크 공유 |
-| 결과 뒤 할 일 | 추운 날 충전 주기로 할 일을 정해 줌: **7일 이상에 한 번 → 주 1회 급속충전으로 충분**, **3~6일 → 주 2회쯤, 집·회사 완속충전이 있으면 편함**, **2일 이하 → 집·회사 충전기가 사실상 필요**(가장 짧은 트림 기준, `web/src/lib/charge.ts` `chargePlan`, 테스트 있음) → 바로 아래 동네 충전소 지도·보조금으로 이어짐 |
-| 오류·빈 결과·느린 응답 | 기온 기록(`web/src/components/Results.tsx`): 불러오는 중 → 8초 넘으면 "평소보다 오래 걸려요"+다시 불러오기 → 실패 시 원인 문구+다시 불러오기 · 충전소(`web/src/components/ChargerMap.tsx`): 불러오는 중 / 실패+다시 불러오기 / "이 조건에 맞는 공용 충전소가 없어요", 지도가 안 뜨면 목록으로 · 검색 결과 없음 안내(`CarPicker.tsx`·`RegionQuestion.tsx`·`RegionIndex.tsx`) · 데이터 갱신 실패 시 테스트가 막아 이전 배포 유지 |
-| 따로 열리는 주소와 미리보기 | 차종 49개 `/car/{차}`(예: [/car/hyundai-ioniq6](https://winter-range.vercel.app/car/hyundai-ioniq6)), 지역 `/region/{코드}`(예: [/region/51150](https://winter-range.vercel.app/region/51150) 강릉시), 질문 6개 `/ask/{질문}` · 페이지마다 제목·설명(`generateMetadata`)과 공유 그림(`opengraph-image.tsx`)을 그 페이지 숫자로 따로 만듦 |
-| 휴대폰 | 휴대폰 폭(360~430px)에서 한 열, 누르는 곳은 높이 40~44px · 색은 겨울 밤 남색(#18232e)과 추운 날 하늘색(#7fb6dc) 두 가지로 '영하 7도 이하'만 강조, 그 밖은 회색 · 글꼴 Noto Sans KR · 갤럭시(삼성 인터넷)에서 실제 배포 사이트로 확인(아래 사진) |
+전기차 계약서에 도장 찍기 전날 밤. 딜러도 AI도 "한 번 충전에 500km"라고 했는데, 우리 동네 영하 7도 아침에도 그만큼 가는지, 그러면 며칠에 한 번 충전해야 하는지 알고 싶은 사람. 이미 전기차를 타는데 첫 한파 예보를 본 사람도 같은 화면을 엽니다.
 
-<img src="docs/screenshots/1-home.jpg" width="200" alt="휴대폰 첫 화면"> <img src="docs/screenshots/3-result.jpg" width="200" alt="휴대폰 결과 화면: 차마다 며칠에 한 번 충전"> <img src="docs/screenshots/4-charger.jpg" width="200" alt="휴대폰 동네 주변 충전소 지도">
+## 다른 점
+
+- AI가 말한 숫자에서 출발해, **우리 동네가 실제로 그만큼 추웠던 날 수**에 도착합니다. 순위표나 AI 비교가 아닙니다.
+- 같은 시·군·구 안에서도 추운 날이 크게 다릅니다(지난겨울 강릉 시내 7일, 바닷가 주문진 20일). 그래서 시·군·구 대표 관측소가 아니라 **읍·면·동 관측소(전국 737곳)**까지 골라 셉니다.
+- 결과는 "며칠에 한 번 충전"과 **그래서 할 일**(주 1회 급속충전으로 충분 / 주 2회쯤 / 집·회사 충전기 필요)로 끝나고, 바로 그 동네 충전소 지도로 이어집니다.
+
+## 심사 항목마다 볼 곳
+
+| 항목 | 화면 | 코드 |
+|---|---|---|
+| 독창성 | 첫 화면: 기본값(아이오닉 6 · 강릉 주문진읍 · 하루 40km)이 들어간 답 "7~9일에 한 번"과 지난겨울 90일 달력(주문진 20칸 vs 강릉 시내 7칸) | [`HomeHero.tsx`](web/src/components/HomeHero.tsx)의 `Calendar`, `calOf` |
+| 데이터의 새 쓰임 | 첫 화면 아래 'AI 답변에서 찾은 것': 숫자 426개 중 겨울 숫자 2개(점 426개), AI 원문 + 공식값 대조, 장거리 질문 23대 중 12대는 영하 7도 400km 미만(막대) | [`HomeFindings.tsx`](web/src/components/HomeFindings.tsx), [`build_winter_talk.py`](web/scripts/build_winter_talk.py), [`build_quotes.py`](web/scripts/build_quotes.py) |
+| 사용자와 문제 | 첫 화면 첫 줄과 기본값 답, 표의 칸(차·사는 곳·하루)을 눌러 바로 계산 · 결과 아래 '이 조건 기억해 두기' → 다음에 첫 화면 맨 위 · 기온은 매일 새벽 갱신 | [`saved.ts`](web/src/lib/saved.ts), [`SavedResult.tsx`](web/src/components/SavedResult.tsx), `Results.tsx`의 `RememberCard` |
+| 핵심 기능 | 결과: 차마다 AI가 말한 거리 → 영하 7도 인증 → 며칠에 한 번 → **그래서 할 일** → 근처 충전소 지도·보조금 · 결과 링크 보내기 | [`charge.ts`](web/src/lib/charge.ts)의 `chargeEvery`, `chargePlan`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), [`Results.tsx`](web/src/components/Results.tsx), [`ChargerMap.tsx`](web/src/components/ChargerMap.tsx) |
+| 디자인과 만듦새 | 카드·그림자·그라데이션·이모지 없이 2px 가로줄로 나눔. 색은 남색(#18232e)과 '영하 7도 이하'만 칠하는 겨울 파랑(#1f5f8a) · 큰 답은 Noto Sans KR 900 · 휴대폰 6폭 점검표 [`docs/phone.md`](docs/phone.md) | [`globals.css`](web/src/app/globals.css), [`phone_check.mjs`](web/scripts/phone_check.mjs) |
+| 검색 노출 | 차종 49개 `/car/{차}`, 지역 `/region/{코드}`, 질문 6개 `/ask/{질문}`, 모두 정적 HTML · 페이지마다 제목·설명·공유 그림 | 각 `page.tsx`의 `generateMetadata`, `opengraph-image.tsx`, [`sitemap.ts`](web/src/app/sitemap.ts) |
+| GenRank.com 연결 | AI 인용마다 AI 이름·질문·측정 주·GenRank 질문 페이지 링크, 차마다 GenRank 차 페이지 링크, 첫 화면 질문 6개마다 GenRank 답변 링크 | [`update_genrank.py`](web/scripts/update_genrank.py), [`CarCard.tsx`](web/src/components/CarCard.tsx) |
+| 안정성 | 기온: 불러오는 중 → 8초 넘으면 "평소보다 오래 걸려요"+다시 불러오기 → 실패 문구 · 충전소: 불러오는 중 / 실패+다시 불러오기 / "조건에 맞는 공용 충전소가 없어요" · 검색 결과 없음 · 갱신 실패 시 테스트가 막아 이전 배포 유지 | `Results.tsx`(`waiting`, `slow`, `err`), `ChargerMap.tsx`, [`update-data.yml`](.github/workflows/update-data.yml) |
+
+실행은 `cd web && npm install && npm run dev`(Node 22.18+, 키 없이 실행), 쓴 GenRank API는 `GET /api/v2/categories/products-vehicles-ev/questions`, `GET /api/v2/questions/{slug}/history`, `GET /api/v2/questions/{slug}/results?week=`입니다(GitHub Actions에서만 호출, 키는 Secrets). 자세히는 아래 [실행](#실행)과 [데이터와 API](#데이터와-api).
+
+| 첫 화면(390px) | 결과(390px) | 질문별(390px) |
+|---|---|---|
+| <img src="docs/screenshots/phone-home.png" width="220" alt="첫 화면: 기본값 답 7~9일에 한 번과 지난겨울 달력"> | <img src="docs/screenshots/phone-result.png" width="220" alt="결과: 차마다 며칠에 한 번 충전과 그래서 할 일"> | <img src="docs/screenshots/phone-ask.png" width="220" alt="장거리 질문에 AI가 말한 차를 영하 7도 인증으로"> |
+
+헤드리스 Chrome 390px 화면입니다([`phone_check.mjs`](web/scripts/phone_check.mjs)). 실제 갤럭시(삼성 인터넷)에서 찍은 화면은 아래 [휴대폰 화면](#휴대폰-화면)에 있습니다(12/26, 개편 전).
+
+## 왜 만들었나
 
 ChatGPT·Claude·Gemini·구글·네이버 AI에게 전기차를 물으면 주행거리를 숫자로 알려 줍니다. 그런데 그 숫자가 겨울 기준이라고 밝힌 경우는 거의 없습니다. GenRank.com이 저장한 최근 4주(12/6~12/27 주) AI 답변에서 주행거리 숫자 426개를 세어 보니 **겨울 주행거리라고 밝힌 숫자는 2개**뿐이었습니다([소개 페이지](https://winter-range.vercel.app/about), 매주 새 측정이 나오면 다시 셈. 바로 전 4주는 527개 중 2개). 나머지 424개가 모두 상온값이라는 뜻은 아니고, 겨울에 얼마나 줄어드는지를 숫자로 알려 주지 않는다는 뜻입니다.
 

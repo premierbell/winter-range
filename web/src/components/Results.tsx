@@ -104,7 +104,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
         <ShareButton />
       </div>
 
-      <div className="flex flex-col gap-3 rounded-3xl bg-ink p-5 text-white sm:p-6">
+      <div className="flex flex-col gap-3 bg-ink p-5 text-white sm:p-6">
         <section aria-labelledby="cycle-title">
           <h3 id="cycle-title" className="text-[15px] font-bold">영하 7도인 날, 하루 {km}km면</h3>
           <ul className="mt-1 divide-y divide-white/10">
@@ -141,15 +141,15 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
             const plan = chargePlan(worst.lo);
             const place = local?.pt?.label ?? (mine ? dongOf(mine.addr) : regionLabel(region));
             return (
-              <div aria-labelledby="plan-title" role="group" className="mt-3 rounded-2xl bg-white p-4 text-ink">
+              <div aria-labelledby="plan-title" role="group" className="mt-3 rounded-md bg-white p-4 text-ink">
                 <p className="text-[12px] font-medium text-sub">그래서 할 일{picks.length > 1 ? ` · 가장 짧게 가는 ${worst.name} 기준` : ""}</p>
                 <p id="plan-title" className="mt-0.5 text-[18px] leading-snug font-bold">{plan.title}</p>
                 <p className="mt-1 text-[14px] leading-relaxed text-sub">{plan.todo}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <a href="#charger-title" className="inline-flex h-11 items-center rounded-xl bg-ink px-4 text-[14px] font-semibold text-white">
+                  <a href="#charger-title" className="inline-flex h-11 items-center rounded-md bg-ink px-4 text-[14px] font-semibold text-white">
                     {place} 근처 충전소 보기 ↓
                   </a>
-                  <a href="#subsidy-title" className="inline-flex h-11 items-center rounded-xl bg-bg px-4 text-[14px] font-medium text-ink hover:bg-line">
+                  <a href="#subsidy-title" className="inline-flex h-11 items-center rounded-md bg-bg px-4 text-[14px] font-medium text-ink hover:bg-line">
                     보조금 보기 ↓
                   </a>
                 </div>
@@ -216,7 +216,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
           </div>
         )}
         {now && (
-          <div className="rounded-2xl bg-white/10 px-4 py-3">
+          <div className="rounded-md bg-white/10 px-4 py-3">
             <span className="text-xs text-white/70">올겨울 지금까지 · 12/1–{md(now.through)}</span>
             <div className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
               <span className="text-[26px] leading-tight font-bold">{now.days}일</span>
@@ -277,7 +277,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
           {" "}<span className="block">{mine ? KMA_AWS : KMA_ASOS}</span>
         </p>
         {list.length > 0 && (
-          <div className="rounded-2xl bg-white/10">
+          <div className="rounded-md bg-white/10">
             <button
               type="button"
               aria-expanded={listOpen}
@@ -358,7 +358,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
 
       <RememberCard qs={encode(picks, cars, region, km, road, local?.code === region.code ? local.stn : null)} label={`${picks.map((p) => cars.find((c) => c.key === p.key)!.name).join(", ")} · ${regionLabel(region)}${mine ? ` ${dongOf(mine.addr)}` : ""} · 하루 ${km}km`} />
 
-      <section aria-labelledby="share-title" className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-card p-5">
+      <section aria-labelledby="share-title" className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink pt-5 pb-2">
         <div>
           <h3 id="share-title" className="text-[17px] font-bold">이 결과 그대로 보내기</h3>
           <p className="mt-1 text-[13px] text-sub">차·동네·하루 거리가 링크에 담겨요(위치 좌표는 안 담겨요)</p>
@@ -380,7 +380,7 @@ function Factors({ road }: { road: Road }) {
     ["휠·짐", "큰 휠, 무거운 짐은 거리를 줄여요", "휠 크기는 트림을 고르면 인증값에 반영돼요. 짐·오르막은 공식 수치가 없어요."],
   ];
   return (
-    <section aria-labelledby="factors-title" className="flex flex-col gap-2 rounded-3xl bg-card p-5 sm:p-6">
+    <section aria-labelledby="factors-title" className="flex flex-col gap-2 border-t-2 border-ink pt-5 pb-2">
       <h3 id="factors-title" className="text-[17px] font-bold">겨울에 주행거리를 더 줄이는 것</h3>
       <p className="text-xs text-faint">눌러서 자세히 보기</p>
       <ul className="flex flex-col">
@@ -411,7 +411,7 @@ function RememberCard({ qs, label }: { qs: string; label: string }) {
   const saved = useSyncExternalStore(subscribeSaved, getSaved, getSavedServer);
   const isThis = !!saved && saved.qs === qs;
   return (
-    <section aria-labelledby="remember-title" className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-card p-5">
+    <section aria-labelledby="remember-title" className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink pt-5 pb-2">
       <div className="min-w-0">
         <h3 id="remember-title" className="text-[17px] font-bold">이 조건 기억해 두기</h3>
         <p className="mt-1 text-[13px] text-sub">
@@ -424,7 +424,7 @@ function RememberCard({ qs, label }: { qs: string; label: string }) {
         type="button"
         aria-pressed={isThis}
         onClick={() => setSaved(isThis ? null : { qs, label, at: new Date().toISOString().slice(0, 10) })}
-        className={`h-11 shrink-0 rounded-xl px-4 text-[14px] font-semibold ${isThis ? "bg-bg text-sub" : "bg-ink text-white"}`}
+        className={`h-11 shrink-0 rounded-md px-4 text-[14px] font-semibold ${isThis ? "bg-bg text-sub" : "bg-ink text-white"}`}
       >
         {isThis ? "기억 지우기" : "기억하기"}
       </button>
@@ -456,11 +456,11 @@ function ShareButton({ strong = false }: { strong?: boolean }) {
     return <input readOnly value={state} onFocus={(e) => e.target.select()} aria-label="결과 링크" className="h-10 min-w-0 flex-1 rounded-lg bg-card px-3 text-[12px]" />;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={copy} className={strong ? "h-11 rounded-xl bg-brand px-4 text-[14px] font-semibold text-white" : "h-10 rounded-lg bg-card px-3 text-[13px] font-medium text-brand"}>
+      <button type="button" onClick={copy} className={strong ? "h-11 rounded-md bg-brand px-4 text-[14px] font-semibold text-white" : "h-10 rounded-lg bg-card px-3 text-[13px] font-medium text-brand"}>
         {state === "done" ? "링크를 복사했어요" : "결과 링크 복사"}
       </button>
       {strong && canShare && (
-        <button type="button" onClick={share} className="h-11 rounded-xl px-3 text-[14px] font-medium text-brand">
+        <button type="button" onClick={share} className="h-11 rounded-md px-3 text-[14px] font-medium text-brand">
           다른 앱으로 보내기
         </button>
       )}
@@ -487,7 +487,7 @@ function dayName(iso: string) {
 function Subsidy({ region, names }: { region: Region; names: string[] }) {
   const place = region.sido === region.name ? region.sido : `${region.sido} › ${region.name}`;
   return (
-    <section aria-labelledby="subsidy-title" className="flex flex-col gap-2 rounded-3xl bg-card p-5">
+    <section aria-labelledby="subsidy-title" className="flex flex-col gap-2 border-t-2 border-ink pt-5 pb-2">
       <h3 id="subsidy-title" className="scroll-mt-4 text-[17px] font-bold">보조금은 지역마다 달라요</h3>
       <p className="text-[14px] leading-relaxed text-sub">
         무공해차 통합누리집 보조금 계산기에서 <strong className="text-ink">{place}</strong>와 차종({names.join(", ")})을 고르면 예상 보조금이 나와요. 지자체 예산이 떨어지면 마감될 수 있어요.
@@ -496,7 +496,7 @@ function Subsidy({ region, names }: { region: Region; names: string[] }) {
         href="https://ev.or.kr/nportal/buySupprt/initSubsiCalcAction.do"
         target="_blank"
         rel="noopener"
-        className="flex min-h-11 items-center self-start rounded-xl bg-brand-soft px-4 text-[14px] font-medium text-brand hover:bg-[#d5e5f0]"
+        className="flex min-h-11 items-center self-start rounded-md bg-brand-soft px-4 text-[14px] font-medium text-brand hover:bg-[#d5e5f0]"
       >
         보조금 계산기 열기 ↗
       </a>

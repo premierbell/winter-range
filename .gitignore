@@ -8,6 +8,7 @@
 /docs/*
 !/docs/DECISION_LOG.md
 !/docs/screenshots/
+!/docs/phone.md
 !/pipeline/
 !/.github/
 

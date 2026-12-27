@@ -134,7 +134,7 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
   const chips: [Filter, string][] = [["all", "공용"], ["fast", "급속"], ["under", "지하 주차장"]];
 
   return (
-    <section aria-labelledby="charger-title" className="flex flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+    <section aria-labelledby="charger-title" className="flex flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
       <div>
         <h3 id="charger-title" className="scroll-mt-4 text-[17px] font-bold">{place}의 충전소</h3>
         <p className="mt-0.5 text-[13px] text-sub">
@@ -168,7 +168,7 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
 
       {!data && failed !== code && <p role="status" className="text-[13px] text-sub">충전소 목록을 불러오는 중…</p>}
       {data && shown.length === 0 && (
-        <p role="status" className="rounded-xl bg-bg px-3 py-2.5 text-[13px] text-sub">
+        <p role="status" className="rounded-md bg-bg px-3 py-2.5 text-[13px] text-sub">
           {near ? `${focus!.label} 주변에는` : `${place}에는`} 이 조건에 맞는 공용 충전소가 없어요.{" "}
           {filter !== "all" ? "위에서 '공용'을 눌러 보세요." : near ? `${place} 전체로 넓혀 보세요.` : ""}
         </p>
@@ -183,7 +183,7 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
         </p>
       )}
 
-      <div className="relative -mx-1 overflow-hidden rounded-2xl bg-bg sm:mx-0">
+      <div className="relative -mx-1 overflow-hidden rounded-md bg-bg sm:mx-0">
         <div ref={box} className="h-[320px] w-full sm:h-[380px]" aria-label={`${place} 충전소 지도`} role="application" />
         {mapState !== "ok" && (
           <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-sub">
@@ -199,11 +199,11 @@ export default function ChargerMap({ code, place, lat, lng, focus }: Props) {
       </p>
 
       <div>
-        <button type="button" onClick={() => setListOpen(!listOpen)} aria-expanded={listOpen || mapState === "off"} className="min-h-10 rounded-xl bg-bg px-3 text-[13px] text-sub hover:bg-line">
+        <button type="button" onClick={() => setListOpen(!listOpen)} aria-expanded={listOpen || mapState === "off"} className="min-h-10 rounded-md bg-bg px-3 text-[13px] text-sub hover:bg-line">
           {focus ? `${focus.label}에서 가까운 순으로 보기` : `목록으로 보기 (${shown.length.toLocaleString()}곳)`} {listOpen || mapState === "off" ? "▲" : "▼"}
         </button>
         {(listOpen || mapState === "off") && (
-          <ul className="mt-2 flex max-h-[420px] flex-col overflow-y-auto rounded-xl border border-line">
+          <ul className="mt-2 flex max-h-[420px] flex-col overflow-y-auto rounded-md border border-line">
             {listed.slice(0, 100).map(({ s, km }) => (
               <li key={s.id} className="border-b border-line last:border-0">
                 <button type="button" onClick={() => setSel(s)} className="flex w-full items-start justify-between gap-3 px-3 py-2.5 text-left hover:bg-bg">
@@ -239,7 +239,7 @@ function summary(s: Station) {
 
 function StationCard({ s, onClose }: { s: Station; onClose: () => void }) {
   return (
-    <div className="rounded-2xl border border-line p-4" aria-live="polite">
+    <div className="rounded-md border border-line p-4" aria-live="polite">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <strong className="block text-[15px]">{s.name}</strong>
@@ -257,7 +257,7 @@ function StationCard({ s, onClose }: { s: Station; onClose: () => void }) {
         href={`https://map.kakao.com/link/to/${encodeURIComponent(s.name)},${s.lat},${s.lng}`}
         target="_blank"
         rel="noopener"
-        className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-bg px-3 text-[13px] font-medium hover:bg-line"
+        className="mt-3 inline-flex min-h-10 items-center rounded-md bg-bg px-3 text-[13px] font-medium hover:bg-line"
       >
         카카오맵에서 길찾기 ↗
       </a>

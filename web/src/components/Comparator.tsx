@@ -111,7 +111,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
   if (step === 3 && !editing && active === null)
     return (
       <>
-      <section aria-label="고른 조건" className="flex items-start justify-between gap-3 rounded-3xl bg-card p-5 sm:p-6">
+      <section aria-label="고른 조건" className="flex items-start justify-between gap-3 border-t-2 border-ink pt-5 pb-2">
         <dl className="grid min-w-0 grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[14px]">
           <dt className="text-sub">차</dt>
           <dd className="min-w-0 font-medium">{chosen.map((c) => byKey(c.key).name + (c.trim ? ` (${c.trim})` : "")).join(", ")}</dd>
@@ -137,7 +137,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
 
   return (
     <>
-    <section aria-labelledby="pick-title" className="flex flex-col gap-4 rounded-3xl bg-card p-5 sm:p-6">
+    <section aria-labelledby="pick-title" className="flex flex-col gap-4 border-t-2 border-ink pt-5 pb-2">
       <h2 id="pick-title" className="text-[20px] font-bold">
         어떤 차가 궁금해요?
         <span className="mt-0.5 block text-[14px] font-normal text-sub">1대도 되고, 비교하려면 3대까지</span>
@@ -155,7 +155,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
                     type="button"
                     onClick={() => setActive(isActive ? null : i)}
                     aria-expanded={isActive}
-                    className={`flex min-h-14 w-full items-center justify-between rounded-2xl px-5 text-[17px] font-bold transition-colors ${
+                    className={`flex min-h-14 w-full items-center justify-between rounded-md px-5 text-[17px] font-bold transition-colors ${
                       isActive ? "bg-brand-soft text-brand ring-2 ring-brand" : "bg-ink text-white hover:bg-ink/90"
                     }`}
                   >
@@ -167,7 +167,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
                     type="button"
                     onClick={() => setActive(isActive ? null : i)}
                     aria-expanded={isActive}
-                    className={`flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-[15px] transition-colors sm:min-h-32 sm:flex-col sm:gap-1 ${
+                    className={`flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-md border-2 border-dashed text-[15px] transition-colors sm:min-h-32 sm:flex-col sm:gap-1 ${
                       isActive ? "border-brand bg-brand-soft text-brand" : "border-line bg-bg text-sub hover:border-faint"
                     }`}
                   >
@@ -184,7 +184,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
             <div
               key={i}
               ref={(el) => { slotRefs.current[i] = el; }}
-              className={`rise flex min-w-0 flex-col gap-1.5 rounded-2xl p-4 sm:min-h-32 ${isActive ? "bg-brand-soft ring-2 ring-brand" : "bg-bg"}`}
+              className={`rise flex min-w-0 flex-col gap-1.5 rounded-md p-4 sm:min-h-32 ${isActive ? "bg-brand-soft ring-2 ring-brand" : "bg-bg"}`}
             >
               <div className="flex items-start justify-between gap-1">
                 <strong className="text-[15px] leading-snug sm:text-base">{car.name}</strong>
@@ -251,21 +251,21 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
     </section>
 
     {ready && (
-      <section id="q-region" aria-labelledby="q-region-title" className="rise flex scroll-mt-4 flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+      <section id="q-region" aria-labelledby="q-region-title" className="rise flex scroll-mt-4 flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
         <h2 id="q-region-title" className="text-[20px] font-bold">어디 사세요?</h2>
         <RegionQuestion regions={regions} value={region} onChange={setRegion} onLocal={setLocal} />
       </section>
     )}
 
     {ready && region && (
-      <section id="q-km" aria-labelledby="q-km-title" className="rise flex scroll-mt-4 flex-col gap-3 rounded-3xl bg-card p-5 sm:p-6">
+      <section id="q-km" aria-labelledby="q-km-title" className="rise flex scroll-mt-4 flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
         <h2 id="q-km-title" className="text-[20px] font-bold">하루에 얼마나 달려요?</h2>
         <KmQuestion value={km} onChange={setKm} road={road} onRoad={setRoad} start={draftKm ?? undefined} />
         {step === 3 && editing && (
           <button
             type="button"
             onClick={() => { setEditing(false); requestAnimationFrame(() => document.getElementById("result")?.scrollIntoView({ block: "start" })); }}
-            className="mt-1 flex min-h-12 items-center justify-center rounded-2xl bg-ink text-[16px] font-bold text-white"
+            className="mt-1 flex min-h-12 items-center justify-center rounded-md bg-ink text-[16px] font-bold text-white"
           >
             다 골랐어요 · 결과 보기
           </button>
