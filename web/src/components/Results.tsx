@@ -13,7 +13,7 @@ import { ROADS, type Road } from "./KmQuestion";
 import { coldDays, DEFAULT_HOURS, loadArea, loadNow, loadStation, nowVsLast, recentDays, type AreaStation, type NowWeather, type Src, type StationWeather } from "@/lib/weather";
 import { regionLabel, winterLabel } from "@/lib/place";
 import { KMA_ASOS, KMA_AWS } from "@/lib/source";
-import { getSaved, getSavedServer, setSaved, subscribeSaved } from "@/lib/saved";
+import { getSaved, getSavedServer, setSaved, subscribeSaved, todayKST, type Saved } from "@/lib/saved";
 import { encode } from "@/lib/share";
 import type { Pick } from "./Comparator";
 
@@ -84,6 +84,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
   const spread = ranged.length > 1 ? [Math.min(...ranged), Math.max(...ranged)] : null;
 
   const rememberQs = encode(picks, cars, region, km, road, local?.code === region.code ? local.stn : null);
+  const rememberExtra: SavedExtra = { stn, src, ...(nowData ? { seen: nowData.through } : {}) };
   const rememberLabel = `${picks.map((p) => cars.find((c) => c.key === p.key)!.name).join(", ")} · ${regionLabel(region)}${mine ? ` ${dongOf(mine.addr)}` : ""} · 하루 ${km}km`;
 
   return (
@@ -105,7 +106,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <RememberQuick qs={rememberQs} label={rememberLabel} />
+          <RememberQuick qs={rememberQs} label={rememberLabel} extra={rememberExtra} />
           <ShareButton />
         </div>
       </div>
@@ -362,7 +363,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
 
       <Factors road={road} />
 
-      <RememberCard qs={rememberQs} label={rememberLabel} />
+      <RememberCard qs={rememberQs} label={rememberLabel} extra={rememberExtra} />
 
       <section aria-labelledby="share-title" className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink pt-5 pb-2">
         <div>
@@ -413,7 +414,9 @@ const canShareNow = () => typeof navigator.share === "function" && window.matchM
 /** 지금 주소(결과가 담긴 공유 링크) 복사. 복사가 막히면 링크를 보여 줌.
  *  휴대폰 공유 창(최근 대화 상대가 보임)은 '다른 앱으로 보내기'를 따로 눌렀을 때만 연다 */
 /** 이 기기에 조건 기억하기(누를 때만 저장, 좌표 없음) → 다음에 첫 화면 맨 위에서 바로 다시 열림 */
-function RememberCard({ qs, label }: { qs: string; label: string }) {
+type SavedExtra = { stn?: Saved["stn"]; src?: Saved["src"]; seen?: Saved["seen"] };
+
+function RememberCard({ qs, label, extra }: { qs: string; label: string; extra: SavedExtra }) {
   const saved = useSyncExternalStore(subscribeSaved, getSaved, getSavedServer);
   const isThis = !!saved && saved.qs === qs;
   return (
@@ -429,7 +432,7 @@ function RememberCard({ qs, label }: { qs: string; label: string }) {
       <button
         type="button"
         aria-pressed={isThis}
-        onClick={() => setSaved(isThis ? null : { qs, label, at: new Date().toISOString().slice(0, 10) })}
+        onClick={() => setSaved(isThis ? null : { qs, label, at: todayKST(), ...extra })}
         className={`h-11 shrink-0 rounded-md px-4 text-[14px] font-semibold ${isThis ? "bg-bg text-sub" : "bg-ink text-white"}`}
       >
         {isThis ? "기억 지우기" : "기억하기"}
@@ -439,14 +442,14 @@ function RememberCard({ qs, label }: { qs: string; label: string }) {
 }
 
 /** 결과 맨 위, '결과 링크 복사' 옆의 짧은 기억하기(아래 RememberCard와 같은 저장) */
-function RememberQuick({ qs, label }: { qs: string; label: string }) {
+function RememberQuick({ qs, label, extra }: { qs: string; label: string; extra: SavedExtra }) {
   const saved = useSyncExternalStore(subscribeSaved, getSaved, getSavedServer);
   const isThis = !!saved && saved.qs === qs;
   return (
     <button
       type="button"
       aria-pressed={isThis}
-      onClick={() => setSaved(isThis ? null : { qs, label, at: new Date().toISOString().slice(0, 10) })}
+      onClick={() => setSaved(isThis ? null : { qs, label, at: todayKST(), ...extra })}
       className={`h-10 rounded-lg px-3 text-[13px] font-medium ${isThis ? "bg-ink text-white" : "bg-card text-brand"}`}
     >
       {isThis ? "기억했어요 ✓" : "조건 기억하기"}

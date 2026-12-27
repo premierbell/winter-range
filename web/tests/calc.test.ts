@@ -54,3 +54,12 @@ test("chargePlan: 7일 이상 / 3~6일 / 2일 이하 / 1일 미만", () => {
   assert.equal(chargePlan(1).tier, "home");
   assert.equal(chargePlan(0).tier, "short");
 });
+
+test("기억한 뒤 새로 쌓인 추운 날: seen 다음 날부터 through까지, 고른 시간대만", async () => {
+  const { coldSince } = await import("../src/lib/weather.ts");
+  const m = hoursMask(DEFAULT_HOURS);
+  const now = { stn: 1, winter: "2026-27", start: "2026-12-01", through: "2026-12-05", cold: [m, 0, m, 1 << 12, m], miss: [0, 0, 0, 0, 0], severe: [0, 0, 0, 0, 0] };
+  assert.deepEqual(coldSince(now, "2026-12-02", DEFAULT_HOURS), { days: 2, span: 3, from: "2026-12-03", through: "2026-12-05" }); // 12/3 출퇴근 추움, 12/4는 낮 12시만 → 안 셈, 12/5 추움
+  assert.equal(coldSince(now, "2026-12-05", DEFAULT_HOURS), null); // 새 기록 없음
+  assert.equal(coldSince(now, "2026-11-20", DEFAULT_HOURS)!.span, 5); // 겨울 시작 전에 기억했으면 처음부터
+});

@@ -1,6 +1,9 @@
 /** '이 조건 기억하기': 공유 링크와 같은 쿼리(차·지역 코드·하루 거리·관측소 번호)만 이 기기 localStorage에 둔다.
  *  위치 좌표·주소는 넣지 않고, 사용자가 버튼을 눌렀을 때만 저장한다. 서버로는 보내지 않는다. */
-export type Saved = { qs: string; label: string; at: string };
+/** stn·src·seen: 다시 열 때 '기억한 뒤 새로 쌓인 추운 날'을 세려고 둔다(관측소 번호와 그때까지 받은 기온 기록 날짜, 좌표 아님) */
+export type Saved = { qs: string; label: string; at: string; stn?: number; src?: "asos" | "aws"; seen?: string };
+/** 한국 날짜(YYYY-MM-DD). toISOString은 UTC라 새벽 0~9시에 하루 전 날짜가 된다 */
+export const todayKST = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
 const KEY = "winter-range:saved";
 const EVT = "winter-range:saved";
 

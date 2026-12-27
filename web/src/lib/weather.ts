@@ -108,3 +108,16 @@ export function nowVsLast(now: NowWeather, past: StationWeather, hours: number[]
     prevDays: prev ? prev.cold.slice(0, n).filter((c) => (c & mask) !== 0).length : null,
   };
 }
+
+/** 기억해 둔 뒤 새로 쌓인 기록: seen(그때까지 받은 마지막 날) 다음 날부터 through까지,
+ *  고른 시간대에 영하 7도 이하였던 날 수. 새 기록이 없으면 null */
+export function coldSince(now: NowWeather, seen: string, hours: number[]) {
+  const mask = hoursMask(hours);
+  const s0 = new Date(`${now.start}T00:00:00Z`).getTime();
+  const from = Math.max(0, Math.round((new Date(`${seen}T00:00:00Z`).getTime() - s0) / 86400000) + 1);
+  const to = now.cold.length; // through까지
+  if (from >= to) return null;
+  const days = now.cold.slice(from, to).filter((c) => (c & mask) !== 0).length;
+  const fromDate = new Date(s0 + from * 86400000).toISOString().slice(0, 10);
+  return { days, span: to - from, from: fromDate, through: now.through };
+}
