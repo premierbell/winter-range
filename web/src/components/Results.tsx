@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
 import type { GenPage, Quote } from "@/lib/quotes";
@@ -313,6 +313,14 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
       <Subsidy region={region} names={picks.map((p) => cars.find((c) => c.key === p.key)!.name)} />
 
       <Factors road={road} />
+
+      <section aria-labelledby="share-title" className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-card p-5">
+        <div>
+          <h3 id="share-title" className="text-[17px] font-bold">이 결과 그대로 보내기</h3>
+          <p className="mt-1 text-[13px] text-sub">차·동네·하루 거리가 링크에 담겨요(위치 좌표는 안 담겨요)</p>
+        </div>
+        <ShareButton strong />
+      </section>
     </section>
   );
 }
@@ -349,19 +357,16 @@ function Factors({ road }: { road: Road }) {
   );
 }
 
-/** 지금 주소(결과가 담긴 공유 링크)를 복사하거나, 휴대폰이면 공유 창으로. 복사가 막히면 링크를 보여 줌 */
-function ShareButton() {
+const noSub = () => () => {};
+const canShareNow = () => typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches;
+
+/** 지금 주소(결과가 담긴 공유 링크) 복사. 복사가 막히면 링크를 보여 줌.
+ *  휴대폰 공유 창(최근 대화 상대가 보임)은 '다른 앱으로 보내기'를 따로 눌렀을 때만 연다 */
+function ShareButton({ strong = false }: { strong?: boolean }) {
   const [state, setState] = useState<"idle" | "done" | string>("idle");
-  const share = async () => {
+  const canShare = useSyncExternalStore(noSub, canShareNow, () => false);
+  const copy = async () => {
     const url = window.location.href;
-    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-      try {
-        await navigator.share({ title: document.title, url });
-        return;
-      } catch {
-        /* 취소하면 복사로 */
-      }
-    }
     try {
       await navigator.clipboard.writeText(url);
       setState("done");
@@ -370,12 +375,26 @@ function ShareButton() {
       setState(url);
     }
   };
+  const share = async () => {
+    try {
+      await navigator.share({ title: document.title, url: window.location.href });
+    } catch {
+      /* 취소 */
+    }
+  };
   if (state !== "idle" && state !== "done")
     return <input readOnly value={state} onFocus={(e) => e.target.select()} aria-label="결과 링크" className="h-10 min-w-0 flex-1 rounded-lg bg-card px-3 text-[12px]" />;
   return (
-    <button type="button" onClick={share} className="h-10 rounded-lg bg-card px-3 text-[13px] font-medium text-brand">
-      {state === "done" ? "링크를 복사했어요" : "결과 링크 복사"}
-    </button>
+    <div className="flex flex-wrap items-center gap-2">
+      <button type="button" onClick={copy} className={strong ? "h-11 rounded-xl bg-brand px-4 text-[14px] font-semibold text-white" : "h-10 rounded-lg bg-card px-3 text-[13px] font-medium text-brand"}>
+        {state === "done" ? "링크를 복사했어요" : "결과 링크 복사"}
+      </button>
+      {strong && canShare && (
+        <button type="button" onClick={share} className="h-11 rounded-xl px-3 text-[14px] font-medium text-brand">
+          다른 앱으로 보내기
+        </button>
+      )}
+    </div>
   );
 }
 

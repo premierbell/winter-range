@@ -27,7 +27,7 @@ export default function About() {
       <main className="mx-auto flex max-w-[760px] flex-col gap-4 px-4 pt-6 pb-16 sm:px-5">
         <section className="flex flex-col gap-2 px-1">
           <SourceLine week={CATALOG.latestWeek} />
-          <h1 className="text-[26px] leading-tight font-bold sm:text-[30px]">AI가 말하는 주행거리는 거의 다 봄·가을 숫자예요</h1>
+          <h1 className="text-[26px] leading-tight font-bold sm:text-[30px]">AI가 말하는 주행거리, 겨울 숫자는 거의 없어요</h1>
           <p className="text-[15px] leading-relaxed text-sub">
             ChatGPT·Claude·Gemini·구글·네이버 AI에게 전기차를 물으면 주행거리를 숫자로 알려 줘요. 그런데 그 숫자가 겨울에도 맞는지는 거의 말해 주지 않아요.
           </p>
@@ -125,7 +125,7 @@ function WhySection() {
       <h2 id="why" className="text-[18px] font-bold">AI 답변을 세어 봤어요</h2>
       <p className="text-[15px] leading-relaxed text-sub">
         최근 4주({shortWeek(talk.weeks[0])}~{shortWeek(talk.weeks.at(-1)!)} 주) GenRank.com이 저장한 전기차 질문 답변 {talk.answers}편에서, 주행거리를 숫자로 말한 답은 {total}편이었어요. 그 안의 주행거리 숫자{" "}
-        <strong className="text-ink">{talk.km}개 중 겨울 주행거리 숫자는 {talk.coldKm}개</strong>뿐이었어요. 나머지는 상온(봄·가을) 인증값이나 표시 주행거리예요.
+        <strong className="text-ink">{talk.km}개 중 겨울 주행거리 숫자는 {talk.coldKm}개</strong>뿐이었어요. 나머지 숫자는 겨울에 얼마나 줄어드는지 말해 주지 않아요.
       </p>
 
       <div className="flex flex-col gap-2">
