@@ -83,6 +83,9 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
   const ranged = lastKey ? list.filter((x) => x.full[lastKey]).map((x) => x.days[lastKey]) : [];
   const spread = ranged.length > 1 ? [Math.min(...ranged), Math.max(...ranged)] : null;
 
+  const rememberQs = encode(picks, cars, region, km, road, local?.code === region.code ? local.stn : null);
+  const rememberLabel = `${picks.map((p) => cars.find((c) => c.key === p.key)!.name).join(", ")} · ${regionLabel(region)}${mine ? ` ${dongOf(mine.addr)}` : ""} · 하루 ${km}km`;
+
   return (
     <section id="result" aria-labelledby="result-title" className="rise flex flex-col gap-3">
       <h2 id="result-title" className="sr-only">결과</h2>
@@ -101,7 +104,10 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
             </button>
           ))}
         </div>
-        <ShareButton />
+        <div className="flex flex-wrap items-center gap-2">
+          <RememberQuick qs={rememberQs} label={rememberLabel} />
+          <ShareButton />
+        </div>
       </div>
 
       <div className="flex flex-col gap-3 bg-ink p-5 text-white sm:p-6">
@@ -133,7 +139,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
               );
             })}
           </ul>
-          <p className="text-[12px] text-white/60">겨울 = 영하 7도 인증({ROAD_LABEL[road]}) · 인증 × 80%(20% 남기는 가정) ÷ 하루 거리 · 실제로는 운전·난방에 따라 달라요</p>
+          <p className="text-[12px] text-white/60">겨울 = 영하 7도 인증({ROAD_LABEL[road]}) · 인증 × 80%(20% 남기는 가정) ÷ 하루 거리 · 실제로는 운전·난방에 따라 달라요<span className="block">충전 주기는 영하 7도 인증으로 계산하고, 아래 동네 기온 기록은 그런 추위가 얼마나 자주 오는지 알려 줘요.</span></p>
           {(() => {
             // 가장 짧게 가는 차·트림 기준(여러 대면 가장 불리한 차로 할 일을 정함)
             const rows = picks.map((p) => { const car = cars.find((c) => c.key === p.key)!; return { name: car.name, lo: chargeEvery(winterLows(car, p.trim, road), km).lo }; });
@@ -200,7 +206,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
               {dayName(last.date)} {win.short} 최저{" "}
               <strong className={`text-[22px] ${last.cold ? "text-[#b8dbf3]" : "text-white"}`}>{fmtC(last.min)}</strong>
               <span className="block text-[13px] text-white/75">
-                {last.cold ? "영하 7도 이하였어요. 그런 날엔 아래 충전 주기대로 생각하세요." : "영하 7도보다 따뜻했어요."}
+                {last.cold ? "영하 7도 이하였어요. 그런 날엔 위 충전 주기대로 생각하세요." : "영하 7도보다 따뜻했어요."}
               </span>
             </p>
             <ol className="flex max-w-md items-end justify-between gap-1" aria-label={`최근 ${recent.length}일 ${win.label} 최저 기온`}>
@@ -287,9 +293,9 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
               <span className="text-[13px]">
                 <strong className="text-white">{regionLabel(region)} 안 동네 관측소 {list.length}곳</strong>
                 {spread && spread[0] !== spread[1] && (
-                  <span className="text-white/70"> · {winterLabel(lastKey!)} {spread[0]}~{spread[1]}일로 차이 나요(기록이 온전한 곳끼리)</span>
+                  <span className="text-white/70"> · {winterLabel(lastKey!)} 출퇴근 시간 기준 {spread[0]}~{spread[1]}일로 차이 나요(기록이 온전한 곳끼리)</span>
                 )}
-                <span className="block text-[12px] text-white/60">사는 곳과 가까운 관측소를 고르면 그 기록으로 다시 세요</span>
+                <span className="block text-[12px] text-white/60">사는 곳과 가까운 관측소를 고르면 그 기록으로, 위에서 고른 시간대로 다시 세요</span>
               </span>
               <span aria-hidden className={`text-white/60 transition-transform ${listOpen ? "rotate-180" : ""}`}>▾</span>
             </button>
@@ -356,7 +362,7 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
 
       <Factors road={road} />
 
-      <RememberCard qs={encode(picks, cars, region, km, road, local?.code === region.code ? local.stn : null)} label={`${picks.map((p) => cars.find((c) => c.key === p.key)!.name).join(", ")} · ${regionLabel(region)}${mine ? ` ${dongOf(mine.addr)}` : ""} · 하루 ${km}km`} />
+      <RememberCard qs={rememberQs} label={rememberLabel} />
 
       <section aria-labelledby="share-title" className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink pt-5 pb-2">
         <div>
@@ -429,6 +435,22 @@ function RememberCard({ qs, label }: { qs: string; label: string }) {
         {isThis ? "기억 지우기" : "기억하기"}
       </button>
     </section>
+  );
+}
+
+/** 결과 맨 위, '결과 링크 복사' 옆의 짧은 기억하기(아래 RememberCard와 같은 저장) */
+function RememberQuick({ qs, label }: { qs: string; label: string }) {
+  const saved = useSyncExternalStore(subscribeSaved, getSaved, getSavedServer);
+  const isThis = !!saved && saved.qs === qs;
+  return (
+    <button
+      type="button"
+      aria-pressed={isThis}
+      onClick={() => setSaved(isThis ? null : { qs, label, at: new Date().toISOString().slice(0, 10) })}
+      className={`h-10 rounded-lg px-3 text-[13px] font-medium ${isThis ? "bg-ink text-white" : "bg-card text-brand"}`}
+    >
+      {isThis ? "기억했어요 ✓" : "조건 기억하기"}
+    </button>
   );
 }
 
