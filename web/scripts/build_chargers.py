@@ -44,7 +44,7 @@ def fetch(code, page):
          f"&pageNo={page}&numOfRows=9999&dataType=JSON&zcode={code[:2]}&zscode={code}")
     # GitHub 러너 → 공공데이터포털은 빈 응답(curl 52)이 잦아 간격을 늘려 5번까지
     for attempt in range(5):
-        r = subprocess.run(["curl", "-s", "-m", "60", u], capture_output=True, text=True).stdout
+        r = subprocess.run(["curl", "-s", "--connect-timeout", "10", "-m", "60", u], capture_output=True, text=True).stdout
         try:
             d = json.loads(r)
             return d.get("totalCount", 0), (d.get("items") or {}).get("item") or []
@@ -64,11 +64,19 @@ only = set(sys.argv[1:])
 KST = timezone(timedelta(hours=9))
 stamp = datetime.now(KST).strftime("%Y-%m-%d")
 summary = []
+T0 = time.time()
+MAX_SECONDS = int(os.environ.get("MAX_SECONDS", "0"))  # 0 = 제한 없음. 넘으면 받은 것까지만 저장하고 끝냄
 failed = []  # 못 받은 시군구는 지난번 파일을 그대로 둔다(일부만 받은 목록으로 덮어쓰지 않음)
 for reg in regions:
     code = reg["code"]
     if only and code not in only:
         continue
+    if MAX_SECONDS and time.time() - T0 > MAX_SECONDS:
+        print(f"시간 제한 {MAX_SECONDS}초: 여기까지 저장, 나머지는 지난 파일 유지")
+        break
+    # 처음부터 연달아 5곳이 안 되면 API에 닿지 않는 것으로 보고 바로 멈춤(45분 동안 재시도만 하지 않게)
+    if len(failed) >= 5 and not summary:
+        sys.exit(f"충전소 API에 닿지 않음: 처음 {len(failed)}곳 연달아 실패")
     try:
         total, items = fetch(code, 1)
         page = 1

@@ -50,14 +50,16 @@ jobs:
           KMA_APIHUB_KEY: ${{ secrets.KMA_APIHUB_KEY }}
         run: python3 web/scripts/update_aws_now.py
 
-      - name: 충전소 (월요일 또는 수동)
+      - name: 충전소 (월요일 또는 수동 · 18분 넘으면 받은 것까지 저장)
         if: ${{ !cancelled() }}
+        timeout-minutes: 22
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           FORCE: ${{ inputs.chargers }}
+          MAX_SECONDS: "1080"
         run: |
           if [ "$(TZ=Asia/Seoul date +%u)" = "1" ] || [ "$FORCE" = "true" ]; then
-            python3 web/scripts/build_chargers.py
+            python3 -u web/scripts/build_chargers.py
           else
             echo "오늘은 충전소 갱신 안 함"
           fi
