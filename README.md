@@ -228,7 +228,7 @@ flowchart TB
 | 표시 주행거리 | 한국에너지공단 자동차 표시연비 `apis.data.go.kr/B553530/CAREFF/CAREFF_LIST` | AI·제조사가 주로 쓰는 상온 값 |
 | 시간별 기온(시·군·구 대표) | 기상청 종관기상관측(ASOS) 시간자료 `apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList` | 관측소 93곳. 지난 세 겨울 + 올겨울(**매일 새벽 갱신**, 최근 7일은 매일 다시 받아 합침) |
 | 시간별 기온(동네 관측소) | 기상청 API허브 방재기상관측(AWS) `apihub.kma.go.kr/api/typ01/url/awsh.php`(시각별 전국 기온), `stn_inf.php`(관측소 목록·주소) | 관측소 약 700곳을 주소로 시·군·구에 배정. 올겨울은 **매일 갱신** |
-| 충전소 | 한국환경공단 전기자동차 충전소 정보 `apis.data.go.kr/B552584/EvCharger/getChargerInfo` | 운영 중이고 누구나 쓸 수 있는 곳만(아파트·'외부인 사용불가' 등 제외). **매주 월요일 갱신** |
+| 충전소 | 한국환경공단 전기자동차 충전소 정보 `apis.data.go.kr/B552584/EvCharger/getChargerInfo` | 운영 중이고 누구나 쓸 수 있는 곳만(아파트·'외부인 사용불가' 등 제외). **매일 받은 지 오래된 시·군·구부터 18분씩 갱신(5~6일에 전국 한 바퀴, 파일마다 받은 날짜)** |
 | 지도 | 카카오맵 JavaScript SDK | 충전소 표시(공개용 키, 도메인 제한) |
 | 참고 가격 | 행정안전부 시가표준액 2026 | 범위만 표시 |
 
@@ -243,7 +243,7 @@ flowchart TB
 | 올겨울 기온(ASOS) | `web/scripts/update_winter_now.py` | 관측소당 1번 |
 | GenRank 새 주 확인 → 인용·차 목록·소개 페이지 숫자 다시 만들기 | `web/scripts/update_genrank.py` → `build_quotes.py`, `build_winter_talk.py` | 새 주 없으면 7번, 있으면 약 31번. 원본 응답은 임시 폴더에만 두고 저장소에 올리지 않음 |
 | 동네 관측소 기온(AWS) | `web/scripts/update_aws_now.py` | 하루 24번 |
-| 충전소(월요일) | `web/scripts/build_chargers.py` | 시·군·구당 1번 |
+| 충전소(매일, 오래된 곳부터) | `web/scripts/build_chargers.py` | 시·군·구당 1번 |
 
 API 키는 GitHub Actions 비밀값(`GENRANK_API_KEY`, `DATA_GO_KR_KEY`, `KMA_APIHUB_KEY`)으로만 넘기고, 저장소와 화면에는 넣지 않습니다. 화면은 미리 만든 JSON만 읽으므로 브라우저에서 API 키를 쓰지 않습니다(공개용으로 도메인이 제한된 카카오맵 JavaScript 키만 예외).
 

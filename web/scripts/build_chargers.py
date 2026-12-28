@@ -63,6 +63,16 @@ def kw(x):
 only = set(sys.argv[1:])
 KST = timezone(timedelta(hours=9))
 stamp = datetime.now(KST).strftime("%Y-%m-%d")
+def last_date(code):
+    try:
+        return json.load(open(os.path.join(OUT, f"{code}.json"))).get("date") or ""
+    except (OSError, ValueError):
+        return ""
+
+
+# GitHub 러너에서는 시군구 하나에 20초 넘게 걸려(전국 230곳 ≈ 1시간 반) 한 번에 다 못 받는다.
+# 받은 지 가장 오래된 곳부터 받아서, 매일 조금씩 돌면 며칠에 한 바퀴 전국이 새로워지게 한다.
+regions.sort(key=lambda r: (last_date(r["code"]), r["code"]))
 summary = []
 T0 = time.time()
 MAX_SECONDS = int(os.environ.get("MAX_SECONDS", "0"))  # 0 = 제한 없음. 넘으면 받은 것까지만 저장하고 끝냄
