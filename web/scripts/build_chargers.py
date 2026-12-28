@@ -42,13 +42,14 @@ os.makedirs(OUT, exist_ok=True)
 def fetch(code, page):
     u = (f"https://apis.data.go.kr/B552584/EvCharger/getChargerInfo?serviceKey={KEY}"
          f"&pageNo={page}&numOfRows=9999&dataType=JSON&zcode={code[:2]}&zscode={code}")
-    for attempt in range(3):
+    # GitHub 러너 → 공공데이터포털은 빈 응답(curl 52)이 잦아 간격을 늘려 5번까지
+    for attempt in range(5):
         r = subprocess.run(["curl", "-s", "-m", "60", u], capture_output=True, text=True).stdout
         try:
             d = json.loads(r)
             return d.get("totalCount", 0), (d.get("items") or {}).get("item") or []
         except ValueError:
-            time.sleep(2 + attempt * 3)
+            time.sleep(3 + attempt * 5)
     raise RuntimeError(f"{code} p{page}: {r[:120]!r}")
 
 
@@ -63,18 +64,25 @@ only = set(sys.argv[1:])
 KST = timezone(timedelta(hours=9))
 stamp = datetime.now(KST).strftime("%Y-%m-%d")
 summary = []
+failed = []  # 못 받은 시군구는 지난번 파일을 그대로 둔다(일부만 받은 목록으로 덮어쓰지 않음)
 for reg in regions:
     code = reg["code"]
     if only and code not in only:
         continue
-    total, items = fetch(code, 1)
-    page = 1
-    while len(items) < total:
-        page += 1
-        _, more = fetch(code, page)
-        if not more:
-            break
-        items += more
+    try:
+        total, items = fetch(code, 1)
+        page = 1
+        while len(items) < total:
+            page += 1
+            _, more = fetch(code, page)
+            if not more:
+                raise RuntimeError(f"{code} p{page}: 빈 페이지({len(items)}/{total})")
+            items += more
+    except RuntimeError as e:
+        print("건너뜀(지난 파일 유지):", e)
+        failed.append(code)
+        time.sleep(5)
+        continue
     st = {}
     for i in items:
         if i.get("delYn") != "N" or i.get("limitYn") != "N" or restricted(i):
@@ -107,3 +115,7 @@ print("시군구", len(summary), "| 충전기(원본)", sum(x[1] for x in summar
 for row in sorted(summary, key=lambda x: x[2])[:3] + sorted(summary, key=lambda x: -x[2])[:3]:
     print(row)
 print("공용 충전소 0곳:", [x[0] for x in summary if x[2] == 0])
+print("못 받은 시군구:", len(failed), failed)
+# 대부분 못 받았으면 API 장애로 보고 실패로 알림(받은 것은 이미 저장됨, 나머지는 지난 파일 유지)
+if failed and len(failed) > max(10, (len(summary) + len(failed)) // 5):
+    sys.exit(f"충전소 API 응답 없음: {len(failed)}곳 실패")
