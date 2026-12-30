@@ -6,6 +6,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { ASKS, QUOTE_WEEKS_RANGE, findAsk } from "@/lib/asks";
 import { CATALOG } from "@/lib/cars";
 import { shortWeek } from "@/lib/format";
+import { GENRANK_PAGES } from "@/lib/quotes";
 
 export const instant = false;
 
@@ -20,7 +21,7 @@ function rowsOf(slug: string) {
   const a = findAsk(slug)!;
   const rows: AskRow[] = a.cars.flatMap((c) => {
     const car = CATALOG.cars.find((x) => x.key === c.key);
-    return car && car.trims.length ? [{ key: c.key, name: car.name, lows: car.trims.map((t) => t.lowKm), answers: c.answers, ais: c.ais, saidKm: c.saidKm }] : [];
+    return car && car.trims.length ? [{ key: c.key, name: car.name, lows: car.trims.map((t) => t.lowKm), answers: c.answers, ais: c.ais, saidKm: c.saidKm, gUrl: GENRANK_PAGES[c.key]?.url }] : [];
   });
   const best = rows.map((r) => Math.max(...r.lows));
   return { a, rows, over400: best.filter((x) => x >= 400).length, under300: best.filter((x) => x < 300).length, max: Math.max(...best), min: Math.min(...best) };

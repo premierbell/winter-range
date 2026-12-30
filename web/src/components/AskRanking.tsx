@@ -11,6 +11,7 @@ export type AskRow = {
   answers: number;
   ais: string[];
   saidKm: number | null;
+  gUrl?: string; // GenRank.com의 이 차 이름 페이지(/ko-kr/e/…)
 };
 
 const KMS = [20, 40, 60, 80];
@@ -68,7 +69,12 @@ export default function AskRanking({ rows, totalAnswers }: { rows: AskRow[]; tot
                   {r.saidKm && <> · AI가 말한 {r.saidKm}km = 상온 표시 주행거리</>}
                 </p>
                 <p className="text-[12px] text-faint">
-                  AI 답변 {r.answers}개에서 말함 · {r.ais.slice(0, 2).join(", ")}{r.ais.length > 2 ? ` 외 ${r.ais.length - 2}곳` : ""}
+                  {r.gUrl ? (
+                    <a href={r.gUrl} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center underline underline-offset-2" title="GenRank.com에서 이 차가 나온 AI 답변 보기">
+                      AI 답변 {r.answers}개에서 말함 ↗
+                    </a>
+                  ) : <>AI 답변 {r.answers}개에서 말함</>}
+                  {" "}· {r.ais.slice(0, 2).join(", ")}{r.ais.length > 2 ? ` 외 ${r.ais.length - 2}곳` : ""}
                 </p>
               </div>
               <label className="-mr-2 -mt-2 flex size-10 shrink-0 cursor-pointer items-center justify-center">

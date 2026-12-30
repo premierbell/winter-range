@@ -39,20 +39,33 @@ https://winter-range.vercel.app
 
 위 표의 내용을 코드·측정값으로 바로 볼 수 있게 모았습니다. 줄 번호는 이 커밋 기준입니다.
 
-### 휴대폰 폭 측정(헤드리스 Chrome, 2026-12-27, 프로덕션 빌드)
+### 휴대폰 폭 측정(헤드리스 Chrome, 2026-12-30, 프로덕션 빌드)
 
 화면 6개를 폭 320·360·390·412·768·1280px로 열어 잰 값입니다. 전체 36칸 표는 [`docs/phone.md`](docs/phone.md), 측정 스크립트는 [`phone_check.mjs`](web/scripts/phone_check.mjs)입니다(의존성 없이 Chrome DevTools Protocol로 `Emulation.setDeviceMetricsOverride` → 문서 폭·요소 위치·누르는 곳 높이 측정 → 390px 화면 저장).
 
 | 화면 | 6폭 모두 가로 넘침 | 잘린 요소 | 가장 작은 글자 | 가장 낮은 누르는 곳 | 40px 미만 누르는 곳 | 390px 페이지 길이 |
 |---|---|---|---|---|---|---|
 | 첫 화면 `/` | 0px | 0 | 11px | 40px | 0 | 3912px |
-| 결과(예시 링크) | 0px | 0 | 11px | 40px | 0 | 8759px |
+| 결과(예시 링크) | 0px | 0 | 11px | 40px | 0 | 8741px |
 | 차종 `/car/hyundai-ioniq6` | 0px | 0 | 11px | 40px | 0 | 2499px |
 | 지역 `/region/51150` | 0px | 0 | 11px | 40px | 0 | 2119px |
-| 질문 `/ask/long-distance` | 0px | 0 | 12px | 40px | 0 | 4222px |
+| 질문 `/ask/long-distance` | 0px | 0 | 12px | 40px | 0 | 4746px |
 | 소개 `/about` | 0px | 0 | 12px | 40px | 0 | 3561px |
 
 처음 쟀을 때는 40px 미만 누르는 곳이 화면마다 2~47곳(차 이름 칩 19px, 체크박스 20px 등)이었고, 모두 40px 이상으로 키운 뒤 다시 잰 값입니다. 글줄 속 출처 밑줄 링크는 WCAG 2.5.8 inline 예외라 뺐습니다.
+
+390px 첫 화면(높이 844px)에서 각 요소가 놓이는 위치입니다(위에서부터, 같은 헤드리스 Chrome으로 `getBoundingClientRect` 측정). 첫 화면 한 장 안에 질문 → 예시 조건 → 큰 답("7~9일에 한 번")이 들어갑니다.
+
+| 위치 | 요소 | 글꼴·색 |
+|---|---|---|
+| 97px | 제목 "우리 동네 겨울엔 며칠에 한 번 충전할까?" | Noto Sans KR 26px 700, 남색 #18232e |
+| 237px | 예시 조건 3칸(차 · 동네 · 하루 거리), 위아래 2px 줄 | 15px 700 |
+| 340px | 큰 답 "7~9일에 한 번" | 44px 900, 겨울 파랑 #1f5f8a |
+| 635px | 지난겨울 90일 달력 두 개(주문진 20칸 vs 강릉 시내 7칸) | 영하 7도 이하인 날만 #1f5f8a로 칠함 |
+| 901px | '내 차·동네로 계산하기' 버튼(높이 48px) | 남색 바탕 흰 글자 |
+| 1110px | 계산기 "어떤 차가 궁금해요?" | 20px 700 |
+
+바탕은 옅은 회청색 #f2f5f7, 본문 16px, 보조 글자 #4a5867. 색은 남색과 겨울 파랑 둘만 쓰고, 파랑은 '영하 7도'에 관한 숫자와 칸에만 칠합니다.
 
 반응형은 휴대폰 폭을 기본으로 짜고 넓은 화면에서만 바꿉니다.
 
@@ -81,6 +94,50 @@ https://winter-range.vercel.app
 | 차 검색 0건 | "최근 4주 AI 답변에 나온 차 중에 '○○'가 없어요." | [`CarPicker.tsx:144`](web/src/components/CarPicker.tsx#L144) |
 | 데이터 갱신 실패 | 테스트가 배포를 막아 마지막 정상 데이터가 그대로 보임 | [`update-data.yml`](.github/workflows/update-data.yml) |
 
+처리 코드 일부를 그대로 옮깁니다(전체는 링크한 줄).
+
+```ts
+// web/src/lib/weather.ts:31-42 — 응답 오류와 연결 끊김을 다른 문구로, 실패는 기억하지 않아 '다시 불러오기'가 새로 받음
+fetch(`${base(src)}/${stn}.json`)
+  .then(
+    (r) => {
+      if (!r.ok) throw new Error("기온 자료를 못 불러왔어요.");
+      return r.json() as Promise<StationWeather>;
+    },
+    () => { throw new Error("인터넷 연결이 끊겨 기온 자료를 못 불러왔어요."); },
+  )
+  .catch((e: Error) => {
+    cache.delete(k);
+    throw e;
+  })
+```
+
+```tsx
+// web/src/components/Results.tsx:67-71, 186-195 — 8초 넘게 안 오면 '느려요' + 다시 불러오기
+useEffect(() => {
+  if (!waiting) return;
+  const t = setTimeout(() => setSlowKey(`${key}#${tries}`), 8000);
+  return () => clearTimeout(t);
+}, [waiting, key, tries]);
+// …
+{waiting && (
+  <div role="status">
+    <p>{slow ? "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." : "기상청 관측 기록을 불러오는 중…"}</p>
+    {slow && <button onClick={() => { setGot(null); setTries((t) => t + 1); }}>다시 불러오기</button>}
+  </div>
+)}
+```
+
+```tsx
+// web/src/components/ChargerMap.tsx:145-152, 170-175 — 충전소 실패와 0곳(className 등은 줄임)
+{failed === code && (
+  <div role="alert"><p>충전소 정보를 불러오지 못했어요.</p><button onClick={…}>다시 불러오기</button></div>
+)}
+{data && shown.length === 0 && (
+  <p role="status">{place}에는 이 조건에 맞는 공용 충전소가 없어요. 위에서 '공용'을 눌러 보세요.</p>
+)}
+```
+
 ### 페이지마다 다른 제목·설명·공유 그림
 
 배포된 페이지의 첫 HTML에서 그대로 읽은 값입니다(2026-12-28). 각 페이지의 `generateMetadata`([`car/[key]/page.tsx:24`](web/src/app/car/%5Bkey%5D/page.tsx#L24), [`region/[code]/page.tsx:22`](web/src/app/region/%5Bcode%5D/page.tsx#L22), [`ask/[slug]/page.tsx:29`](web/src/app/ask/%5Bslug%5D/page.tsx#L29))와 폴더마다 있는 `opengraph-image.tsx`가 만듭니다.
@@ -101,7 +158,7 @@ https://winter-range.vercel.app
 
 - 첫 화면: 예시 답의 AI 인용 → 그 답변의 GenRank 질문 페이지, 예시 차 → GenRank 차 페이지, 'AI 답변에서 찾은 것' 인용 2개 → 원문, 장거리 막대 → 그 질문, 질문 6개마다 → 그 질문의 AI 답변
 - 결과·차종 페이지: 차 카드마다 AI 인용 옆에 AI 이름·질문·측정 주 + 원문 링크, 차 이름 옆 GenRank 차 페이지 링크([`CarCard.tsx`](web/src/components/CarCard.tsx))
-- 질문 페이지: 맨 위 그 질문의 GenRank 페이지
+- 질문 페이지: 맨 위 그 질문의 GenRank 페이지, 차 목록 줄마다 그 차의 GenRank 페이지([`AskRanking.tsx`](web/src/components/AskRanking.tsx))
 
 ## 왜 만들었나
 
