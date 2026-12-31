@@ -63,3 +63,10 @@ test("기억한 뒤 새로 쌓인 추운 날: seen 다음 날부터 through까�
   assert.equal(coldSince(now, "2026-12-05", DEFAULT_HOURS), null); // 새 기록 없음
   assert.equal(coldSince(now, "2026-11-20", DEFAULT_HOURS)!.span, 5); // 겨울 시작 전에 기억했으면 처음부터
 });
+
+test("AI가 말한 차 목록: 차마다 영하 7도 인증이 가장 긴 트림을 씀", async () => {
+  const { bestTrim } = await import("../src/lib/charge.ts");
+  const c = { key: "t", trims: [{ name: "A", lowKm: 300, lowCityKm: 360, lowHwyKm: 250, roomKm: 420 }, { name: "B", lowKm: 340, lowCityKm: 350, lowHwyKm: 300, roomKm: 450 }] } as never;
+  assert.deepEqual(bestTrim(c, "mix"), { name: "B", low: 340, room: 450 });
+  assert.deepEqual(bestTrim(c, "city"), { name: "A", low: 360, room: 420 }); // 도심은 A가 더 김
+});

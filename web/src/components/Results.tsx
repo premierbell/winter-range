@@ -3,7 +3,8 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
-import type { GenPage, Quote } from "@/lib/quotes";
+import type { AskLite, GenPage, Quote } from "@/lib/quotes";
+import AskInResult from "./AskInResult";
 import CarCard from "./CarCard";
 import { ROAD_LABEL, chargeEvery, chargePlan, dayRange, winterLows } from "@/lib/charge";
 import { kmRange } from "@/lib/format";
@@ -26,11 +27,11 @@ const WINDOWS: { id: string; label: string; short: string; hours: number[] }[] =
 
 type Props = {
   cars: Car[]; picks: Pick[]; region: Region; km: number; road: Road; onRoad: (r: Road) => void;
-  quotes: Record<string, Quote[]>; pages: Record<string, GenPage>;
+  quotes: Record<string, Quote[]>; pages: Record<string, GenPage>; asks: AskLite[]; askWeeks: readonly [string, string];
   local: { code: string; stn: number; pt?: { lat: number; lng: number; label: string } } | null; onLocal: (v: { code: string; stn: number } | null) => void;
 };
 
-export default function Results({ cars, picks, region, km, road, onRoad, quotes, pages, local, onLocal }: Props) {
+export default function Results({ cars, picks, region, km, road, onRoad, quotes, pages, asks, askWeeks, local, onLocal }: Props) {
   const [useAlt, setUseAlt] = useState(false);
   const [win, setWin] = useState(WINDOWS[0]);
   // 동네 관측소(AWS): 시군구 안 목록과 고른 관측소. 지역이 바뀌면 code가 달라져 자동으로 무시됨
@@ -350,6 +351,12 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
           </div>
         )}
       </div>
+
+      <AskInResult
+        asks={asks} askWeeks={askWeeks} cars={cars} pages={pages} picks={picks}
+        region={region} km={km} road={road} stn={local?.code === region.code ? local.stn : null}
+        cold={counts?.length ? { days: counts.at(-1)!.days, winter: "지난겨울", place: local?.pt?.label ?? (mine ? dongOf(mine.addr) : regionLabel(region)), when: win.short } : null}
+      />
 
       <div className={`grid gap-3 ${picks.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {picks.map((p) => (

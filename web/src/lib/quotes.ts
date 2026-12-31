@@ -8,6 +8,8 @@ export type Quote = {
 type RawQ = Quote & { entity: string; notes: string[] };
 /** GenRank 이름 페이지(/ko-kr/e/slug) — 이 차를 가장 많이 가리킨 이름 */
 export type GenPage = { slug: string; name: string; url: string };
+/** 결과 화면에 보내는 질문 목록(GenRank 답변에서 모음): 질문마다 AI가 말한 차와 그 차를 말한 답변 수 */
+export type AskLite = { slug: string; question: string; qUrl: string; ais: number; answers: number; cars: { key: string; answers: number }[] };
 const data = raw as unknown as { weeks: string[]; quotes: Record<string, RawQ[]>; pages: Record<string, GenPage> };
 
 const PER_CAR = 8;

@@ -25,3 +25,10 @@ export function chargePlan(lo: number): Plan {
   if (lo <= 6) return { tier: "twice", title: "주 2회쯤 충전한다고 보면 돼요", todo: "집·회사 완속충전이 있으면 편하고, 없다면 가까운 급속충전소를 확인해 두세요" };
   return { tier: "weekly", title: "주 1회 충전 계획을 세워 볼 수 있어요", todo: "집 충전기가 없다면 자주 갈 동네 급속충전소를 미리 확인해 보세요" };
 }
+
+/** AI가 말한 차 목록에서 차마다 쓸 값: 영하 7도 인증(길 종류별)이 가장 긴 트림 */
+export function bestTrim(car: Car, road: Road) {
+  const lowOf = (t: Car["trims"][number]) => (road === "city" ? t.lowCityKm : road === "hwy" ? t.lowHwyKm : t.lowKm);
+  const t = car.trims.reduce((a, b) => (lowOf(b) > lowOf(a) ? b : a));
+  return { name: t.name, low: lowOf(t), room: t.roomKm };
+}

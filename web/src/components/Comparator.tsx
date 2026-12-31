@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
-import type { GenPage, Quote } from "@/lib/quotes";
+import type { AskLite, GenPage, Quote } from "@/lib/quotes";
 import KmQuestion, { type Road } from "./KmQuestion";
 import RegionQuestion from "./RegionQuestion";
 import Results from "./Results";
@@ -15,14 +15,14 @@ import { loadArea } from "@/lib/weather";
 
 export type Pick = { key: string; trim: string | null }; // trim null = 전체 트림(범위)
 
-type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regions: Region[]; quotes: Record<string, Quote[]>; pages: Record<string, GenPage>;
+type Props = { cars: Car[]; groups: readonly string[]; latestWeek: string; regions: Region[]; quotes: Record<string, Quote[]>; pages: Record<string, GenPage>; asks: AskLite[]; askWeeks: readonly [string, string];
   /** 차종 페이지·지역 페이지에서 미리 채워 두는 값 */
   initialCar?: string; initialRegion?: Region;
   /** 공유 링크(?cars=…)에서 읽은 값 */
   initialPicks?: Pick[]; initialKm?: number | null; draftKm?: number | null; initialRoad?: Road; initialStn?: number | null;
 };
 
-export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages, initialCar, initialRegion, initialPicks, initialKm, draftKm, initialRoad, initialStn }: Props) {
+export default function Comparator({ cars, groups, latestWeek, regions, quotes, pages, asks, askWeeks, initialCar, initialRegion, initialPicks, initialKm, draftKm, initialRoad, initialStn }: Props) {
   const [slots, setSlots] = useState<(Pick | null)[]>(() => {
     const first: Pick[] = initialPicks?.length ? initialPicks : initialCar ? [{ key: initialCar, trim: null }] : [];
     return [0, 1, 2].map((i) => first[i] ?? null);
@@ -131,7 +131,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
           바꾸기
         </button>
       </section>
-      <Results cars={cars} picks={chosen} region={region!} km={km!} road={road} onRoad={setRoad} quotes={quotes} pages={pages} local={local} onLocal={setLocal} />
+      <Results cars={cars} picks={chosen} region={region!} km={km!} road={road} onRoad={setRoad} quotes={quotes} pages={pages} asks={asks} askWeeks={askWeeks} local={local} onLocal={setLocal} />
       </>
     );
 
@@ -273,7 +273,7 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
       </section>
     )}
 
-    {ready && region && km !== null && <Results cars={cars} picks={chosen} region={region} km={km} road={road} onRoad={setRoad} quotes={quotes} pages={pages} local={local} onLocal={setLocal} />}
+    {ready && region && km !== null && <Results cars={cars} picks={chosen} region={region} km={km} road={road} onRoad={setRoad} quotes={quotes} pages={pages} asks={asks} askWeeks={askWeeks} local={local} onLocal={setLocal} />}
     </>
   );
 }

@@ -1,6 +1,6 @@
 # 휴대폰 폭 점검
 
-`web/scripts/phone_check.mjs`가 화면 6개를 폭 6가지로 헤드리스 Chrome에서 열어 잰 값입니다(2026-12-30, 프로덕션 빌드). 700px 미만은 휴대폰으로 흉내 냅니다(터치·2배 화면). 실제 기기에서 잰 값은 아니고, 실제 기기 화면은 README의 갤럭시 사진입니다.
+`web/scripts/phone_check.mjs`가 화면 6개를 폭 6가지로 헤드리스 Chrome에서 열어 잰 값입니다(2026-12-31, 프로덕션 빌드). 700px 미만은 휴대폰으로 흉내 냅니다(터치·2배 화면). 실제 기기에서 잰 값은 아니고, 실제 기기 화면은 README의 갤럭시 사진입니다.
 
 - 가로 넘침: 문서 폭 − 화면 폭(0이면 옆으로 밀리지 않음)
 - 잘린 요소: 오른쪽 끝이 화면 밖인 요소(가로 스크롤 칩 줄과 지도는 뺌)
@@ -8,18 +8,18 @@
 
 | 화면 | 폭 | 가로 넘침 | 잘린 요소 | 가장 작은 글자 | 가장 낮은 누르는 곳 | 40px 미만 누르는 곳 | 페이지 길이 |
 |---|---|---|---|---|---|---|---|
-| 첫 화면 `/` | 320 | 0px | 0 | 11px | 40px | 0 | 4422px |
-| 첫 화면 `/` | 360 | 0px | 0 | 11px | 40px | 0 | 4128px |
-| 첫 화면 `/` | 390 | 0px | 0 | 11px | 40px | 0 | 3912px |
-| 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 3777px |
-| 첫 화면 `/` | 768 | 0px | 0 | 11px | 40px | 0 | 3204px |
-| 첫 화면 `/` | 1280 | 0px | 0 | 11px | 40px | 0 | 3204px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 9757px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 9092px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 8741px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 8582px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 6923px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 6923px |
+| 첫 화면 `/` | 320 | 0px | 0 | 11px | 40px | 0 | 4649px |
+| 첫 화면 `/` | 360 | 0px | 0 | 11px | 40px | 0 | 4335px |
+| 첫 화면 `/` | 390 | 0px | 0 | 11px | 40px | 0 | 4119px |
+| 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 3960px |
+| 첫 화면 `/` | 768 | 0px | 0 | 11px | 40px | 0 | 3343px |
+| 첫 화면 `/` | 1280 | 0px | 0 | 11px | 40px | 0 | 3343px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 11332px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 10412px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 10041px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 9858px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 8080px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 8080px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 320 | 0px | 0 | 11px | 40px | 0 | 2855px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 360 | 0px | 0 | 11px | 40px | 0 | 2578px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 390 | 0px | 0 | 11px | 40px | 0 | 2499px |

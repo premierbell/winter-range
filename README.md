@@ -21,7 +21,7 @@ https://winter-range.vercel.app
 | 독창성 | 첫 화면: 기본값(아이오닉 6 · 강릉 주문진읍 · 하루 40km)이 들어간 답 "7~9일에 한 번"과 지난겨울 90일 달력(주문진 20칸 vs 강릉 시내 7칸) | [`HomeHero.tsx`](web/src/components/HomeHero.tsx)의 `Calendar`, `calOf` |
 | 데이터의 새 쓰임 | 첫 화면 아래 'AI 답변에서 찾은 것': 숫자 426개 중 겨울 숫자 2개(점 426개), AI 원문 + 공식값 대조, 장거리 질문 23대 중 12대는 영하 7도 400km 미만(막대) | [`HomeFindings.tsx`](web/src/components/HomeFindings.tsx), [`build_winter_talk.py`](web/scripts/build_winter_talk.py), [`build_quotes.py`](web/scripts/build_quotes.py) |
 | 사용자와 문제 | 첫 화면 첫 줄과 기본값 답, '내 차·동네로 계산하기'로 바로 아래 계산기 · 결과 맨 위·아래 '조건 기억하기' → 다음에 첫 화면 맨 위에 **기억한 뒤 새로 쌓인 추운 날**(예: "기억한 뒤 12/16~12/26(11일) 출퇴근 시간에 영하 7도 이하였던 날 1일") · 기온은 매일 새벽 갱신 | [`saved.ts`](web/src/lib/saved.ts), [`SavedResult.tsx`](web/src/components/SavedResult.tsx), [`weather.ts`](web/src/lib/weather.ts)의 `coldSince`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), `Results.tsx`의 `RememberCard` |
-| 핵심 기능 | 결과: 차마다 AI가 말한 거리 → 영하 7도 인증 → 며칠에 한 번 → **그래서 할 일** → 근처 충전소 지도·보조금 · 결과 링크 보내기 | [`charge.ts`](web/src/lib/charge.ts)의 `chargeEvery`, `chargePlan`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), [`Results.tsx`](web/src/components/Results.tsx), [`ChargerMap.tsx`](web/src/components/ChargerMap.tsx) |
+| 핵심 기능 | 결과: 차마다 AI가 말한 거리 → 영하 7도 인증 → 며칠에 한 번 → **그래서 할 일** → **AI가 추천한 차라면**(GenRank 질문 6개 중 하나를 고르면 그 질문에 AI가 말한 차 전부를 내 하루 거리로 다시 세어 '주 1회 충전으로 되는 차 N대', 차마다 GenRank 차 페이지 링크와 '비교에 넣기') → 근처 충전소 지도·보조금 · 결과 링크 보내기. 첫 화면에도 같은 계산(장거리 23대 중 17대) | [`AskInResult.tsx`](web/src/components/AskInResult.tsx), [`asks.ts`](web/src/lib/asks.ts)(GenRank 답변 → 질문별 차 목록), [`charge.ts`](web/src/lib/charge.ts)의 `chargeEvery`, `chargePlan`, `bestTrim`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), [`Results.tsx`](web/src/components/Results.tsx), [`ChargerMap.tsx`](web/src/components/ChargerMap.tsx) |
 | 디자인과 만듦새 | 카드·그림자·그라데이션·이모지 없이 2px 가로줄로 나눔. 색은 남색(#18232e)과 '영하 7도 이하'만 칠하는 겨울 파랑(#1f5f8a) · 큰 답은 Noto Sans KR 900 · 휴대폰 6폭 점검표 [`docs/phone.md`](docs/phone.md) | [`globals.css`](web/src/app/globals.css), [`phone_check.mjs`](web/scripts/phone_check.mjs) |
 | 검색 노출 | 차종 49개 `/car/{차}`, 지역 `/region/{코드}`, 질문 6개 `/ask/{질문}`, 모두 정적 HTML · 페이지마다 제목·설명·공유 그림 | 각 `page.tsx`의 `generateMetadata`, `opengraph-image.tsx`, [`sitemap.ts`](web/src/app/sitemap.ts) |
 | GenRank.com 연결 | AI 인용마다 AI 이름·질문·측정 주·GenRank 질문 페이지 링크, 차마다 GenRank 차 페이지 링크, 첫 화면 질문 6개마다 GenRank 답변 링크 | [`update_genrank.py`](web/scripts/update_genrank.py), [`CarCard.tsx`](web/src/components/CarCard.tsx) |
@@ -39,14 +39,14 @@ https://winter-range.vercel.app
 
 위 표의 내용을 코드·측정값으로 바로 볼 수 있게 모았습니다. 줄 번호는 이 커밋 기준입니다.
 
-### 휴대폰 폭 측정(헤드리스 Chrome, 2026-12-30, 프로덕션 빌드)
+### 휴대폰 폭 측정(헤드리스 Chrome, 2026-12-31, 프로덕션 빌드)
 
 화면 6개를 폭 320·360·390·412·768·1280px로 열어 잰 값입니다. 전체 36칸 표는 [`docs/phone.md`](docs/phone.md), 측정 스크립트는 [`phone_check.mjs`](web/scripts/phone_check.mjs)입니다(의존성 없이 Chrome DevTools Protocol로 `Emulation.setDeviceMetricsOverride` → 문서 폭·요소 위치·누르는 곳 높이 측정 → 390px 화면 저장).
 
 | 화면 | 6폭 모두 가로 넘침 | 잘린 요소 | 가장 작은 글자 | 가장 낮은 누르는 곳 | 40px 미만 누르는 곳 | 390px 페이지 길이 |
 |---|---|---|---|---|---|---|
-| 첫 화면 `/` | 0px | 0 | 11px | 40px | 0 | 3912px |
-| 결과(예시 링크) | 0px | 0 | 11px | 40px | 0 | 8741px |
+| 첫 화면 `/` | 0px | 0 | 11px | 40px | 0 | 4119px |
+| 결과(예시 링크) | 0px | 0 | 11px | 40px | 0 | 10041px |
 | 차종 `/car/hyundai-ioniq6` | 0px | 0 | 11px | 40px | 0 | 2499px |
 | 지역 `/region/51150` | 0px | 0 | 11px | 40px | 0 | 2119px |
 | 질문 `/ask/long-distance` | 0px | 0 | 12px | 40px | 0 | 4746px |
@@ -54,16 +54,17 @@ https://winter-range.vercel.app
 
 처음 쟀을 때는 40px 미만 누르는 곳이 화면마다 2~47곳(차 이름 칩 19px, 체크박스 20px 등)이었고, 모두 40px 이상으로 키운 뒤 다시 잰 값입니다. 글줄 속 출처 밑줄 링크는 WCAG 2.5.8 inline 예외라 뺐습니다.
 
-390px 첫 화면(높이 844px)에서 각 요소가 놓이는 위치입니다(위에서부터, 같은 헤드리스 Chrome으로 `getBoundingClientRect` 측정). 첫 화면 한 장 안에 질문 → 예시 조건 → 큰 답("7~9일에 한 번")이 들어갑니다.
+390px 첫 화면(높이 844px)에서 각 요소가 놓이는 위치입니다(위에서부터, 같은 헤드리스 Chrome으로 `getBoundingClientRect` 측정). 첫 화면 한 장 안에 질문 → 예시 조건 → 큰 답("7~9일에 한 번") → AI가 추천한 차들로 다시 센 결과가 들어갑니다.
 
 | 위치 | 요소 | 글꼴·색 |
 |---|---|---|
 | 97px | 제목 "우리 동네 겨울엔 며칠에 한 번 충전할까?" | Noto Sans KR 26px 700, 남색 #18232e |
 | 237px | 예시 조건 3칸(차 · 동네 · 하루 거리), 위아래 2px 줄 | 15px 700 |
 | 340px | 큰 답 "7~9일에 한 번" | 44px 900, 겨울 파랑 #1f5f8a |
-| 635px | 지난겨울 90일 달력 두 개(주문진 20칸 vs 강릉 시내 7칸) | 영하 7도 이하인 날만 #1f5f8a로 칠함 |
-| 901px | '내 차·동네로 계산하기' 버튼(높이 48px) | 남색 바탕 흰 글자 |
-| 1110px | 계산기 "어떤 차가 궁금해요?" | 20px 700 |
+| 555px | "AI가 추천한 차들로 다시 세면": 장거리 질문에 AI 6곳이 말한 23대 중 주 1회 충전으로 되는 차 17대 | 15px, 숫자만 #1f5f8a |
+| 842px | 지난겨울 90일 달력 두 개(주문진 20칸 vs 강릉 시내 7칸) | 영하 7도 이하인 날만 #1f5f8a로 칠함 |
+| 1108px | '내 차·동네로 계산하기' 버튼(높이 48px) | 남색 바탕 흰 글자 |
+| 1317px | 계산기 "어떤 차가 궁금해요?" | 20px 700 |
 
 바탕은 옅은 회청색 #f2f5f7, 본문 16px, 보조 글자 #4a5867. 색은 남색과 겨울 파랑 둘만 쓰고, 파랑은 '영하 7도'에 관한 숫자와 칸에만 칠합니다.
 
@@ -83,9 +84,9 @@ https://winter-range.vercel.app
 
 | 상황 | 화면에 나오는 말 | 코드 |
 |---|---|---|
-| 기온 기록을 받는 중 | "기상청 관측 기록을 불러오는 중…" (`role="status"`) | [`Results.tsx:186-187`](web/src/components/Results.tsx#L186-L187) |
-| 8초 넘게 안 옴 | "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." + **다시 불러오기** 버튼 | [`Results.tsx:69`](web/src/components/Results.tsx#L69)(`setTimeout(…, 8000)`), [`:186-192`](web/src/components/Results.tsx#L186-L192) |
-| 기온 파일 응답 오류 | "기온 자료를 못 불러왔어요." + 다시 불러오기 (`role="alert"`) | [`weather.ts:34`](web/src/lib/weather.ts#L34), [`Results.tsx:196`](web/src/components/Results.tsx#L196) |
+| 기온 기록을 받는 중 | "기상청 관측 기록을 불러오는 중…" (`role="status"`) | [`Results.tsx:187-188`](web/src/components/Results.tsx#L187-L188) |
+| 8초 넘게 안 옴 | "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." + **다시 불러오기** 버튼 | [`Results.tsx:70`](web/src/components/Results.tsx#L70)(`setTimeout(…, 8000)`), [`:187-193`](web/src/components/Results.tsx#L187-L193) |
+| 기온 파일 응답 오류 | "기온 자료를 못 불러왔어요." + 다시 불러오기 (`role="alert"`) | [`weather.ts:34`](web/src/lib/weather.ts#L34), [`Results.tsx:197`](web/src/components/Results.tsx#L197) |
 | 인터넷 끊김 | "인터넷 연결이 끊겨 기온 자료를 못 불러왔어요." | [`weather.ts:37`](web/src/lib/weather.ts#L37) |
 | 충전소 받는 중 / 실패 | "충전소 목록을 불러오는 중…" / "충전소 정보를 불러오지 못했어요." + 다시 불러오기 | [`ChargerMap.tsx:146-147, 169`](web/src/components/ChargerMap.tsx#L146-L169) |
 | 충전소 0곳 | "○○에는 이 조건에 맞는 공용 충전소가 없어요." + '공용'을 눌러 보라는 안내 | [`ChargerMap.tsx:171-172`](web/src/components/ChargerMap.tsx#L171-L172) |
@@ -113,7 +114,7 @@ fetch(`${base(src)}/${stn}.json`)
 ```
 
 ```tsx
-// web/src/components/Results.tsx:67-71, 186-195 — 8초 넘게 안 오면 '느려요' + 다시 불러오기
+// web/src/components/Results.tsx:68-72, 187-196 — 8초 넘게 안 오면 '느려요' + 다시 불러오기
 useEffect(() => {
   if (!waiting) return;
   const t = setTimeout(() => setSlowKey(`${key}#${tries}`), 8000);

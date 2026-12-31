@@ -4,7 +4,8 @@ import zumunjin from "../../public/weather/aws/523.json";
 import gangneung from "../../public/weather/aws/105.json";
 import { CATALOG } from "@/lib/cars";
 import { GENRANK_PAGES, QUOTES } from "@/lib/quotes";
-import { chargeEvery, chargePlan, dayRange, winterLows } from "@/lib/charge";
+import { RESERVE, bestTrim, chargeEvery, chargePlan, dayRange, winterLows } from "@/lib/charge";
+import { QUOTE_WEEKS_RANGE, findAsk } from "@/lib/asks";
 import { DEFAULT_HOURS, hoursMask, type StationWeather } from "@/lib/weather";
 import { shortWeek } from "@/lib/format";
 import { KMA_AWS } from "@/lib/source";
@@ -65,6 +66,14 @@ export default function HomeHero() {
   const city = calOf(gangneung as unknown as StationWeather, "강릉 시내");
   const href = `/?cars=${EX.car}&region=${EX.region}&km=${EX.km}&stn=${EX.stn}#result`;
   const saidKm = said ? (said.kms.includes(562) ? 562 : Math.max(...said.kms)) : null;
+  // 같은 계산을 AI가 '장거리' 질문에 말한 차 전부에(GenRank 답변 → 차 목록)
+  const ask = findAsk("long-distance");
+  const askCars = (ask?.cars ?? []).flatMap((c) => {
+    const x = CATALOG.cars.find((y) => y.key === c.key);
+    return x && x.trims.length ? [{ key: c.key, every: Math.floor((bestTrim(x, "mix").low * RESERVE) / EX.km) }] : [];
+  });
+  const weekly = askCars.filter((c) => chargePlan(c.every).tier === "weekly").length;
+  const exIn = askCars.some((c) => c.key === EX.car);
 
   return (
     <section aria-labelledby="hero-title" className="flex flex-col gap-5">
@@ -106,6 +115,20 @@ export default function HomeHero() {
           {saidKm ? "예요." : "."} 20%를 남긴다고 보고 ÷ 하루 거리.
         </p>
       </div>
+
+      {ask && askCars.length > 0 && (
+        <div className="flex flex-col gap-1 border-t border-line pt-4">
+          <h2 className="text-[17px] font-bold">AI가 추천한 차들로 다시 세면</h2>
+          <p className="text-[15px] leading-relaxed">
+            AI에게 <a href={ask.qUrl} className="underline underline-offset-2">&ldquo;{ask.question}&rdquo;</a>라고 물었을 때 AI {ask.ais}곳이 말한 전기차 {askCars.length}대 중,
+            영하 7도인 날 하루 {EX.km}km에 <strong className="text-cold">주 1회 충전으로 되는 차는 {weekly}대</strong>예요{exIn ? `(${car.name} 포함)` : ""}.
+          </p>
+          <p className="text-[13px] text-sub">
+            차마다 영하 7도 인증이 가장 긴 트림 기준 · AI 답변: GenRank.com {shortWeek(QUOTE_WEEKS_RANGE[0])}~{shortWeek(QUOTE_WEEKS_RANGE.at(-1)!)} 주 측정 ·{" "}
+            <Link href="/ask/long-distance" className="underline underline-offset-2">{askCars.length}대 모두 보기</Link>
+          </p>
+        </div>
+      )}
 
       <div className="flex flex-col gap-3 border-t border-line pt-4">
         <h2 className="text-[17px] font-bold">같은 강릉시인데, 추운 날은 3배 가까이 달라요</h2>
