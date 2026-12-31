@@ -180,6 +180,9 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
             ) : (
               <p className="text-[13px] text-sub">예보 기온을 받지 못해 모든 구간을 영하 7도로 보고 계산했어요.</p>
             )}
+            {fc && temps.length < data.segs.length && (
+              <p className="text-[12px] text-sub">길 {Math.round(data.segs.filter((x) => x.temp == null).reduce((a, x) => a + x.km, 0))}km는 예보를 받지 못해 영하 7도 이하로 칠하지 않았어요(배터리는 큰 쪽 숫자에 영하 7도로 들어가 있어요).</p>
+            )}
             {/* 길 띠 위: 영하 7도 이하 예보 구간(겨울 파랑) / 아래: 고속(진하게)·도심(옅게) */}
             <div role="img" aria-label={`경로 ${Math.round(data.km)}km 중 영하 7도 이하 예보 ${Math.round(coldKm)}km, 고속 ${Math.round(mk.hwyKm)}km`} className="flex flex-col gap-0.5">
               {fc && (

@@ -44,7 +44,7 @@ async function getGrid(tmfc: string, tmef: string) {
   const id = `${tmfc}|${tmef}`;
   const hit = cache.get(id);
   if (hit && Date.now() - hit.at < 3600e3) return hit.grid;
-  const grid = getText(`${URL}?tmfc=${tmfc}&tmef=${tmef}&vars=TMP&authKey=${KEY}`, 8000)
+  const grid = getText(`${URL}?tmfc=${tmfc}&tmef=${tmef}&vars=TMP&authKey=${KEY}`, 10000)
     .then(({ status, text }) => {
       const g = status === 200 ? parseGrid(text) : null;
       if (process.env.FC_DEBUG) console.log("fc", tmfc, tmef, status, text.length, g ? "ok" : "bad");
@@ -62,8 +62,12 @@ async function getGrid(tmfc: string, tmef: string) {
 export async function forecastGrids(hoursMs: number[], nowMs = Date.now()) {
   if (!KEY) return { tmfc: null, grids: new Map<number, (number | null)[] | null>() };
   for (const tmfc of issues(nowMs)) {
-    const entries = await Promise.all(hoursMs.map(async (h) => [h, await getGrid(tmfc, stamp(kst(h)))] as const));
-    if (entries.some(([, g]) => g)) return { tmfc, grids: new Map(entries) };
+    const grids = new Map(await Promise.all(hoursMs.map(async (h) => [h, await getGrid(tmfc, stamp(kst(h)))] as const)));
+    if (![...grids.values()].some(Boolean)) continue;
+    // 서버가 막 깨어났을 때 몇 장이 제한 시간에 걸린 일이 있어(배포 첫 호출 4장 중 일부), 못 받은 시각만 한 번 더
+    const miss = hoursMs.filter((h) => !grids.get(h));
+    for (const [h, g] of await Promise.all(miss.map(async (h) => [h, await getGrid(tmfc, stamp(kst(h)))] as const))) grids.set(h, g);
+    return { tmfc, grids };
   }
   return { tmfc: null, grids: new Map<number, (number | null)[] | null>() };
 }
