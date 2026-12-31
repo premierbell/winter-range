@@ -5,6 +5,7 @@ import type { Car } from "@/lib/cars";
 import type { Region } from "@/lib/regions";
 import type { AskLite, GenPage, Quote } from "@/lib/quotes";
 import AskInResult from "./AskInResult";
+import TripCheck from "./TripCheck";
 import CarCard from "./CarCard";
 import { ROAD_LABEL, chargeEvery, chargePlan, dayRange, winterLows } from "@/lib/charge";
 import { kmRange } from "@/lib/format";
@@ -363,6 +364,12 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
           <CarCard key={p.key} car={cars.find((c) => c.key === p.key)!} trim={p.trim} quotes={quotes[p.key] ?? []} page={pages[p.key]} road={road} />
         ))}
       </div>
+
+      <TripCheck
+        cars={cars}
+        picks={picks}
+        from={local?.pt ? { label: local.pt.label, lat: local.pt.lat, lng: local.pt.lng } : mine ? { label: `${regionLabel(region)} ${dongOf(mine.addr)}`, lat: mine.lat, lng: mine.lng } : { label: regionLabel(region), lat: region.lat, lng: region.lng }}
+      />
 
       <ChargerMap code={region.code} place={regionLabel(region)} lat={region.lat} lng={region.lng} focus={mine ? (local?.pt ?? { lat: mine.lat, lng: mine.lng, label: `${mine.name} 관측소` }) : null} />
 

@@ -12,6 +12,7 @@ https://winter-range.vercel.app
 
 - AI가 말한 숫자에서 출발해, **우리 동네가 실제로 그만큼 추웠던 날 수**에 도착합니다. 순위표나 AI 비교가 아닙니다.
 - 같은 시·군·구 안에서도 추운 날이 크게 다릅니다(지난겨울 강릉 시내 7일, 바닷가 주문진 20일). 그래서 시·군·구 대표 관측소가 아니라 **읍·면·동 관측소(전국 737곳)**까지 골라 셉니다.
+- **갈 길과 출발 시각을 고르면 그 시각 기상청 예보로** 배터리를 몇 % 쓰는지 봅니다. 길을 10km씩 나눠 지나는 시각의 예보 기온을 붙이고, 영하 7도 이하 예보 구간은 영하 7도 인증(고속도로·도심 따로)으로 셉니다. 예: 내일 아침 7시 서울 종로구 → 강릉역, 223km 중 222km가 영하 7도 이하 예보(가장 추운 곳 영동고속도로 −19°) → 아이오닉 6 편도 49%, 왕복 99% → "가서 한 번 충전하고 와야 해요".
 - 결과는 "며칠에 한 번 충전"과 **그래서 할 일**(주 1회 충전 계획 / 주 2회쯤 / 집·회사에서 자주 충전할 수 있는지)로 끝나고, 바로 그 동네 충전소 지도로 이어집니다.
 
 ## 기능별로 볼 곳
@@ -22,16 +23,21 @@ https://winter-range.vercel.app
 | 데이터의 새 쓰임 | 첫 화면 아래 'AI 답변에서 찾은 것': 숫자 426개 중 겨울 숫자 2개(점 426개), AI 원문 + 공식값 대조, 장거리 질문 23대 중 12대는 영하 7도 400km 미만(막대) | [`HomeFindings.tsx`](web/src/components/HomeFindings.tsx), [`build_winter_talk.py`](web/scripts/build_winter_talk.py), [`build_quotes.py`](web/scripts/build_quotes.py) |
 | 사용자와 문제 | 첫 화면 첫 줄과 기본값 답, '내 차·동네로 계산하기'로 바로 아래 계산기 · 결과 맨 위·아래 '조건 기억하기' → 다음에 첫 화면 맨 위에 **기억한 뒤 새로 쌓인 추운 날**(예: "기억한 뒤 12/16~12/26(11일) 출퇴근 시간에 영하 7도 이하였던 날 1일") · 기온은 매일 새벽 갱신 | [`saved.ts`](web/src/lib/saved.ts), [`SavedResult.tsx`](web/src/components/SavedResult.tsx), [`weather.ts`](web/src/lib/weather.ts)의 `coldSince`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), `Results.tsx`의 `RememberCard` |
 | 핵심 기능 | 결과: 차마다 AI가 말한 거리 → 영하 7도 인증 → 며칠에 한 번 → **그래서 할 일** → **AI가 추천한 차라면**(GenRank 질문 6개 중 하나를 고르면 그 질문에 AI가 말한 차 전부를 내 하루 거리로 다시 세어 '주 1회 충전으로 되는 차 N대', 차마다 GenRank 차 페이지 링크와 '비교에 넣기') → 근처 충전소 지도·보조금 · 결과 링크 보내기. 첫 화면에도 같은 계산(장거리 23대 중 17대) | [`AskInResult.tsx`](web/src/components/AskInResult.tsx), [`asks.ts`](web/src/lib/asks.ts)(GenRank 답변 → 질문별 차 목록), [`charge.ts`](web/src/lib/charge.ts)의 `chargeEvery`, `chargePlan`, `bestTrim`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), [`Results.tsx`](web/src/components/Results.tsx), [`ChargerMap.tsx`](web/src/components/ChargerMap.tsx) |
+| 길 하나 다녀오기(예보) | 결과 중간 "이 길 다녀오면 배터리 몇 %? 출발 시각 예보 기온으로": 도착지 검색 → 출발 시각(지금/오늘 저녁 6시/내일 아침 7시/내일 저녁 6시) → 거리·시간·고속/도심 km, 영하 7도 이하 예보 구간을 칠한 길 띠, 출발→가장 추운 곳→도착 기온, 차마다 편도·왕복 %와 판단 | [`TripCheck.tsx`](web/src/components/TripCheck.tsx), [`api/trip/route.ts`](web/src/app/api/trip/route.ts)(카카오모빌리티 길찾기 + 예보), [`trip.ts`](web/src/lib/trip.ts)의 `isHwy`, `toSegs`, `tripUse`, [`forecast.ts`](web/src/lib/forecast.ts), [`kmaGrid.ts`](web/src/lib/kmaGrid.ts)(테스트 [`calc.test.ts`](web/tests/calc.test.ts)) |
 | 디자인과 만듦새 | 카드·그림자·그라데이션·이모지 없이 2px 가로줄로 나눔. 색은 남색(#18232e)과 '영하 7도 이하'만 칠하는 겨울 파랑(#1f5f8a) · 큰 답은 Noto Sans KR 900 · 휴대폰 6폭 점검표 [`docs/phone.md`](docs/phone.md) | [`globals.css`](web/src/app/globals.css), [`phone_check.mjs`](web/scripts/phone_check.mjs) |
 | 검색 노출 | 차종 49개 `/car/{차}`, 지역 `/region/{코드}`, 질문 6개 `/ask/{질문}`, 모두 정적 HTML · 페이지마다 제목·설명·공유 그림 | 각 `page.tsx`의 `generateMetadata`, `opengraph-image.tsx`, [`sitemap.ts`](web/src/app/sitemap.ts) |
 | GenRank.com 연결 | AI 인용마다 AI 이름·질문·측정 주·GenRank 질문 페이지 링크, 차마다 GenRank 차 페이지 링크, 첫 화면 질문 6개마다 GenRank 답변 링크 | [`update_genrank.py`](web/scripts/update_genrank.py), [`CarCard.tsx`](web/src/components/CarCard.tsx) |
-| 안정성 | 기온: 불러오는 중 → 8초 넘으면 "평소보다 오래 걸려요"+다시 불러오기 → 실패 문구 · 충전소: 불러오는 중 / 실패+다시 불러오기 / "조건에 맞는 공용 충전소가 없어요" · 검색 결과 없음 · 갱신 실패 시 테스트가 막아 이전 배포 유지 | `Results.tsx`(`waiting`, `slow`, `err`), `ChargerMap.tsx`, [`update-data.yml`](.github/workflows/update-data.yml) |
+| 안정성 | 기온: 불러오는 중 → 8초 넘으면 "평소보다 오래 걸려요"+다시 불러오기 → 실패 문구 · 길찾기: 찾는 중 → 6초 넘으면 "평소보다 오래 걸려요", 실패 문구+다시 찾기, 예보를 못 받으면 영하 7도로 계산했다고 알림 · 충전소: 불러오는 중 / 실패+다시 불러오기 / "조건에 맞는 공용 충전소가 없어요" · 검색 결과 없음 · 갱신 실패 시 테스트가 막아 이전 배포 유지 | `Results.tsx`(`waiting`, `slow`, `err`), `TripCheck.tsx`, `api/trip/route.ts`, `ChargerMap.tsx`, [`update-data.yml`](.github/workflows/update-data.yml) |
 
 실행은 `cd web && npm install && npm run dev`(Node 22.18+, 키 없이 실행), 쓴 GenRank API는 `GET /api/v2/categories/products-vehicles-ev/questions`, `GET /api/v2/questions/{slug}/history`, `GET /api/v2/questions/{slug}/results?week=`입니다(GitHub Actions에서만 호출, 키는 Secrets). 자세히는 아래 [실행](#실행)과 [데이터와 API](#데이터와-api).
 
 | 첫 화면(390px) | 결과(390px) | 질문별(390px) |
 |---|---|---|
 | <img src="docs/screenshots/phone-home.png" width="220" alt="첫 화면: 기본값 답 7~9일에 한 번과 지난겨울 달력"> | <img src="docs/screenshots/phone-result.png" width="220" alt="결과: 차마다 며칠에 한 번 충전과 그래서 할 일"> | <img src="docs/screenshots/phone-ask.png" width="220" alt="장거리 질문에 AI가 말한 차를 영하 7도 인증으로"> |
+
+| 길 하나 다녀오기(390px, 내일 아침 7시 서울 종로구 → 강릉역) |
+|---|
+| <img src="docs/screenshots/phone-trip.png" width="220" alt="223km 중 222km가 영하 7도 이하 예보, 아이오닉 6 편도 49%"> |
 
 헤드리스 Chrome 390px 화면입니다([`phone_check.mjs`](web/scripts/phone_check.mjs)). 실제 갤럭시(삼성 인터넷)에서 찍은 화면은 아래 [휴대폰 화면](#휴대폰-화면)에 있습니다(12/26, 개편 전).
 
@@ -46,7 +52,7 @@ https://winter-range.vercel.app
 | 화면 | 6폭 모두 가로 넘침 | 잘린 요소 | 가장 작은 글자 | 가장 낮은 누르는 곳 | 40px 미만 누르는 곳 | 390px 페이지 길이 |
 |---|---|---|---|---|---|---|
 | 첫 화면 `/` | 0px | 0 | 11px | 40px | 0 | 4119px |
-| 결과(예시 링크) | 0px | 0 | 11px | 40px | 0 | 10041px |
+| 결과(예시 링크) | 0px | 0 | 11px | 40px | 0 | 10408px |
 | 차종 `/car/hyundai-ioniq6` | 0px | 0 | 11px | 40px | 0 | 2499px |
 | 지역 `/region/51150` | 0px | 0 | 11px | 40px | 0 | 2119px |
 | 질문 `/ask/long-distance` | 0px | 0 | 12px | 40px | 0 | 4746px |
@@ -84,10 +90,14 @@ https://winter-range.vercel.app
 
 | 상황 | 화면에 나오는 말 | 코드 |
 |---|---|---|
-| 기온 기록을 받는 중 | "기상청 관측 기록을 불러오는 중…" (`role="status"`) | [`Results.tsx:187-188`](web/src/components/Results.tsx#L187-L188) |
-| 8초 넘게 안 옴 | "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." + **다시 불러오기** 버튼 | [`Results.tsx:70`](web/src/components/Results.tsx#L70)(`setTimeout(…, 8000)`), [`:187-193`](web/src/components/Results.tsx#L187-L193) |
-| 기온 파일 응답 오류 | "기온 자료를 못 불러왔어요." + 다시 불러오기 (`role="alert"`) | [`weather.ts:34`](web/src/lib/weather.ts#L34), [`Results.tsx:197`](web/src/components/Results.tsx#L197) |
+| 기온 기록을 받는 중 | "기상청 관측 기록을 불러오는 중…" (`role="status"`) | [`Results.tsx:188-189`](web/src/components/Results.tsx#L188-L189) |
+| 8초 넘게 안 옴 | "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." + **다시 불러오기** 버튼 | [`Results.tsx:71`](web/src/components/Results.tsx#L71)(`setTimeout(…, 8000)`), [`:188-194`](web/src/components/Results.tsx#L188-L194) |
+| 기온 파일 응답 오류 | "기온 자료를 못 불러왔어요." + 다시 불러오기 (`role="alert"`) | [`weather.ts:34`](web/src/lib/weather.ts#L34), [`Results.tsx:198`](web/src/components/Results.tsx#L198) |
 | 인터넷 끊김 | "인터넷 연결이 끊겨 기온 자료를 못 불러왔어요." | [`weather.ts:37`](web/src/lib/weather.ts#L37) |
+| 길 찾는 중 / 6초 넘음 | "길을 찾는 중…" → "길찾기가 평소보다 오래 걸려요." (`role="status"`) | [`TripCheck.tsx:63, 144`](web/src/components/TripCheck.tsx#L144) |
+| 길찾기 실패 | "길찾기 서버가 답하지 않아요." / "길찾기가 오래 걸려 멈췄어요." / "길을 찾지 못했어요: …" + **다시 찾기** (`role="alert"`) | [`api/trip/route.ts:41-49`](web/src/app/api/trip/route.ts#L41-L49), [`TripCheck.tsx:149`](web/src/components/TripCheck.tsx#L149) |
+| 예보를 못 받음 | 길 결과는 그대로 + "예보 기온을 받지 못해 모든 구간을 영하 7도로 보고 계산했어요." | [`TripCheck.tsx:181`](web/src/components/TripCheck.tsx#L181), `api/trip/route.ts`(예보 실패 시 `temp: null`) |
+| 장소 검색 0건 / 실패 | "'○○'로 찾은 곳이 없어요." / "장소 검색 서버가 답하지 않아요." | [`TripCheck.tsx:117-118`](web/src/components/TripCheck.tsx#L117-L118), [`api/place/route.ts`](web/src/app/api/place/route.ts) |
 | 충전소 받는 중 / 실패 | "충전소 목록을 불러오는 중…" / "충전소 정보를 불러오지 못했어요." + 다시 불러오기 | [`ChargerMap.tsx:146-147, 169`](web/src/components/ChargerMap.tsx#L146-L169) |
 | 충전소 0곳 | "○○에는 이 조건에 맞는 공용 충전소가 없어요." + '공용'을 눌러 보라는 안내 | [`ChargerMap.tsx:171-172`](web/src/components/ChargerMap.tsx#L171-L172) |
 | 지도 실패 | "지도를 불러오지 못했어요. 아래 목록으로 볼 수 있어요." | [`ChargerMap.tsx:190`](web/src/components/ChargerMap.tsx#L190) |
@@ -114,7 +124,7 @@ fetch(`${base(src)}/${stn}.json`)
 ```
 
 ```tsx
-// web/src/components/Results.tsx:68-72, 187-196 — 8초 넘게 안 오면 '느려요' + 다시 불러오기
+// web/src/components/Results.tsx:69-73, 188-197 — 8초 넘게 안 오면 '느려요' + 다시 불러오기
 useEffect(() => {
   if (!waiting) return;
   const t = setTimeout(() => setSlowKey(`${key}#${tries}`), 8000);
@@ -198,6 +208,7 @@ GenRank 데이터가 없으면 이 서비스의 출발점(문제)도, 고를 차
    - **동네 관측소**: 같은 시·군·구 안에서도 관측소에 따라 날 수가 크게 다름(예: 용인시 24–25 겨울 21~49일). 사는 곳과 가까운 관측소로 다시 셀 수 있음
    - 차마다 **AI가 말한 주행거리 → 영하 7도 인증 → 며칠에 한 번 충전**(겨울 인증 × 80% ÷ 하루 거리)
    - 최근 4주 AI 답변 원문(짧은 인용, AI·질문·측정 주·GenRank 원문 링크)과 국내 공식값
+   - **이 길 다녀오면 배터리 몇 %?**: 도착지와 출발 시각을 고르면 카카오모빌리티 길찾기 경로를 10km씩 나눠 지나는 시각의 기상청 단기예보 기온을 붙이고, 차마다 편도·왕복 배터리 %와 "충전 없이 다녀올 수 있어요 / 가서 한 번 충전 / 가는 길에 충전"
    - 우리 동네 **공용 충전소 지도**(급속·지하 주차장 거르기), **보조금 계산기**로 가는 길
    - **결과 링크 복사**: 차·트림·지역·거리·길·관측소가 주소에 담겨 그대로 공유됨(위치 좌표는 넣지 않음)
 
@@ -224,17 +235,29 @@ GenRank 데이터가 없으면 이 서비스의 출발점(문제)도, 고를 차
 | 계산 예 | 400km | 320km | 40km | 8일에 한 번 |
 | 위 화면(아이오닉 5 기본형 RWD, 하루 80km) | 297km | 237.6km | 80km | 2.97 → **2일에 한 번** |
 
+**길 하나 다녀오기**
+
+```
+편도 배터리 % = Σ(고속 구간 km ÷ 영하 7도 고속도로 인증) + Σ(도심 구간 km ÷ 영하 7도 도심 인증)
+```
+
+- 고속 구간: 이름에 '고속도로'가 들어간 도로와 신호 없는 도시고속화도로(올림픽대로·강변북로 등 9곳). 단 카카오 길찾기의 통행 속도가 45km/h 미만이면 가다 서다라 도심으로 셉니다(인증의 고속도로 모드는 멈춤 없이 일정한 속도).
+- 예보: 길을 10km 조각으로 나눠 조각 가운데 지점의 기상청 단기예보 격자(5km) 기온을, 출발 시각 + 그 지점까지 걸리는 시간(정시로 반올림)에서 읽습니다. 영하 7도 이하 예보 조각은 영하 7도 인증으로, 나머지는 상온 인증~영하 7도 인증 사이(범위)로 셉니다. 판단(충전 없이 / 한 번 충전)은 큰 쪽 숫자와 20% 남김으로.
+- 예보 기온보다 더 추우면(예: −19°) 인증값보다 더 쓸 수 있다고 화면에 적습니다. 바람은 공개된 근거가 없어 넣지 않았습니다.
+
+**며칠에 한 번 충전**
+
 - 길 종류에 따라 인증의 도심·복합·고속도로 값을 씁니다. 트림이 여럿이면 범위로 보여 줍니다.
 - 이 결과를 어디까지 믿을 수 있는지:
   - 실제로 달려 잰 값이 아니라 **인증 시험 값**입니다. 운전 습관, 난방, 타이어, 배터리 상태에 따라 달라집니다.
   - 배터리를 20% 남기고 충전한다고 가정했습니다.
   - '영하 7도 이하였던 날'은 집 앞이 아니라 **선택한 기상청 관측소** 기록입니다(기본은 시·군·구 대표 관측소). 기록이 빠진 날은 따로 세어 보여 줍니다.
-  - **지난 기록**이지 예보가 아닙니다.
+  - 며칠에 한 번 충전은 **지난 기록**이지 예보가 아닙니다. 예보는 '길 하나 다녀오기'에서만 씁니다.
   - 충전소는 매주 갱신되는 목록이고, 지금 비어 있는지는 알려 주지 않습니다.
 
 ## 구조
 
-상시 돌아가는 서버 없이, 매일 데이터를 받아 JSON으로 만들고 정적 페이지로 배포합니다. 계산은 브라우저에서 합니다.
+매일 데이터를 받아 JSON으로 만들고 정적 페이지로 배포합니다. 계산은 브라우저에서 합니다. 서버 함수는 키가 필요한 두 곳뿐입니다: 길찾기+예보(`/api/trip`)와 장소 검색(`/api/place`). 둘 다 결과를 저장하지 않고, 이 사이트에서 온 요청만 받고, 길찾기는 하루 호출 상한(무료 제공량 안쪽)을 둡니다.
 
 ```mermaid
 flowchart TB
@@ -287,6 +310,9 @@ flowchart TB
 | 시간별 기온(시·군·구 대표) | 기상청 종관기상관측(ASOS) 시간자료 `apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList` | 관측소 93곳. 지난 세 겨울 + 올겨울(**매일 새벽 갱신**, 최근 7일은 매일 다시 받아 합침) |
 | 시간별 기온(동네 관측소) | 기상청 API허브 방재기상관측(AWS) `apihub.kma.go.kr/api/typ01/url/awsh.php`(시각별 전국 기온), `stn_inf.php`(관측소 목록·주소) | 관측소 약 700곳을 주소로 시·군·구에 배정. 올겨울은 **매일 갱신** |
 | 충전소 | 한국환경공단 전기자동차 충전소 정보 `apis.data.go.kr/B552584/EvCharger/getChargerInfo` | 운영 중이고 누구나 쓸 수 있는 곳만(아파트·'외부인 사용불가' 등 제외). **매일 받은 지 오래된 시·군·구부터 18분씩 갱신(5~6일에 전국 한 바퀴, 파일마다 받은 날짜)** |
+| 길찾기 | 카카오모빌리티 자동차 길찾기 `apis-navi.kakaomobility.com/v1/directions`, 미래 운행 정보 길찾기 `/v1/future/directions`(출발 시각 지정) | 도로마다 이름·거리·시간·통행 속도. 요청할 때 서버에서 부르고 저장하지 않음 |
+| 장소 검색 | 카카오 로컬 키워드 검색 `dapi.kakao.com/v2/local/search/keyword.json` | 도착지 후보 5곳(이름·주소·좌표) |
+| 예보 기온 | 기상청 API허브 단기예보 격자 `apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?vars=TMP` | 전국 5km 격자 한 장 = 한 시각. 지나는 시각만 받아 1시간 다시 씀. 발표(02·05…23시) 20분 뒤부터 쓰고, 안 되면 그 전 발표 |
 | 지도 | 카카오맵 JavaScript SDK | 충전소 표시(공개용 키, 도메인 제한) |
 | 참고 가격 | 행정안전부 시가표준액 2026 | 범위만 표시 |
 
@@ -303,15 +329,15 @@ flowchart TB
 | 동네 관측소 기온(AWS) | `web/scripts/update_aws_now.py` | 하루 24번 |
 | 충전소(매일, 오래된 곳부터) | `web/scripts/build_chargers.py` | 시·군·구당 1번 |
 
-API 키는 GitHub Actions 비밀값(`GENRANK_API_KEY`, `DATA_GO_KR_KEY`, `KMA_APIHUB_KEY`)으로만 넘기고, 저장소와 화면에는 넣지 않습니다. 화면은 미리 만든 JSON만 읽으므로 브라우저에서 API 키를 쓰지 않습니다(공개용으로 도메인이 제한된 카카오맵 JavaScript 키만 예외).
+API 키는 GitHub Actions 비밀값(`GENRANK_API_KEY`, `DATA_GO_KR_KEY`, `KMA_APIHUB_KEY`)과 Vercel 서버 환경 변수(`KAKAO_REST_KEY`, `KMA_APIHUB_KEY`)로만 넘기고, 저장소와 화면에는 넣지 않습니다. 브라우저는 미리 만든 JSON과 이 사이트의 `/api/trip`·`/api/place`만 부르므로 API 키를 쓰지 않습니다(공개용으로 도메인이 제한된 카카오맵 JavaScript 키만 예외).
 
 ## 테스트와 확인
 
-**자동 테스트** (`cd web && npm test`, Node 내장 테스트, 10개): 매일 데이터 갱신 때도 실행됩니다.
+**자동 테스트** (`cd web && npm test`, Node 내장 테스트, 16개): 매일 데이터 갱신 때도 실행됩니다.
 
 | 파일 | 확인하는 것 |
 |---|---|
-| `tests/calc.test.ts` | 충전 주기 공식(× 80% ÷ 거리, 내림, 트림 범위), 길 종류별 인증값 선택, 고른 시간대에 영하 7도 이하였던 날 세기(기록 빠진 날 따로) |
+| `tests/calc.test.ts` | 충전 주기 공식(× 80% ÷ 거리, 내림, 트림 범위), 길 종류별 인증값 선택, 고른 시간대에 영하 7도 이하였던 날 세기(기록 빠진 날 따로), 길 하나: 고속/도심 나누기(45km/h 미만은 도심)·10km 조각과 지나는 시각·배터리 범위, 기상청 격자 변환(서울시청 = (60,127))·바닷가 빈 칸·발표 시각 고르기 |
 | `tests/share.test.ts` | 결과 공유 주소를 만들고 다시 읽으면 같은 결과, 주소에 위치 좌표 없음, 잘못된 주소(없는 차·중복·범위 밖 거리)는 버림 |
 | `tests/data.test.ts` | 모든 트림에 영하 7도 인증값이 있고 상온보다 작음, 인용은 원문 140자 이내이고 GenRank 질문 링크·AI·측정 주가 있음, 인용의 차는 모두 차 목록에 있음, 관측소 추운 날 수가 0~91일 |
 

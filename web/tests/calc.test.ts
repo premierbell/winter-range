@@ -70,3 +70,48 @@ test("AI가 말한 차 목록: 차마다 영하 7도 인증이 가장 긴 트림
   assert.deepEqual(bestTrim(c, "mix"), { name: "B", low: 340, room: 450 });
   assert.deepEqual(bestTrim(c, "city"), { name: "A", low: 360, room: 420 }); // 도심은 A가 더 김
 });
+
+test("길 배터리: 고속도로·도시고속화도로는 고속, 막히면(45km/h 미만) 도심", async () => {
+  const { isHwy, toSegs, tripUse, makeup } = await import("../src/lib/trip.ts");
+  assert.equal(isHwy("서울양양고속도로", 90), true);
+  assert.equal(isHwy("올림픽대로", 70), true);
+  assert.equal(isHwy("올림픽대로", 25), false); // 정체
+  assert.equal(isHwy("삼일대로", 60), false);
+  const segs = toSegs([
+    { name: "서울양양고속도로", distance: 120000, duration: 3600, traffic_speed: 100, vertexes: [127, 37.6, 128, 37.6] },
+    { name: "강릉대로", distance: 8000, duration: 1800, traffic_speed: 40, vertexes: [128.8, 37.7, 128.85, 37.7] },
+    { name: "강릉대로", distance: 22000, duration: 0, traffic_speed: 40, vertexes: [128.85, 37.7] },
+  ]);
+  assert.equal(segs.length, 12 + 1 + 3); // 120km → 10km씩 12조각, 8km → 1, 22km → 3
+  assert.equal(segs[6].at, 30); // 고속도로 7번째 조각은 출발 30분 뒤
+  assert.equal(segs[12].at, 60); // 강릉대로는 출발 60분 뒤
+  assert.ok(segs[0].lng < segs[11].lng); // 조각마다 가운데 점이 길을 따라 이동
+  const t = { lowHwyKm: 400, lowCityKm: 300, roomKm: 500 };
+  const all = tripUse(segs, t); // 예보 없음: 상온 ~ 영하 7도
+  assert.ok(Math.abs(all.hi - (120 / 400 + 30 / 300)) < 1e-12); // 0.4
+  assert.ok(Math.abs(all.lo - 150 / 500) < 1e-12); // 0.3
+  const part = tripUse(segs, t, (s) => s.hwy); // 고속도로 구간만 영하 7도 이하 예보
+  assert.ok(Math.abs(part.coldKm - 120) < 1e-9);
+  assert.ok(Math.abs(part.lo - (120 / 400 + 30 / 500)) < 1e-12);
+  assert.ok(Math.abs(part.hi - all.hi) < 1e-12);
+  const m = makeup(segs);
+  assert.ok(Math.abs(m.km - 150) < 1e-9 && Math.abs(m.hwyKm - 120) < 1e-9 && m.slowKm === 0);
+});
+
+test("기상청 격자: 서울시청은 (60,127), 바닷가 빈 칸은 옆 칸으로", async () => {
+  const { toGrid, sample, NX, NY } = await import("../src/lib/kmaGrid.ts");
+  assert.deepEqual(toGrid(37.5665, 126.978), { x: 60, y: 127 });
+  const g: (number | null)[] = new Array(NX * NY).fill(null);
+  g[(127 - 1) * NX + (61 - 1)] = -9; // 서울시청 바로 동쪽 칸만 값
+  assert.equal(sample(g, 37.5665, 126.978), -9);
+  g[(127 - 1) * NX + (60 - 1)] = -12;
+  assert.equal(sample(g, 37.5665, 126.978), -12);
+  assert.equal(sample(new Array(NX * NY).fill(null), 37.5665, 126.978), null);
+});
+
+test("단기예보 발표 시각: 20분 지난 가장 최근 발표, 다음 후보는 3시간 전", async () => {
+  const { issues } = await import("../src/lib/forecast.ts");
+  assert.deepEqual(issues(Date.parse("2026-12-31T08:10:00Z")), ["2026123114", "2026123111"]); // 17:10 KST
+  assert.deepEqual(issues(Date.parse("2026-12-31T08:30:00Z")), ["2026123117", "2026123114"]); // 17:30 KST
+  assert.deepEqual(issues(Date.parse("2026-12-31T16:30:00Z")), ["2026123123", "2026123120"]); // 1:30 KST 다음날
+});

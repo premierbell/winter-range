@@ -1,0 +1,242 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Car } from "@/lib/cars";
+import { bestTrim } from "@/lib/charge";
+import { makeup, tripUse, type Seg } from "@/lib/trip";
+
+type Pick = { key: string; trim: string | null };
+type Place = { name: string; addr: string; lat: number; lng: number };
+type Spot = { label: string; lat: number; lng: number };
+type Trip = { km: number; min: number; depart: string | null; forecast: string | null; segs: Seg[] };
+const COLD = -7;
+const deg = (t: number) => `${t < 0 ? "−" : ""}${Math.abs(Math.round(t))}°`;
+
+/** 출발 시각 고르기(한국 시각). 지나간 시각은 빼고, '지금'은 실시간 길찾기 */
+function departures(now = new Date()) {
+  const kst = new Date(now.getTime() + 9 * 3600e3); // UTC 필드로 한국 시각을 읽음
+  const stamp = (dayOff: number, h: number) => {
+    const d = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + dayOff, h));
+    const p = (n: number) => String(n).padStart(2, "0");
+    return { t: `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(h)}00`, ms: d.getTime() };
+  };
+  const list: { id: string; label: string; t: string | null }[] = [{ id: "now", label: "지금", t: null }];
+  const tonight = stamp(0, 18);
+  if (tonight.ms - kst.getTime() > 30 * 60e3) list.push({ id: "tonight", label: "오늘 저녁 6시", t: tonight.t });
+  list.push({ id: "am", label: "내일 아침 7시", t: stamp(1, 7).t });
+  list.push({ id: "pm", label: "내일 저녁 6시", t: stamp(1, 18).t });
+  return list;
+}
+const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}시간 ${Math.round(min % 60)}분` : `${Math.round(min)}분`);
+const pct = (x: number) => Math.round(x * 100);
+
+export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: Pick[]; from: Spot }) {
+  const [origin, setOrigin] = useState<Spot>(from);
+  const [dest, setDest] = useState<Spot | null>(null);
+  const [editing, setEditing] = useState<"o" | "d" | null>("d");
+  const [q, setQ] = useState("");
+  const [found, setFound] = useState<Place[] | null>(null);
+  const [searchErr, setSearchErr] = useState<string | null>(null);
+  const [deps] = useState(() => departures());
+  const [dep, setDep] = useState(deps[0]);
+  const [trip, setTrip] = useState<{ key: string; data?: Trip; err?: string } | null>(null);
+  const [tries, setTries] = useState(0);
+  const [slow, setSlow] = useState<string | null>(null);
+
+  // 지역을 바꾸면 출발지도 그 지역으로
+  const [fromKey, setFromKey] = useState(`${from.lat},${from.lng}`);
+  if (fromKey !== `${from.lat},${from.lng}`) { setFromKey(`${from.lat},${from.lng}`); setOrigin(from); }
+
+  const key = dest ? `${origin.lng},${origin.lat}|${dest.lng},${dest.lat}|${dep.t ?? "now"}|${tries}` : null;
+  useEffect(() => {
+    if (!key || !dest) return;
+    let alive = true;
+    const qs = new URLSearchParams({ o: `${origin.lng},${origin.lat}`, d: `${dest.lng},${dest.lat}` });
+    if (dep.t) qs.set("t", dep.t);
+    fetch(`/api/trip?${qs}`)
+      .then(async (r) => {
+        const j = await r.json().catch(() => ({ error: "길찾기 응답을 읽지 못했어요." }));
+        if (!alive) return;
+        setTrip(r.ok ? { key, data: j as Trip } : { key, err: (j as { error?: string }).error ?? "길을 찾지 못했어요." });
+      })
+      .catch(() => alive && setTrip({ key, err: "인터넷 연결이 끊겨 길을 찾지 못했어요." }));
+    const t = setTimeout(() => alive && setSlow(key), 6000);
+    return () => { alive = false; clearTimeout(t); };
+  }, [key, origin, dest, dep]);
+  const cur = trip?.key === key ? trip : null;
+  const loading = !!key && !cur;
+
+  async function search(e: React.FormEvent) {
+    e.preventDefault();
+    if (!q.trim()) return;
+    setSearchErr(null);
+    setFound(null);
+    try {
+      const r = await fetch(`/api/place?q=${encodeURIComponent(q.trim())}`);
+      const j = (await r.json()) as { places?: Place[]; error?: string };
+      if (!r.ok || !j.places) setSearchErr(j.error ?? "장소 검색이 안 돼요. 잠시 뒤 다시 찾아 주세요.");
+      else setFound(j.places);
+    } catch {
+      setSearchErr("인터넷 연결이 끊겨 장소를 찾지 못했어요.");
+    }
+  }
+  function choose(p: Place) {
+    const s = { label: p.name, lat: p.lat, lng: p.lng };
+    if (editing === "o") setOrigin(s); else setDest(s);
+    setEditing(null);
+    setQ("");
+    setFound(null);
+  }
+
+  const data = cur?.data;
+  const mk = data ? makeup(data.segs) : null;
+
+  return (
+    <section aria-labelledby="trip-title" className="flex flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
+      <div className="flex flex-col gap-1">
+        <h3 id="trip-title" className="text-[17px] font-bold">이 길 다녀오면 배터리 몇 %? 출발 시각 예보 기온으로</h3>
+        <p className="text-[13px] text-sub">갈 곳과 출발 시각을 고르면, 길을 10km씩 나눠 지날 때의 기상청 예보 기온과 고속도로·도심 거리로 배터리 사용량을 계산해요.</p>
+      </div>
+
+      <dl className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-y-2 border-ink text-[15px]">
+        <dt className="py-2 text-[12px] text-sub">출발</dt>
+        <dd className="truncate py-2 font-bold">{origin.label}</dd>
+        <dd><button type="button" onClick={() => { setEditing(editing === "o" ? null : "o"); setFound(null); }} className="h-10 px-2 text-[13px] text-brand underline underline-offset-2">바꾸기</button></dd>
+        <dt className="border-t border-dashed border-faint/60 py-2 text-[12px] text-sub">도착</dt>
+        <dd className="truncate border-t border-dashed border-faint/60 py-2 font-bold">{dest?.label ?? <span className="font-normal text-faint">아래에서 찾아 주세요</span>}</dd>
+        <dd className="border-t border-dashed border-faint/60">{dest && <button type="button" onClick={() => { setEditing(editing === "d" ? null : "d"); setFound(null); }} className="h-10 px-2 text-[13px] text-brand underline underline-offset-2">바꾸기</button>}</dd>
+      </dl>
+
+      {editing && (
+        <form onSubmit={search} className="flex flex-col gap-2">
+          <label className="text-[13px] text-sub" htmlFor="trip-q">{editing === "o" ? "어디서 출발해요?" : "어디까지 가요?"} (역, 동네, 장소 이름)</label>
+          <div className="flex gap-2">
+            <input id="trip-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={editing === "o" ? "예: 주문진읍" : "예: 강릉역, 서울역"} className="h-11 min-w-0 flex-1 rounded-md border border-line bg-card px-3 text-[16px]" />
+            <button type="submit" className="h-11 shrink-0 rounded-md bg-ink px-4 text-[15px] font-semibold text-white">찾기</button>
+          </div>
+          {searchErr && <p role="alert" className="text-[13px] text-sub">{searchErr}</p>}
+          {found && found.length === 0 && <p role="status" className="text-[13px] text-sub">&lsquo;{q}&rsquo;로 찾은 곳이 없어요. 역이나 동네 이름으로 다시 찾아 주세요.</p>}
+          {found && found.length > 0 && (
+            <ul className="flex flex-col">
+              {found.map((p, i) => (
+                <li key={i} className="border-t border-line first:border-0">
+                  <button type="button" onClick={() => choose(p)} className="flex min-h-12 w-full flex-col justify-center py-1.5 text-left hover:bg-bg">
+                    <span className="text-[15px] font-medium">{p.name}</span>
+                    <span className="text-[12px] text-sub">{p.addr}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </form>
+      )}
+
+      <div role="radiogroup" aria-label="출발 시각" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 [scrollbar-width:none]">
+        {deps.map((x) => (
+          <button key={x.id} type="button" role="radio" aria-checked={x.id === dep.id} onClick={() => setDep(x)}
+            className={`h-10 shrink-0 rounded-full px-3.5 text-[13px] ${x.id === dep.id ? "bg-ink text-white" : "bg-bg text-ink hover:bg-line"}`}>
+            {x.label}
+          </button>
+        ))}
+      </div>
+
+      {loading && (
+        <div role="status" className="flex flex-wrap items-center gap-2 text-[13px] text-sub">
+          <p>{slow === key ? "길찾기가 평소보다 오래 걸려요." : "길을 찾는 중…"}</p>
+        </div>
+      )}
+      {cur?.err && (
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-[14px]">
+          <p>{cur.err}</p>
+          <button type="button" onClick={() => setTries((n) => n + 1)} className="h-10 rounded-lg bg-bg px-3 font-medium text-ink hover:bg-line">다시 찾기</button>
+        </div>
+      )}
+
+      {data && mk && (() => {
+        const temps = data.segs.filter((x) => x.temp != null);
+        const fc = temps.length > 0;
+        const cold = (x: Seg) => x.temp != null && x.temp <= COLD;
+        const coldKm = data.segs.filter(cold).reduce((a, x) => a + x.km, 0);
+        const coldest = fc ? temps.reduce((a, x) => (x.temp! < a.temp! ? x : a)) : null;
+        const first = temps[0], last = temps.at(-1);
+        // 영하 7도 이하 예보 구간이 가장 긴 도로 이름(길이순)
+        const byRoad = new Map<string, number>();
+        for (const x of data.segs) if (cold(x) && x.name) byRoad.set(x.name, (byRoad.get(x.name) ?? 0) + x.km);
+        const coldRoads = [...byRoad].sort((a, b) => b[1] - a[1]).map(([n]) => n);
+        return (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1.5">
+            <p className="text-[14px] text-sub">
+              {Math.round(data.km)}km · {hm(data.min)}{dep.t ? ` (${dep.label} 출발 예상)` : ""} · 고속 {Math.round(mk.hwyKm)}km · 도심 {Math.round(mk.cityKm)}km
+              {mk.slowKm >= 1 && <> (막혀서 도심으로 센 {Math.round(mk.slowKm)}km 포함)</>}
+            </p>
+            {fc && coldest && first && last ? (
+              <p className="text-[15px] leading-relaxed">
+                {coldKm >= 1
+                  ? <><strong className="text-cold">{Math.round(data.km)}km 중 {Math.round(coldKm)}km</strong>가 영하 7도 이하 예보예요{coldRoads.length > 0 && <span className="text-sub">({coldRoads.slice(0, 2).join(", ")}{coldRoads.length > 2 ? " 등" : ""})</span>}.</>
+                  : <>지나는 길에 영하 7도 이하 예보 구간은 없어요.</>}{" "}
+                <span className="text-sub">출발 {deg(first.temp!)} → 가장 추운 곳 {deg(coldest.temp!)}({coldest.name || "도로"}, 출발 {hm(coldest.at)} 뒤) → 도착 {deg(last.temp!)}</span>
+              </p>
+            ) : (
+              <p className="text-[13px] text-sub">예보 기온을 받지 못해 모든 구간을 영하 7도로 보고 계산했어요.</p>
+            )}
+            {/* 길 띠 위: 영하 7도 이하 예보 구간(겨울 파랑) / 아래: 고속(진하게)·도심(옅게) */}
+            <div role="img" aria-label={`경로 ${Math.round(data.km)}km 중 영하 7도 이하 예보 ${Math.round(coldKm)}km, 고속 ${Math.round(mk.hwyKm)}km`} className="flex flex-col gap-0.5">
+              {fc && (
+                <div className="flex h-4 w-full overflow-hidden rounded-sm bg-line">
+                  {data.segs.map((x, i) => (
+                    <span key={i} className={cold(x) ? "bg-cold" : x.temp != null && x.temp < 0 ? "bg-[#c9d6e0]" : "bg-[#eef1f4]"} style={{ width: `${(x.km / mk.km) * 100}%` }} />
+                  ))}
+                </div>
+              )}
+              <div className="flex h-1.5 w-full overflow-hidden rounded-sm bg-line">
+                {data.segs.map((x, i) => (
+                  <span key={i} className={x.hwy ? "bg-ink" : "bg-[#a9b4bf]"} style={{ width: `${(x.km / mk.km) * 100}%` }} />
+                ))}
+              </div>
+            </div>
+            <p className="flex justify-between gap-3 text-[11px] text-faint"><span className="truncate">{origin.label}</span><span className="truncate text-right">{dest?.label}</span></p>
+            <p className="text-[11px] text-faint">
+              {fc && <>위 줄 <span className="text-cold">■</span> 영하 7도 이하 <span className="text-[#c9d6e0]">■</span> 영하 · </>}아래 줄 <span className="text-ink">■</span> 고속 <span className="text-[#a9b4bf]">■</span> 도심
+            </p>
+          </div>
+
+          <ul className="flex flex-col">
+            {picks.map((p) => {
+              const car = cars.find((c) => c.key === p.key);
+              if (!car || !car.trims.length) return null;
+              const tr = (p.trim && car.trims.find((t) => t.name === p.trim)) || car.trims.find((t) => t.name === bestTrim(car, "mix").name)!;
+              const u = fc ? tripUse(data.segs, tr, cold) : tripUse(data.segs, tr);
+              // 판단은 넉넉하게(영하 7도 아닌 구간도 영하 7도처럼 쓸 수 있다고 보고)
+              const round = u.hi * 2;
+              const verdict = u.hi > 1 ? "가득 채워도 편도를 못 가요. 가는 길에 충전해야 해요" : u.hi > 0.8 ? "편도도 가는 길에 한 번 충전해야 해요" : round > 0.8 ? "가서 한 번 충전하고 와야 해요" : "충전 없이 다녀올 수 있어요";
+              const span = fc && pct(u.hi) - pct(u.lo) >= 2;
+              return (
+                <li key={p.key} className="flex flex-col gap-0.5 border-t border-line py-3 first:border-0">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="min-w-0 truncate text-[15px] font-bold">{car.name}</span>
+                    <span className="shrink-0 text-[13px] text-sub">편도 <strong className="text-[22px] text-cold tabular-nums">{span ? `${pct(u.lo)}~${pct(u.hi)}` : pct(u.hi)}%</strong></span>
+                  </div>
+                  <p className="text-[13px] text-sub">{tr.name} · 왕복 {span ? `${pct(u.lo * 2)}~` : ""}{pct(round)}% → <strong className="text-ink">{verdict}</strong></p>
+                  <p className="text-[12px] text-faint">
+                    {fc
+                      ? !span ? "지나는 길 전체가 영하 7도 이하 예보라 영하 7도 인증으로 셈" : coldKm >= 1 ? "영하 7도 이하 예보 구간은 영하 7도 인증으로, 나머지는 상온~영하 7도 인증 사이로 셈" : "영하 7도 이하 구간이 없어 상온~영하 7도 인증 사이로 셈"
+                      : `상온이었다면 편도 ${pct(u.lo)}%`} · {span ? "판단은 큰 쪽 숫자로, " : ""}20%를 남긴다고 보고 판단
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          {coldest && coldest.temp! <= -12 && (
+            <p className="text-[13px] text-sub">가장 추운 곳이 {deg(coldest.temp!)} 예보예요. 영하 7도보다 추우면 인증값보다 더 쓸 수 있어요.</p>
+          )}
+          <p className="text-[11px] text-faint">
+            계산: 고속 km ÷ 영하 7도 고속도로 인증 + 도심 km ÷ 영하 7도 도심 인증(국립환경과학원). 고속도로·도시고속화도로라도 통행 속도 45km/h 미만이면 도심으로 셈 ·
+            경로: 카카오모빌리티 길찾기 · 기온: 기상청 단기예보{data.forecast ? `(${Number(data.forecast.slice(8, 10))}시 발표)` : ""}를 10km 구간·지나는 시각별로 재가공 · 결과는 저장하지 않아요
+          </p>
+        </div>
+        );
+      })()}
+    </section>
+  );
+}
