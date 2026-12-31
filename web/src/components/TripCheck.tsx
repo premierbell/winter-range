@@ -217,7 +217,7 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
               // 판단은 넉넉하게(영하 7도 아닌 구간도 영하 7도처럼 쓸 수 있다고 보고)
               const round = u.hi * 2;
               const verdict = u.hi > 1 ? "가득 채워도 편도를 못 가요. 가는 길에 충전해야 해요" : u.hi > 0.8 ? "편도도 가는 길에 한 번 충전해야 해요" : round > 0.8 ? "가서 한 번 충전하고 와야 해요" : "충전 없이 다녀올 수 있어요";
-              const span = fc && pct(u.hi) - pct(u.lo) >= 2;
+              const span = fc && pct(u.hi) !== pct(u.lo);
               return (
                 <li key={p.key} className="flex flex-col gap-0.5 border-t border-line py-3 first:border-0">
                   <div className="flex items-baseline justify-between gap-2">
@@ -229,7 +229,10 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
                   {colder && <p className="text-[12px] text-sub">가장 추운 곳이 {deg(coldest!.temp!)} 예보라, 영하 7도 인증으로 센 {pct(u.hi)}%보다 더 쓸 수 있어요.</p>}
                   <p className="text-[12px] text-faint">
                     {fc
-                      ? !span ? "지나는 길 전체가 영하 7도 이하 예보라 영하 7도 인증으로 셈" : coldKm >= 1 ? "영하 7도 이하 예보 구간은 영하 7도 인증으로, 나머지는 상온~영하 7도 인증 사이로 셈" : "영하 7도 이하 구간이 없어 상온~영하 7도 인증 사이로 셈"
+                      ? partial
+                        ? `영하 7도 이하 예보 ${Math.round(coldKm)}km는 영하 7도 인증으로, 예보를 못 받은 ${Math.round(missKm)}km와 더 따뜻한 구간은 상온~영하 7도 인증 사이로 셈`
+                        : data.km - coldKm < 1 ? "지나는 길 전체가 영하 7도 이하 예보라 영하 7도 인증으로 셈"
+                        : coldKm >= 1 ? "영하 7도 이하 예보 구간은 영하 7도 인증으로, 나머지는 상온~영하 7도 인증 사이로 셈" : "영하 7도 이하 구간이 없어 상온~영하 7도 인증 사이로 셈"
                       : `상온이었다면 편도 ${pct(u.lo)}%`} · {span ? "판단은 큰 쪽 숫자로, " : ""}20%를 남긴다고 보고 판단
                   </p>
                 </li>

@@ -313,7 +313,7 @@ flowchart TB
 | 충전소 | 한국환경공단 전기자동차 충전소 정보 `apis.data.go.kr/B552584/EvCharger/getChargerInfo` | 운영 중이고 누구나 쓸 수 있는 곳만(아파트·'외부인 사용불가' 등 제외). **매일 받은 지 오래된 시·군·구부터 18분씩 갱신(5~6일에 전국 한 바퀴, 파일마다 받은 날짜)** |
 | 길찾기 | 카카오모빌리티 자동차 길찾기 `apis-navi.kakaomobility.com/v1/directions`, 미래 운행 정보 길찾기 `/v1/future/directions`(출발 시각 지정) | 도로마다 이름·거리·시간·통행 속도. 요청할 때 서버에서 부르고 저장하지 않음 |
 | 장소 검색 | 카카오 로컬 키워드 검색 `dapi.kakao.com/v2/local/search/keyword.json` | 도착지 후보 5곳(이름·주소·좌표) |
-| 예보 기온 | 기상청 API허브 단기예보 격자 `apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?vars=TMP` | 전국 5km 격자 한 장 = 한 시각. 지나는 시각만 받아 1시간 다시 씀. 발표(02·05…23시) 20분 뒤부터 쓰고, 안 되면 그 전 발표 |
+| 예보 기온 | 기상청 API허브 단기예보 격자 `apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?vars=TMP` | 전국 5km 격자 한 장 = 한 시각. GitHub Actions가 발표 25분 뒤 앞으로 36시간을 줄여 두고, 길 계산은 지나는 시각의 파일만 읽음 |
 | 지도 | 카카오맵 JavaScript SDK | 충전소 표시(공개용 키, 도메인 제한) |
 | 참고 가격 | 행정안전부 시가표준액 2026 | 범위만 표시 |
 
@@ -329,7 +329,7 @@ flowchart TB
 | GenRank 새 주 확인 → 인용·차 목록·소개 페이지 숫자 다시 만들기 | `web/scripts/update_genrank.py` → `build_quotes.py`, `build_winter_talk.py` | 새 주 없으면 7번, 있으면 약 31번. 원본 응답은 임시 폴더에만 두고 저장소에 올리지 않음 |
 | 동네 관측소 기온(AWS) | `web/scripts/update_aws_now.py` | 하루 24번 |
 | 충전소(매일, 오래된 곳부터) | `web/scripts/build_chargers.py` | 시·군·구당 1번 |
-| 예보 미리 부르기(3시간마다, [`warm-forecast.yml`](.github/workflows/warm-forecast.yml)) | `web/scripts/warm_forecast.py` | 새 발표의 앞으로 36시간 37번. 기상청 격자는 한 장을 처음 요청받을 때 사이트 서버에서 느려(16초·절반 누락), 미리 한 번씩 불러 두면 길 계산이 5초 안팎에 전 구간 예보를 받음. 받은 내용은 버림 |
+| 예보 격자(3시간마다, [`warm-forecast.yml`](.github/workflows/warm-forecast.yml)) | `web/scripts/warm_forecast.py` | 새 발표의 앞으로 36시간 37번. 한 장(340KB)을 칸마다 글자 하나(37KB)로 줄여 Release `forecast` 자산으로 덮어씀(저장소 기록·배포에 영향 없음). 사이트 서버에서 기상청을 직접 부르면 4장에 11초(`Server-Timing`으로 잼)라 이 파일을 먼저 읽고, 없을 때만 기상청에 직접 |
 
 API 키는 GitHub Actions 비밀값(`GENRANK_API_KEY`, `DATA_GO_KR_KEY`, `KMA_APIHUB_KEY`)과 Vercel 서버 환경 변수(`KAKAO_REST_KEY`, `KMA_APIHUB_KEY`)로만 넘기고, 저장소와 화면에는 넣지 않습니다. 브라우저는 미리 만든 JSON과 이 사이트의 `/api/trip`·`/api/place`만 부르므로 API 키를 쓰지 않습니다(공개용으로 도메인이 제한된 카카오맵 JavaScript 키만 예외).
 

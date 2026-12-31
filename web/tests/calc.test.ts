@@ -115,3 +115,13 @@ test("단기예보 발표 시각: 20분 지난 가장 최근 발표, 다음 후�
   assert.deepEqual(issues(Date.parse("2026-12-31T08:30:00Z")), ["2026123117", "2026123114"]); // 17:30 KST
   assert.deepEqual(issues(Date.parse("2026-12-31T16:30:00Z")), ["2026123123", "2026123120"]); // 1:30 KST 다음날
 });
+
+test("줄인 격자: 첫 줄 발표 시각, 칸마다 chr(기온+80), 바다 '!'", async () => {
+  const { parsePacked, NX, NY } = await import("../src/lib/kmaGrid.ts");
+  const body = "!".repeat(NX * NY - 3) + String.fromCharCode(-12 + 80, 0 + 80, 5 + 80);
+  const r = parsePacked(`2026123117\n${body}`);
+  assert.equal(r?.tmfc, "2026123117");
+  assert.deepEqual(r?.grid.slice(-4), [null, -12, 0, 5]);
+  assert.equal(parsePacked("2026123117\n!!!"), null); // 길이가 다르면 버림
+  assert.equal(parsePacked("<html>504</html>"), null);
+});

@@ -1,5 +1,5 @@
 import { get } from "node:https";
-import { parseGrid } from "./kmaGrid.ts";
+import { parseGrid, parsePacked } from "./kmaGrid.ts";
 
 /** Next가 감싼 fetch로는 이 응답(340KB, 쉼표 텍스트)이 멈추는 일이 있어 node https로 직접 받음 */
 function getText(url: string, ms: number) {
@@ -58,19 +58,40 @@ async function getGrid(tmfc: string, tmef: string, ms: number) {
   return g;
 }
 
-/** 시각(한국, 정시 ms 목록)마다 기온 격자. 발표에 없는 시각이면 null. 시각 수는 호출 쪽에서 제한 */
+/** GitHub Actions가 3시간마다 올리는 줄인 격자(장당 37KB). 사이트 서버에서 기상청을 직접 부르면 4장에 11초라 이것을 먼저 읽음 */
+const PACKED = "https://github.com/premierbell/winter-range/releases/download/forecast";
+const packedCache = new Map<string, { at: number; v: Promise<{ tmfc: string; grid: (number | null)[] } | null> }>();
+function getPacked(tmef: string) {
+  const hit = packedCache.get(tmef);
+  if (hit && Date.now() - hit.at < 15 * 60e3) return hit.v;
+  const v = fetch(`${PACKED}/t${tmef}.txt`, { signal: AbortSignal.timeout(4000), cache: "no-store" })
+    .then(async (r) => (r.ok ? parsePacked(await r.text()) : null))
+    .catch(() => null);
+  if (packedCache.size > 100) packedCache.clear();
+  packedCache.set(tmef, { at: Date.now(), v });
+  v.then((x) => { if (!x) packedCache.delete(tmef); });
+  return v;
+}
+
 /** 시각(한국, 정시 ms 목록)마다 기온 격자. 시각 수는 호출 쪽에서 제한.
- *  기상청은 발표·시각 한 장을 처음 요청받을 때 40초 넘게 걸리는 일이 있다(두 번째부터 0.2초).
- *  그래서 최신 발표에서 4초 안에 못 받은 시각은 3시간 전 발표에서 받는다(그 장은 이미 만들어져 있을 때가 많음). */
+ *  1) GitHub Release의 줄인 격자(발표 25분 뒤 갱신) 2) 없으면 기상청 최신 발표를 직접(4초), 3) 그래도 없으면 3시간 전 발표(기상청은 한 장을 처음 요청받을 때 느림) */
 export async function forecastGrids(hoursMs: number[], nowMs = Date.now()) {
   const grids = new Map<number, (number | null)[] | null>();
-  if (!KEY) return { tmfc: null, grids };
   const [latest, prev] = issues(nowMs);
   const used = new Map<string, number>();
+  const take = (h: number, tmfc: string, g: (number | null)[]) => { grids.set(h, g); used.set(tmfc, (used.get(tmfc) ?? 0) + 1); };
   await Promise.all(hoursMs.map(async (h) => {
-    for (const tmfc of [latest, prev]) {
-      const g = await getGrid(tmfc, stamp(kst(h)), tmfc === latest ? 4000 : 6000);
-      if (g) { grids.set(h, g); used.set(tmfc, (used.get(tmfc) ?? 0) + 1); return; }
+    const p = await getPacked(stamp(kst(h)));
+    // 줄인 격자가 최신 발표이거나, 직접 부를 키가 없으면 그대로 씀
+    if (p && (p.tmfc === latest || !KEY)) return take(h, p.tmfc, p.grid);
+    if (KEY) {
+      const g = await getGrid(latest, stamp(kst(h)), 4000);
+      if (g) return take(h, latest, g);
+    }
+    if (p) return take(h, p.tmfc, p.grid);
+    if (KEY) {
+      const g = await getGrid(prev, stamp(kst(h)), 4000);
+      if (g) return take(h, prev, g);
     }
     grids.set(h, null);
   }));

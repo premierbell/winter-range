@@ -39,3 +39,17 @@ export function parseGrid(text: string): (number | null)[] | null {
   if (vals.length !== NX * NY || vals.some((v) => !Number.isFinite(v))) return null;
   return vals.map((v) => (v <= -90 ? null : v));
 }
+
+/** GitHub Actions가 줄여 둔 격자(web/scripts/warm_forecast.py): 첫 줄 발표 시각, 둘째 줄 칸마다 chr(기온 + 80), 자료 없음 '!' */
+export function parsePacked(text: string): { tmfc: string; grid: (number | null)[] } | null {
+  const nl = text.indexOf("\n");
+  const tmfc = text.slice(0, nl), body = text.slice(nl + 1);
+  if (nl < 0 || !/^\d{10}$/.test(tmfc) || body.length !== NX * NY) return null;
+  const grid: (number | null)[] = new Array(body.length);
+  for (let i = 0; i < body.length; i++) {
+    const c = body.charCodeAt(i);
+    if (c !== 33 && (c < 35 || c > 126)) return null;
+    grid[i] = c === 33 ? null : c - 80;
+  }
+  return { tmfc, grid };
+}
