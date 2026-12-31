@@ -90,13 +90,14 @@ https://winter-range.vercel.app
 
 | 상황 | 화면에 나오는 말 | 코드 |
 |---|---|---|
-| 기온 기록을 받는 중 | "기상청 관측 기록을 불러오는 중…" (`role="status"`) | [`Results.tsx:188-189`](web/src/components/Results.tsx#L188-L189) |
-| 8초 넘게 안 옴 | "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." + **다시 불러오기** 버튼 | [`Results.tsx:71`](web/src/components/Results.tsx#L71)(`setTimeout(…, 8000)`), [`:188-194`](web/src/components/Results.tsx#L188-L194) |
-| 기온 파일 응답 오류 | "기온 자료를 못 불러왔어요." + 다시 불러오기 (`role="alert"`) | [`weather.ts:34`](web/src/lib/weather.ts#L34), [`Results.tsx:198`](web/src/components/Results.tsx#L198) |
+| 기온 기록을 받는 중 | "기상청 관측 기록을 불러오는 중…" (`role="status"`) | [`Results.tsx:191-192`](web/src/components/Results.tsx#L191-L192) |
+| 8초 넘게 안 옴 | "기상청 기록을 받는 데 평소보다 오래 걸리고 있어요." + **다시 불러오기** 버튼 | [`Results.tsx:71`](web/src/components/Results.tsx#L71)(`setTimeout(…, 8000)`), [`:191-197`](web/src/components/Results.tsx#L191-L197) |
+| 기온 파일 응답 오류 | "기온 자료를 못 불러왔어요." + 다시 불러오기 (`role="alert"`) | [`weather.ts:34`](web/src/lib/weather.ts#L34), [`Results.tsx:201`](web/src/components/Results.tsx#L201) |
 | 인터넷 끊김 | "인터넷 연결이 끊겨 기온 자료를 못 불러왔어요." | [`weather.ts:37`](web/src/lib/weather.ts#L37) |
 | 길 찾는 중 / 6초 넘음 | "길을 찾는 중…" → "길찾기가 평소보다 오래 걸려요." (`role="status"`) | [`TripCheck.tsx:63, 144`](web/src/components/TripCheck.tsx#L144) |
 | 길찾기 실패 | "길찾기 서버가 답하지 않아요." / "길찾기가 오래 걸려 멈췄어요." / "길을 찾지 못했어요: …" + **다시 찾기** (`role="alert"`) | [`api/trip/route.ts:41-49`](web/src/app/api/trip/route.ts#L41-L49), [`TripCheck.tsx:149`](web/src/components/TripCheck.tsx#L149) |
-| 예보를 못 받음 | 길 결과는 그대로 + "예보 기온을 받지 못해 모든 구간을 영하 7도로 보고 계산했어요." | [`TripCheck.tsx:181`](web/src/components/TripCheck.tsx#L181), `api/trip/route.ts`(예보 실패 시 `temp: null`) |
+| 예보를 못 받음 | 길 결과는 그대로 + "예보 기온을 받지 못해 모든 구간을 영하 7도로 보고 계산했어요." | [`TripCheck.tsx:185`](web/src/components/TripCheck.tsx#L185), `api/trip/route.ts`(예보 실패 시 `temp: null`) |
+| 일부 구간만 예보를 못 받음 | "예보를 받은 ○km 중 …" + "나머지 ○km는 기상청 예보를 받지 못했어요"(길 띠에 회색 빗금) + **예보 다시 받기**. 기상청은 한 장을 처음 요청받을 때 40초 넘게 걸리는 일이 있어 4초 안에 안 오면 3시간 전 발표에서 받음 | [`TripCheck.tsx:188`](web/src/components/TripCheck.tsx#L188), [`forecast.ts`](web/src/lib/forecast.ts)의 `forecastGrids` |
 | 장소 검색 0건 / 실패 | "'○○'로 찾은 곳이 없어요." / "장소 검색 서버가 답하지 않아요." | [`TripCheck.tsx:117-118`](web/src/components/TripCheck.tsx#L117-L118), [`api/place/route.ts`](web/src/app/api/place/route.ts) |
 | 충전소 받는 중 / 실패 | "충전소 목록을 불러오는 중…" / "충전소 정보를 불러오지 못했어요." + 다시 불러오기 | [`ChargerMap.tsx:146-147, 169`](web/src/components/ChargerMap.tsx#L146-L169) |
 | 충전소 0곳 | "○○에는 이 조건에 맞는 공용 충전소가 없어요." + '공용'을 눌러 보라는 안내 | [`ChargerMap.tsx:171-172`](web/src/components/ChargerMap.tsx#L171-L172) |
@@ -124,7 +125,7 @@ fetch(`${base(src)}/${stn}.json`)
 ```
 
 ```tsx
-// web/src/components/Results.tsx:69-73, 188-197 — 8초 넘게 안 오면 '느려요' + 다시 불러오기
+// web/src/components/Results.tsx:69-73, 191-200 — 8초 넘게 안 오면 '느려요' + 다시 불러오기
 useEffect(() => {
   if (!waiting) return;
   const t = setTimeout(() => setSlowKey(`${key}#${tries}`), 8000);
@@ -242,8 +243,8 @@ GenRank 데이터가 없으면 이 서비스의 출발점(문제)도, 고를 차
 ```
 
 - 고속 구간: 이름에 '고속도로'가 들어간 도로와 신호 없는 도시고속화도로(올림픽대로·강변북로 등 9곳). 단 카카오 길찾기의 통행 속도가 45km/h 미만이면 가다 서다라 도심으로 셉니다(인증의 고속도로 모드는 멈춤 없이 일정한 속도).
-- 예보: 길을 10km 조각으로 나눠 조각 가운데 지점의 기상청 단기예보 격자(5km) 기온을, 출발 시각 + 그 지점까지 걸리는 시간(정시로 반올림)에서 읽습니다. 영하 7도 이하 예보 조각은 영하 7도 인증으로, 나머지는 상온 인증~영하 7도 인증 사이(범위)로 셉니다. 판단(충전 없이 / 한 번 충전)은 큰 쪽 숫자와 20% 남김으로.
-- 예보 기온보다 더 추우면(예: −19°) 인증값보다 더 쓸 수 있다고 화면에 적습니다. 바람은 공개된 근거가 없어 넣지 않았습니다.
+- 예보: 길을 10km 조각으로 나눠 조각 가운데 지점의 기상청 단기예보 격자(5km) 기온을, 출발 시각 + 그 지점까지 걸리는 시간(정시로 반올림)에서 읽습니다. 영하 7도 이하 예보 조각은 영하 7도 인증으로, 나머지는 상온 인증~영하 7도 인증 사이(범위)로 셉니다. 판단(충전 없이 / 한 번 충전)은 큰 쪽 숫자와 20% 남김으로. 왕복은 돌아오는 길도 같은 기온으로 본 2배입니다.
+- 영하 7도보다 추운 곳이 예보되면(예: −19°) 큰 쪽 숫자도 영하 7도 인증 기준이라 그보다 더 쓸 수 있다고 차마다 적습니다. 바람은 공개된 근거가 없어 넣지 않았습니다.
 
 **며칠에 한 번 충전**
 

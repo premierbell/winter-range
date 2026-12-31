@@ -40,11 +40,11 @@ export function issues(nowMs: number) {
   return [stamp(base), stamp(prev)];
 }
 
-async function getGrid(tmfc: string, tmef: string) {
+async function getGrid(tmfc: string, tmef: string, ms: number) {
   const id = `${tmfc}|${tmef}`;
   const hit = cache.get(id);
   if (hit && Date.now() - hit.at < 3600e3) return hit.grid;
-  const grid = getText(`${URL}?tmfc=${tmfc}&tmef=${tmef}&vars=TMP&authKey=${KEY}`, 10000)
+  const grid = getText(`${URL}?tmfc=${tmfc}&tmef=${tmef}&vars=TMP&authKey=${KEY}`, ms)
     .then(({ status, text }) => {
       const g = status === 200 ? parseGrid(text) : null;
       if (process.env.FC_DEBUG) console.log("fc", tmfc, tmef, status, text.length, g ? "ok" : "bad");
@@ -59,15 +59,21 @@ async function getGrid(tmfc: string, tmef: string) {
 }
 
 /** 시각(한국, 정시 ms 목록)마다 기온 격자. 발표에 없는 시각이면 null. 시각 수는 호출 쪽에서 제한 */
+/** 시각(한국, 정시 ms 목록)마다 기온 격자. 시각 수는 호출 쪽에서 제한.
+ *  기상청은 발표·시각 한 장을 처음 요청받을 때 40초 넘게 걸리는 일이 있다(두 번째부터 0.2초).
+ *  그래서 최신 발표에서 4초 안에 못 받은 시각은 3시간 전 발표에서 받는다(그 장은 이미 만들어져 있을 때가 많음). */
 export async function forecastGrids(hoursMs: number[], nowMs = Date.now()) {
-  if (!KEY) return { tmfc: null, grids: new Map<number, (number | null)[] | null>() };
-  for (const tmfc of issues(nowMs)) {
-    const grids = new Map(await Promise.all(hoursMs.map(async (h) => [h, await getGrid(tmfc, stamp(kst(h)))] as const)));
-    if (![...grids.values()].some(Boolean)) continue;
-    // 서버가 막 깨어났을 때 몇 장이 제한 시간에 걸린 일이 있어(배포 첫 호출 4장 중 일부), 못 받은 시각만 한 번 더
-    const miss = hoursMs.filter((h) => !grids.get(h));
-    for (const [h, g] of await Promise.all(miss.map(async (h) => [h, await getGrid(tmfc, stamp(kst(h)))] as const))) grids.set(h, g);
-    return { tmfc, grids };
-  }
-  return { tmfc: null, grids: new Map<number, (number | null)[] | null>() };
+  const grids = new Map<number, (number | null)[] | null>();
+  if (!KEY) return { tmfc: null, grids };
+  const [latest, prev] = issues(nowMs);
+  const used = new Map<string, number>();
+  await Promise.all(hoursMs.map(async (h) => {
+    for (const tmfc of [latest, prev]) {
+      const g = await getGrid(tmfc, stamp(kst(h)), tmfc === latest ? 4000 : 6000);
+      if (g) { grids.set(h, g); used.set(tmfc, (used.get(tmfc) ?? 0) + 1); return; }
+    }
+    grids.set(h, null);
+  }));
+  const tmfc = [...used].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  return { tmfc, grids };
 }

@@ -14,10 +14,10 @@
 | 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 3960px |
 | 첫 화면 `/` | 768 | 0px | 0 | 11px | 40px | 0 | 3343px |
 | 첫 화면 `/` | 1280 | 0px | 0 | 11px | 40px | 0 | 3343px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 11719px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 10798px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 10408px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 10225px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 11771px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 10850px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 10460px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 10277px |
 | 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 8402px |
 | 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 8402px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 320 | 0px | 0 | 11px | 40px | 0 | 2855px |

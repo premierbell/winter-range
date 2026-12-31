@@ -163,6 +163,10 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
         const byRoad = new Map<string, number>();
         for (const x of data.segs) if (cold(x) && x.name) byRoad.set(x.name, (byRoad.get(x.name) ?? 0) + x.km);
         const coldRoads = [...byRoad].sort((a, b) => b[1] - a[1]).map(([n]) => n);
+        const knownKm = temps.reduce((a, x) => a + x.km, 0);
+        const missKm = data.km - knownKm;
+        const partial = fc && missKm >= 1;
+        const colder = coldest && coldest.temp! < COLD; // 영하 7도보다 추운 곳이 있으면 인증값보다 더 쓸 수 있음
         return (
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-1.5">
@@ -173,22 +177,22 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
             {fc && coldest && first && last ? (
               <p className="text-[15px] leading-relaxed">
                 {coldKm >= 1
-                  ? <><strong className="text-cold">{Math.round(data.km)}km 중 {Math.round(coldKm)}km</strong>가 영하 7도 이하 예보예요{coldRoads.length > 0 && <span className="text-sub">({coldRoads.slice(0, 2).join(", ")}{coldRoads.length > 2 ? " 등" : ""})</span>}.</>
-                  : <>지나는 길에 영하 7도 이하 예보 구간은 없어요.</>}{" "}
+                  ? <><strong className="text-cold">{partial ? "예보를 받은 " : ""}{Math.round(partial ? knownKm : data.km)}km 중 {Math.round(coldKm)}km</strong>가 영하 7도 이하 예보예요{coldRoads.length > 0 && <span className="text-sub">({coldRoads.slice(0, 2).join(", ")}{coldRoads.length > 2 ? " 등" : ""})</span>}.</>
+                  : <>{partial ? `예보를 받은 ${Math.round(knownKm)}km에는` : "지나는 길에"} 영하 7도 이하 예보 구간이 없어요.</>}{" "}
                 <span className="text-sub">출발 {deg(first.temp!)} → 가장 추운 곳 {deg(coldest.temp!)}({coldest.name || "도로"}, 출발 {hm(coldest.at)} 뒤) → 도착 {deg(last.temp!)}</span>
               </p>
             ) : (
               <p className="text-[13px] text-sub">예보 기온을 받지 못해 모든 구간을 영하 7도로 보고 계산했어요.</p>
             )}
-            {fc && temps.length < data.segs.length && (
-              <p className="text-[12px] text-sub">길 {Math.round(data.segs.filter((x) => x.temp == null).reduce((a, x) => a + x.km, 0))}km는 예보를 받지 못해 영하 7도 이하로 칠하지 않았어요(배터리는 큰 쪽 숫자에 영하 7도로 들어가 있어요).</p>
+            {partial && (
+              <p className="text-[13px] text-sub">나머지 {Math.round(missKm)}km는 기상청 예보를 받지 못했어요. 길 띠에 회색 빗금으로 두고, 배터리는 그 구간을 상온~영하 7도 사이로 셌어요. <button type="button" onClick={() => setTries((n) => n + 1)} className="h-10 px-1 text-brand underline underline-offset-2">예보 다시 받기</button></p>
             )}
             {/* 길 띠 위: 영하 7도 이하 예보 구간(겨울 파랑) / 아래: 고속(진하게)·도심(옅게) */}
             <div role="img" aria-label={`경로 ${Math.round(data.km)}km 중 영하 7도 이하 예보 ${Math.round(coldKm)}km, 고속 ${Math.round(mk.hwyKm)}km`} className="flex flex-col gap-0.5">
               {fc && (
                 <div className="flex h-4 w-full overflow-hidden rounded-sm bg-line">
                   {data.segs.map((x, i) => (
-                    <span key={i} className={cold(x) ? "bg-cold" : x.temp != null && x.temp < 0 ? "bg-[#c9d6e0]" : "bg-[#eef1f4]"} style={{ width: `${(x.km / mk.km) * 100}%` }} />
+                    <span key={i} className={cold(x) ? "bg-cold" : x.temp == null ? "bg-[repeating-linear-gradient(45deg,#d5dbe1_0_3px,#eef1f4_3px_6px)]" : x.temp < 0 ? "bg-[#c9d6e0]" : "bg-[#eef1f4]"} style={{ width: `${(x.km / mk.km) * 100}%` }} />
                   ))}
                 </div>
               )}
@@ -220,7 +224,9 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
                     <span className="min-w-0 truncate text-[15px] font-bold">{car.name}</span>
                     <span className="shrink-0 text-[13px] text-sub">편도 <strong className="text-[22px] text-cold tabular-nums">{span ? `${pct(u.lo)}~${pct(u.hi)}` : pct(u.hi)}%</strong></span>
                   </div>
-                  <p className="text-[13px] text-sub">{tr.name} · 왕복 {span ? `${pct(u.lo * 2)}~` : ""}{pct(round)}% → <strong className="text-ink">{verdict}</strong></p>
+                  <p className="text-[13px] text-sub">왕복 {span ? `${pct(u.lo * 2)}~` : ""}{pct(round)}%(돌아오는 길도 같은 기온으로 봄) → <strong className="text-ink">{verdict}</strong></p>
+                  <p className="text-[12px] text-sub">계산한 트림: <strong className="font-medium text-ink">{tr.name}</strong>{p.trim ? "" : "(트림을 안 골라 영하 7도 인증이 가장 긴 트림)"}</p>
+                  {colder && <p className="text-[12px] text-sub">가장 추운 곳이 {deg(coldest!.temp!)} 예보라, 영하 7도 인증으로 센 {pct(u.hi)}%보다 더 쓸 수 있어요.</p>}
                   <p className="text-[12px] text-faint">
                     {fc
                       ? !span ? "지나는 길 전체가 영하 7도 이하 예보라 영하 7도 인증으로 셈" : coldKm >= 1 ? "영하 7도 이하 예보 구간은 영하 7도 인증으로, 나머지는 상온~영하 7도 인증 사이로 셈" : "영하 7도 이하 구간이 없어 상온~영하 7도 인증 사이로 셈"
@@ -230,9 +236,6 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
               );
             })}
           </ul>
-          {coldest && coldest.temp! <= -12 && (
-            <p className="text-[13px] text-sub">가장 추운 곳이 {deg(coldest.temp!)} 예보예요. 영하 7도보다 추우면 인증값보다 더 쓸 수 있어요.</p>
-          )}
           <p className="text-[11px] text-faint">
             계산: 고속 km ÷ 영하 7도 고속도로 인증 + 도심 km ÷ 영하 7도 도심 인증(국립환경과학원). 고속도로·도시고속화도로라도 통행 속도 45km/h 미만이면 도심으로 셈 ·
             경로: 카카오모빌리티 길찾기 · 기온: 기상청 단기예보{data.forecast ? `(${Number(data.forecast.slice(8, 10))}시 발표)` : ""}를 10km 구간·지나는 시각별로 재가공 · 결과는 저장하지 않아요

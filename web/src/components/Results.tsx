@@ -158,6 +158,9 @@ export default function Results({ cars, picks, region, km, road, onRoad, quotes,
                   <a href="#charger-title" className="inline-flex h-11 items-center rounded-md bg-ink px-4 text-[14px] font-semibold text-white">
                     {place} 근처 충전소 보기 ↓
                   </a>
+                  <a href="#trip-title" className="inline-flex h-11 items-center rounded-md bg-bg px-4 text-[14px] font-medium text-ink hover:bg-line">
+                    갈 곳까지 배터리 몇 %? ↓
+                  </a>
                   <a href="#subsidy-title" className="inline-flex h-11 items-center rounded-md bg-bg px-4 text-[14px] font-medium text-ink hover:bg-line">
                     보조금 보기 ↓
                   </a>
