@@ -1,0 +1,27 @@
+name: 예보 미리 부르기
+
+# 기상청 단기예보 격자는 발표·시각마다 첫 요청이 40초 넘게 걸린다(그 뒤 0.2초).
+# 발표(02·05·08·11·14·17·20·23시) 25분 뒤에 앞으로 36시간을 한 번씩 불러 둬서, 사이트의 길 계산이 첫 요청을 맞지 않게.
+# 받은 내용은 버리고 저장소에 아무것도 올리지 않음
+on:
+  schedule:
+    - cron: "25 17,20,23,2,5,8,11,14 * * *"  # UTC = KST 02:25, 05:25 … 23:25
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-forecast
+  cancel-in-progress: true
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 앞으로 36시간 격자 한 번씩 요청
+        env:
+          KMA_APIHUB_KEY: ${{ secrets.KMA_APIHUB_KEY }}
+        run: python3 web/scripts/warm_forecast.py

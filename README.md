@@ -329,6 +329,7 @@ flowchart TB
 | GenRank 새 주 확인 → 인용·차 목록·소개 페이지 숫자 다시 만들기 | `web/scripts/update_genrank.py` → `build_quotes.py`, `build_winter_talk.py` | 새 주 없으면 7번, 있으면 약 31번. 원본 응답은 임시 폴더에만 두고 저장소에 올리지 않음 |
 | 동네 관측소 기온(AWS) | `web/scripts/update_aws_now.py` | 하루 24번 |
 | 충전소(매일, 오래된 곳부터) | `web/scripts/build_chargers.py` | 시·군·구당 1번 |
+| 예보 미리 부르기(3시간마다, [`warm-forecast.yml`](.github/workflows/warm-forecast.yml)) | `web/scripts/warm_forecast.py` | 새 발표의 앞으로 36시간 37번. 기상청 격자는 한 장을 처음 요청받을 때 사이트 서버에서 느려(16초·절반 누락), 미리 한 번씩 불러 두면 길 계산이 5초 안팎에 전 구간 예보를 받음. 받은 내용은 버림 |
 
 API 키는 GitHub Actions 비밀값(`GENRANK_API_KEY`, `DATA_GO_KR_KEY`, `KMA_APIHUB_KEY`)과 Vercel 서버 환경 변수(`KAKAO_REST_KEY`, `KMA_APIHUB_KEY`)로만 넘기고, 저장소와 화면에는 넣지 않습니다. 브라우저는 미리 만든 JSON과 이 사이트의 `/api/trip`·`/api/place`만 부르므로 API 키를 쓰지 않습니다(공개용으로 도메인이 제한된 카카오맵 JavaScript 키만 예외).
 
