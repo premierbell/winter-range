@@ -35,6 +35,7 @@ export async function GET(req: Request) {
   const url = t
     ? `${base}/future/directions?origin=${o}&destination=${d}&departure_time=${t}&summary=false`
     : `${base}/directions?origin=${o}&destination=${d}&summary=false`;
+  const t0 = Date.now();
   let body: { routes?: { result_code: number; result_msg: string; summary?: { distance: number; duration: number }; sections?: { roads: RoadIn[] }[] }[] };
   try {
     const r = await fetch(url, { headers: { Authorization: `KakaoAK ${KEY}` }, signal: AbortSignal.timeout(10000), cache: "no-store" });
@@ -48,6 +49,7 @@ export async function GET(req: Request) {
     // 예: 출발지와 도착지가 너무 가까움, 길이 없음
     return fail(422, route?.result_msg ? `길을 찾지 못했어요: ${route.result_msg}` : "길을 찾지 못했어요.");
   }
+  const t1 = Date.now();
   const segs: Seg[] = toSegs(route.sections.flatMap((s) => s.roads));
 
   // 구간마다 지나는 시각(정시로 반올림)의 기상청 단기예보 기온. 예보를 못 받아도 길 결과는 그대로 돌려준다(temp = null)
@@ -55,12 +57,14 @@ export async function GET(req: Request) {
   const hourOf = (s: Seg) => Math.round((departMs + (s.at + s.min / 2) * 60e3) / 3600e3) * 3600e3;
   const hours = [...new Set(segs.map(hourOf))].slice(0, 12);
   const fc = await forecastGrids(hours);
+  const t2 = Date.now();
   for (const s of segs) {
     const g = fc.grids.get(hourOf(s));
     s.temp = g ? sample(g, s.lat, s.lng) : null;
   }
   return Response.json(
     { km: (route.summary?.distance ?? 0) / 1000, min: (route.summary?.duration ?? 0) / 60, depart: t ?? null, forecast: fc.tmfc, segs },
-    { headers: { "Cache-Control": "no-store" } },
+    // 걸린 시간(길찾기 / 예보): 브라우저 개발자 도구 Network → Timing에서 보임
+    { headers: { "Cache-Control": "no-store", "Server-Timing": `route;dur=${t1 - t0}, forecast;dur=${t2 - t1};desc="${hours.length}"` } },
   );
 }
