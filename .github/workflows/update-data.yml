@@ -58,11 +58,14 @@ jobs:
           FORCE: ${{ inputs.chargers }}
           MAX_SECONDS: "1080"
         run: |
-          # 12시 예비 실행에서는 건너뜀(하루 한 번이면 충분). 수동 실행은 chargers 체크 시에만
+          # 12시 예비 실행: 새벽에 오늘 날짜로 받은 시군구가 하나라도 있으면 건너뜀(하루 한 번이면 충분),
+          #   하나도 없으면(러너에서 공공데이터포털에 못 닿은 날, 12/27·12/29·1/1 실제로 있었음) 다시 받음.
+          # 수동 실행은 chargers 체크 시에만
+          today=$(TZ=Asia/Seoul date +%F)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$FORCE" != "true" ]; then
             echo "수동 실행: 충전소 건너뜀"
-          elif [ "${{ github.event.schedule }}" = "0 3 * * *" ]; then
-            echo "12시 예비 실행: 충전소 건너뜀"
+          elif [ "${{ github.event.schedule }}" = "0 3 * * *" ] && grep -lq "\"date\":\"$today\"" web/public/chargers/*.json; then
+            echo "12시 예비 실행: 오늘($today) 이미 받음 → 충전소 건너뜀"
           else
             python3 -u web/scripts/build_chargers.py
           fi
