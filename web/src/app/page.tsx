@@ -20,7 +20,7 @@ export default function Home() {
 
         <SharedComparator {...data} />
 
-        <section aria-labelledby="ask-title" className="mt-2 flex flex-col gap-2 border-t-2 border-ink pt-5 pb-2">
+        <section data-home-intro aria-labelledby="ask-title" className="mt-2 flex flex-col gap-2 border-t-2 border-ink pt-5 pb-2">
           <h2 id="ask-title" className="text-[17px] font-bold">아직 차를 못 골랐다면</h2>
           <p className="text-[13px] text-sub">AI에게 물은 질문에서 AI가 말한 차들을 영하 7도 주행거리와 나란히 봐요 · GenRank {shortWeek(data.latestWeek)} 주까지 4주 측정</p>
           <ul className="flex flex-col">
@@ -38,10 +38,12 @@ export default function Home() {
           </ul>
         </section>
 
-        <HomeFindings />
+        <div data-home-intro>
+          <HomeFindings />
+        </div>
 
 
-        <nav aria-label="차종별·지역별로 보기" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <nav aria-label="차종별·지역별·목적지로 보기" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Link href="/car" className="flex items-center justify-between border-t-2 border-ink py-5 hover:bg-line/40">
             <span>
               <span className="block text-[17px] font-bold">차종별 겨울 주행거리</span>
@@ -53,6 +55,13 @@ export default function Home() {
             <span>
               <span className="block text-[17px] font-bold">지역별 추운 날</span>
               <span className="text-[13px] text-sub">{data.regions.length}곳 · 영하 7도 이하인 날 수</span>
+            </span>
+            <span aria-hidden className="text-[20px] text-faint">›</span>
+          </Link>
+          <Link href="/trip" className="flex items-center justify-between border-t-2 border-ink py-5 hover:bg-line/40">
+            <span>
+              <span className="block text-[17px] font-bold">목적지 배터리</span>
+              <span className="text-[13px] text-sub">갈 곳까지 몇 % 쓸까 · 기상청 예보</span>
             </span>
             <span aria-hidden className="text-[20px] text-faint">›</span>
           </Link>

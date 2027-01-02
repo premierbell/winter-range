@@ -8,18 +8,18 @@
 
 | 화면 | 폭 | 가로 넘침 | 잘린 요소 | 가장 작은 글자 | 가장 낮은 누르는 곳 | 40px 미만 누르는 곳 | 페이지 길이 |
 |---|---|---|---|---|---|---|---|
-| 첫 화면 `/` | 320 | 0px | 0 | 11px | 40px | 0 | 4773px |
-| 첫 화면 `/` | 360 | 0px | 0 | 11px | 40px | 0 | 4459px |
-| 첫 화면 `/` | 390 | 0px | 0 | 11px | 40px | 0 | 4243px |
-| 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 4140px |
+| 첫 화면 `/` | 320 | 0px | 0 | 11px | 40px | 0 | 4876px |
+| 첫 화면 `/` | 360 | 0px | 0 | 11px | 40px | 0 | 4562px |
+| 첫 화면 `/` | 390 | 0px | 0 | 11px | 40px | 0 | 4347px |
+| 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 4243px |
 | 첫 화면 `/` | 768 | 0px | 0 | 11px | 40px | 0 | 3439px |
 | 첫 화면 `/` | 1280 | 0px | 0 | 11px | 40px | 0 | 3439px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 11936px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 11036px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 10646px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 10501px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 8524px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 8524px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 9626px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 8868px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 8531px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 8426px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 6645px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 6645px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 320 | 0px | 0 | 11px | 40px | 0 | 2911px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 360 | 0px | 0 | 11px | 40px | 0 | 2634px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 390 | 0px | 0 | 11px | 40px | 0 | 2555px |

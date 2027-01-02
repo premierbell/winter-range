@@ -67,6 +67,12 @@ export default function Comparator({ cars, groups, latestWeek, regions, quotes, 
   };
 
   const chosen = slots.filter(Boolean) as Pick[];
+  // 차를 하나라도 고르면 첫 화면의 소개 섹션([data-home-intro])을 숨김(globals.css). 미리 만든 HTML에는 그대로 있음
+  const started = chosen.length > 0;
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-calc", started);
+    return () => document.documentElement.removeAttribute("data-calc");
+  }, [started]);
   const ready = chosen.length >= 1;
   const step = !ready ? 0 : !region ? 1 : km === null ? 2 : 3;
 
