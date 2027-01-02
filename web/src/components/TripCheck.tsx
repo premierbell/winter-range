@@ -25,7 +25,15 @@ function departures(now = new Date()) {
   if (tonight.ms - kst.getTime() > 30 * 60e3) list.push({ id: "tonight", label: "오늘 저녁 6시", t: tonight.t });
   list.push({ id: "am", label: "내일 아침 7시", t: stamp(1, 7).t });
   list.push({ id: "pm", label: "내일 저녁 6시", t: stamp(1, 18).t });
-  return list;
+  list.push({ id: "pick", label: "시각 직접 고르기", t: null });
+  // 직접 고르기: 다음 정시부터 24시간(예보 파일이 48시간이라 24시간 뒤 출발에 12시간 주행까지 닿음)
+  const today = kst.getUTCDate();
+  const hours = Array.from({ length: 24 }, (_, i) => {
+    const d = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate(), kst.getUTCHours() + 1 + i));
+    const p = (n: number) => String(n).padStart(2, "0");
+    return { t: `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(d.getUTCHours())}00`, label: `${d.getUTCDate() === today ? "오늘" : "내일"} ${d.getUTCHours()}시` };
+  });
+  return { list, hours };
 }
 const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}시간 ${Math.round(min % 60)}분` : `${Math.round(min)}분`);
 const pct = (x: number) => Math.round(x * 100);
@@ -39,9 +47,13 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
   const [found, setFound] = useState<Place[] | null>(null);
   const [searchErr, setSearchErr] = useState<string | null>(null);
   // 출발 시각 목록은 지금 시각에 따라 달라서 브라우저에서 만든다(미리 만든 HTML에는 '지금'만)
-  const [deps, setDeps] = useState(() => [{ id: "now", label: "지금", t: null as string | null }]);
+  const [deps, setDeps] = useState<ReturnType<typeof departures>>(() => ({ list: [{ id: "now", label: "지금", t: null }], hours: [] }));
   useEffect(() => { const t = setTimeout(() => setDeps(departures()), 0); return () => clearTimeout(t); }, []);
-  const [dep, setDep] = useState(deps[0]);
+  const [choice, setChoice] = useState(deps.list[0]);
+  const [pickT, setPickT] = useState<string | null>(null);
+  const picked = deps.hours.find((h) => h.t === pickT) ?? deps.hours[0];
+  const dep = choice.id === "pick" && picked ? { id: "pick", label: picked.label, t: picked.t } : choice;
+  const depT = dep.t; // 효과(길찾기)는 문자열 시각에만 걸어, 렌더마다 새로 생기는 dep 객체로 다시 부르지 않게
   const [trip, setTrip] = useState<{ key: string; data?: Trip; err?: string } | null>(null);
   const [tries, setTries] = useState(0);
   const [slow, setSlow] = useState<string | null>(null);
@@ -57,7 +69,7 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
     if (!key || !origin || !dest) return;
     let alive = true;
     const qs = new URLSearchParams({ o: `${origin.lng},${origin.lat}`, d: `${dest.lng},${dest.lat}` });
-    if (dep.t) qs.set("t", dep.t);
+    if (depT) qs.set("t", depT);
     fetch(`/api/trip?${qs}`)
       .then(async (r) => {
         const j = await r.json().catch(() => ({ error: "길찾기 응답을 읽지 못했어요." }));
@@ -67,7 +79,7 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
       .catch(() => alive && setTrip({ key, err: "인터넷 연결이 끊겨 길을 찾지 못했어요." }));
     const t = setTimeout(() => alive && setSlow(key), 6000);
     return () => { alive = false; clearTimeout(t); };
-  }, [key, origin, dest, dep]);
+  }, [key, origin, dest, depT]);
   const cur = trip?.key === key ? trip : null;
   const loading = !!key && !cur;
 
@@ -167,13 +179,23 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
       )}
 
       <div role="radiogroup" aria-label="출발 시각" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 [scrollbar-width:none]">
-        {deps.map((x) => (
-          <button key={x.id} type="button" role="radio" aria-checked={x.id === dep.id} onClick={() => setDep(x)}
-            className={`h-10 shrink-0 rounded-full px-3.5 text-[13px] ${x.id === dep.id ? "bg-ink text-white" : "bg-bg text-ink hover:bg-line"}`}>
+        {deps.list.map((x) => (
+          <button key={x.id} type="button" role="radio" aria-checked={x.id === choice.id} onClick={() => setChoice(x)}
+            className={`h-10 shrink-0 rounded-full px-3.5 text-[13px] ${x.id === choice.id ? "bg-ink text-white" : "bg-bg text-ink hover:bg-line"}`}>
             {x.label}
           </button>
         ))}
       </div>
+      {choice.id === "pick" && picked && (
+        <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor="trip-hour" className="text-[13px] text-sub">출발</label>
+          <select id="trip-hour" value={picked.t} onChange={(e) => setPickT(e.target.value)}
+            className="h-10 min-w-0 rounded-lg border border-line bg-card px-2 text-[15px]">
+            {deps.hours.map((h) => <option key={h.t} value={h.t}>{h.label}</option>)}
+          </select>
+          <span className="text-[12px] text-faint">지금부터 24시간 안(기상청 단기예보가 닿는 범위)</span>
+        </div>
+      )}
 
       {loading && (
         <div role="status" className="flex flex-wrap items-center gap-2 text-[13px] text-sub">

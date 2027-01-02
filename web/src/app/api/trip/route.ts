@@ -24,6 +24,11 @@ export async function GET(req: Request) {
   const t = sp.get("t");
   if (!o || !d) return fail(400, "출발지와 도착지를 다시 골라 주세요.");
   if (t && !/^\d{12}$/.test(t)) return fail(400, "출발 시각을 다시 골라 주세요.");
+  // 출발 시각은 지금부터 24시간 안(+1시간 여유)만: 예보 파일이 48시간이라 도착까지 예보가 닿게
+  if (t) {
+    const ms = Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(8, 10), +t.slice(10, 12)) - 9 * 3600e3;
+    if (!(ms > Date.now() - 3600e3 && ms < Date.now() + 25 * 3600e3)) return fail(400, "출발 시각은 지금부터 24시간 안으로 골라 주세요.");
+  }
   if (!fromThisSite(req)) return fail(403, "이 사이트에서만 쓸 수 있어요.");
   if (!KEY) return fail(503, "길찾기를 지금 쓸 수 없어요.");
 

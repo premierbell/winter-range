@@ -1,7 +1,7 @@
 """기상청 단기예보 기온 격자 → 시각마다 작은 파일로 줄여 GitHub Release 'forecast'에 올림 (3시간마다 GitHub Actions)
 
 사이트 서버(Vercel)에서 기상청 격자(한 장 340KB)를 받으면 4장에 11초가 걸렸다(GitHub 러너·내 컴퓨터에서는 장당 0.2초).
-그래서 러너가 새 발표의 앞으로 36시간을 받아, 한 장을 글자 하나 = 칸 하나(37,697글자)로 줄여 Release 자산으로 둔다.
+그래서 러너가 새 발표의 앞으로 48시간을 받아, 한 장을 글자 하나 = 칸 하나(37,697글자)로 줄여 Release 자산으로 둔다.
 사이트는 이 파일을 먼저 읽고, 없으면 기상청에 직접 묻는다(web/src/lib/forecast.ts).
 - 형식: 첫 줄 발표 시각(YYYYMMDDHH), 둘째 줄 칸마다 chr(기온 + 80)(−45~46도), 자료 없음(바다) '!'
 - 키: 환경변수 KMA_APIHUB_KEY (출력하지 않음). 기상청 자료를 겨울 주행거리가 재가공
@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 URL = "https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd"
-HOURS = 36
+HOURS = 48  # 출발 24시간 안 + 주행 12시간 + Actions가 건너뛰는 8~9시간(1/2 실제 간격)
 N = 149 * 253
 KST = timezone(timedelta(hours=9))
 

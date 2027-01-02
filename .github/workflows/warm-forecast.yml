@@ -1,6 +1,6 @@
 name: 예보 격자 받기
 
-# 발표(02·05·08·11·14·17·20·23시) 25분 뒤, 앞으로 36시간 기온 격자를 받아 시각마다 작은 파일로 줄이고
+# 발표(02·05·08·11·14·17·20·23시) 25분 뒤, 앞으로 48시간 기온 격자를 받아 시각마다 작은 파일로 줄이고
 # Release 'forecast' 자산으로 덮어씀(저장소 기록·배포에는 영향 없음). 사이트 서버는 이 파일을 먼저 읽음.
 # 사이트 서버에서 기상청을 직접 부르면 4장에 11초 → 이 파일은 장당 37KB
 on:
@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: 앞으로 36시간 격자 받기
+      - name: 앞으로 48시간 격자 받기
         env:
           KMA_APIHUB_KEY: ${{ secrets.KMA_APIHUB_KEY }}
         run: python3 web/scripts/warm_forecast.py "$RUNNER_TEMP/fc"
