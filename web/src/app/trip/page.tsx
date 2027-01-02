@@ -21,15 +21,6 @@ export default function TripPage() {
             차와 <strong className="text-ink">출발지·도착지·출발 시각</strong>만 고르면 돼요. 길을 10km씩 나눠 그 구간을 지날 시각의{" "}
             <strong className="text-ink">기상청 단기예보 기온</strong>을 붙이고, 영하 7도 이하 구간은 영하 7도 인증 주행거리(고속도로·도심 따로)로 셉니다.
           </p>
-          {/* 입력 전에도 어떤 답이 나오는지 보이게: 실제로 계산해 본 한 번 */}
-          <figure className="flex flex-col gap-1 border-y-2 border-ink py-3">
-            <figcaption className="text-[12px] text-sub">예: 12월 31일에 계산해 본 길(예보는 날마다 바뀌어요)</figcaption>
-            <p className="text-[15px] font-bold">서울 종로 → 강릉역 · 1월 1일 아침 7시 출발 · 현대 아이오닉 6</p>
-            <p className="text-[14px] leading-relaxed">
-              223km 중 <strong className="text-cold">222km가 영하 7도 이하 예보</strong>(가장 추운 곳 영동고속도로 −19°) → 편도{" "}
-              <strong className="text-cold">49%</strong>, 왕복 99% → <strong>가서 한 번 충전하고 와야 해요</strong>
-            </p>
-          </figure>
           <p className="text-[13px] text-sub">
             평소 며칠에 한 번 충전할지는 <Link href="/#pick-title" className="underline underline-offset-2">첫 화면 계산기</Link>에서 봐요(차·사는 곳·하루 거리).
           </p>

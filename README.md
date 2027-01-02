@@ -23,7 +23,7 @@ https://winter-range.vercel.app
 | 데이터의 새 쓰임 | 첫 화면 아래 'AI 답변에서 찾은 것': 숫자 426개 중 겨울 숫자 2개(점 426개), AI 원문 + 공식값 대조, 장거리 질문 23대 중 12대는 영하 7도 400km 미만(막대) | [`HomeFindings.tsx`](web/src/components/HomeFindings.tsx), [`build_winter_talk.py`](web/scripts/build_winter_talk.py), [`build_quotes.py`](web/scripts/build_quotes.py) |
 | 사용자와 문제 | 첫 화면 첫 줄과 기본값 답, '내 차·동네로 계산하기'로 바로 아래 계산기 · 결과 맨 위·아래 '조건 기억하기' → 다음에 첫 화면 맨 위에 **기억한 뒤 새로 쌓인 추운 날**(예: "기억한 뒤 12/16~12/26(11일) 출퇴근 시간에 영하 7도 이하였던 날 1일") · 기온은 매일 새벽 갱신 | [`saved.ts`](web/src/lib/saved.ts), [`SavedResult.tsx`](web/src/components/SavedResult.tsx), [`weather.ts`](web/src/lib/weather.ts)의 `coldSince`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), `Results.tsx`의 `RememberCard` |
 | 핵심 기능 | 결과: 차마다 AI가 말한 거리 → 영하 7도 인증 → 며칠에 한 번 → **그래서 할 일** → **AI가 추천한 차라면**(GenRank 질문 6개 중 하나를 고르면 그 질문에 AI가 말한 차 전부를 내 하루 거리로 다시 세어 '주 1회 충전으로 되는 차 N대', 차마다 GenRank 차 페이지 링크와 '비교에 넣기') → 근처 충전소 지도·보조금 · 결과 링크 보내기. 첫 화면에도 같은 계산(장거리 23대 중 17대) | [`AskInResult.tsx`](web/src/components/AskInResult.tsx), [`asks.ts`](web/src/lib/asks.ts)(GenRank 답변 → 질문별 차 목록), [`charge.ts`](web/src/lib/charge.ts)의 `chargeEvery`, `chargePlan`, `bestTrim`(테스트 [`calc.test.ts`](web/tests/calc.test.ts)), [`Results.tsx`](web/src/components/Results.tsx), [`ChargerMap.tsx`](web/src/components/ChargerMap.tsx) |
-| 길 하나 다녀오기(예보) | 따로 열리는 페이지 [`/trip`](https://winter-range.vercel.app/trip)(첫 화면 입구 "목적지까지 배터리 몇 % 쓸까?", 머리말, 차종 페이지에서 그 차를 골라 둔 채로 들어옴. 사는 곳·하루 거리는 묻지 않고 차·출발지·도착지·출발 시각만)과 결과 중간 "이 길 다녀오면 배터리 몇 %?"(사는 곳이 출발지): 출발지·도착지 검색(도로명 주소와 장소 이름을 함께 찾고 종류를 붙임, '고려대 정문' 같은 약칭은 '고려대학교'로 다시 찾음) 또는 출발지 "현재 위치" → 출발 시각(지금/오늘 저녁 6시/내일 아침 7시/내일 저녁 6시/시각 직접 고르기: 오늘·내일 중 1시간 단위) → 거리·시간·고속/도심 km, 영하 7도 이하 예보 구간을 칠한 길 띠, 출발→가장 추운 곳→도착 기온, 차마다 편도·왕복 %와 판단 | [`trip/page.tsx`](web/src/app/trip/page.tsx), [`TripPlanner.tsx`](web/src/components/TripPlanner.tsx), [`TripCheck.tsx`](web/src/components/TripCheck.tsx), [`api/trip/route.ts`](web/src/app/api/trip/route.ts)(카카오모빌리티 길찾기 + 예보), [`trip.ts`](web/src/lib/trip.ts)의 `isHwy`, `toSegs`, `tripUse`, [`forecast.ts`](web/src/lib/forecast.ts), [`kmaGrid.ts`](web/src/lib/kmaGrid.ts)(테스트 [`calc.test.ts`](web/tests/calc.test.ts)) |
+| 길 하나 다녀오기(예보) | 따로 열리는 페이지 [`/trip`](https://winter-range.vercel.app/trip)(첫 화면 입구 "목적지까지 배터리 몇 % 쓸까?", 머리말, 차종 페이지에서 그 차를 골라 둔 채로 들어옴. 사는 곳·하루 거리는 묻지 않고 차·출발지·도착지·출발 시각만)과 결과 중간 "이 길 다녀오면 배터리 몇 %?"(사는 곳이 출발지): 출발지·도착지 검색(도로명 주소와 장소 이름을 함께 찾고 종류를 붙임, '고려대 정문' 같은 약칭은 '고려대학교'로 다시 찾음) 또는 출발지 "현재 위치" → 출발 시각(지금/오늘 저녁 6시/내일 아침 7시/내일 저녁 6시/시각 직접 고르기: 오늘·내일 중 1시간 단위) → 맨 위에 차마다 편도·왕복 %(큰 숫자)와 판단, 계산한 트림의 영하 7도 고속도로·도심 인증값, 트림을 안 골랐으면 가장 짧은 트림의 % → 아래에 거리·시간·고속/도심 km, 영하 7도 이하 예보 구간을 칠한 길 띠, 출발→가장 추운 곳→도착 기온. `/trip`은 입력 전에 12/31 계산 예와 "같은 길을 지금 예보로 계산해 보기" 버튼, 고른 차 "바꾸기" | [`trip/page.tsx`](web/src/app/trip/page.tsx), [`TripPlanner.tsx`](web/src/components/TripPlanner.tsx), [`TripCheck.tsx`](web/src/components/TripCheck.tsx), [`api/trip/route.ts`](web/src/app/api/trip/route.ts)(카카오모빌리티 길찾기 + 예보), [`trip.ts`](web/src/lib/trip.ts)의 `isHwy`, `toSegs`, `tripUse`, [`forecast.ts`](web/src/lib/forecast.ts), [`kmaGrid.ts`](web/src/lib/kmaGrid.ts)(테스트 [`calc.test.ts`](web/tests/calc.test.ts)) |
 | 디자인과 만듦새 | 카드·그림자·그라데이션·이모지 없이 2px 가로줄로 나눔. 색은 남색(#18232e)과 '영하 7도 이하'만 칠하는 겨울 파랑(#1f5f8a) · 큰 답은 Noto Sans KR 900 · 휴대폰 6폭 점검표 [`docs/phone.md`](docs/phone.md) | [`globals.css`](web/src/app/globals.css), [`phone_check.mjs`](web/scripts/phone_check.mjs) |
 | 검색 노출 | 차종 49개 `/car/{차}`, 지역 `/region/{코드}`, 질문 6개 `/ask/{질문}`, 목적지 배터리 `/trip`, 모두 정적 HTML · 페이지마다 제목·설명·공유 그림 | 각 `page.tsx`의 `generateMetadata`, `opengraph-image.tsx`, [`sitemap.ts`](web/src/app/sitemap.ts) |
 | GenRank.com 연결 | AI 인용마다 AI 이름·질문·측정 주·GenRank 질문 페이지 링크, 차마다 GenRank 차 페이지 링크, 첫 화면 질문 6개마다 GenRank 답변 링크 | [`update_genrank.py`](web/scripts/update_genrank.py), [`CarCard.tsx`](web/src/components/CarCard.tsx) |
@@ -35,9 +35,9 @@ https://winter-range.vercel.app
 |---|---|---|
 | <img src="docs/screenshots/phone-home.png" width="220" alt="첫 화면: 기본값 답 7~9일에 한 번과 지난겨울 달력"> | <img src="docs/screenshots/phone-result.png" width="220" alt="결과: 차마다 며칠에 한 번 충전과 그래서 할 일"> | <img src="docs/screenshots/phone-ask.png" width="220" alt="장거리 질문에 AI가 말한 차를 영하 7도 인증으로"> |
 
-| 길 하나 다녀오기(390px, 내일 아침 7시 서울 종로구 → 강릉역) | 목적지 배터리 `/trip`(입력 전 첫 HTML) |
+| 길 하나 다녀오기(390px, `/trip` 예시 버튼 → 내일 아침 7시 종로구청 → 강릉역) | 목적지 배터리 `/trip`(입력 전 첫 HTML) |
 |---|---|
-| <img src="docs/screenshots/phone-trip.png" width="220" alt="223km 중 222km가 영하 7도 이하 예보, 아이오닉 6 편도 49%"> | <img src="docs/screenshots/phone-trip-page.png" width="220" alt="목적지까지 배터리 몇 % 쓸까? 예시 한 번과 차 고르기, 출발지·도착지 검색"> |
+| <img src="docs/screenshots/phone-trip.png" width="220" alt="/trip 예시 버튼: 종로구청 → 강릉역 내일 아침 7시, 218km 중 217km 영하 7도 이하 예보, 아이오닉 6 편도 46% 왕복 92%"> | <img src="docs/screenshots/phone-trip-page.png" width="220" alt="목적지까지 배터리 몇 % 쓸까? 예시 한 번과 차 고르기, 출발지·도착지 검색"> |
 
 헤드리스 Chrome 390px 화면입니다([`phone_check.mjs`](web/scripts/phone_check.mjs)). 실제 갤럭시(삼성 인터넷)에서 찍은 화면은 아래 [휴대폰 화면](#휴대폰-화면)에 있습니다(12/26, 개편 전).
 
@@ -57,7 +57,7 @@ https://winter-range.vercel.app
 | 지역 `/region/51150` | 0px | 0 | 11px | 40px | 0 | 2119px |
 | 질문 `/ask/long-distance` | 0px | 0 | 12px | 40px | 0 | 4746px |
 | 소개 `/about` | 0px | 0 | 12px | 40px | 0 | 3561px |
-| 목적지 배터리 `/trip` | 0px | 0 | 12px | 40px | 0 | 1466px |
+| 목적지 배터리 `/trip` | 0px | 0 | 12px | 40px | 0 | 1638px |
 
 처음 쟀을 때는 40px 미만 누르는 곳이 화면마다 2~47곳(차 이름 칩 19px, 체크박스 20px 등)이었고, 모두 40px 이상으로 키운 뒤 다시 잰 값입니다. 글줄 속 출처 밑줄 링크는 WCAG 2.5.8 inline 예외라 뺐습니다.
 
