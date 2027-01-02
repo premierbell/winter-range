@@ -26,9 +26,10 @@ function departures(now = new Date()) {
   list.push({ id: "am", label: "내일 아침 7시", t: stamp(1, 7).t });
   list.push({ id: "pm", label: "내일 저녁 6시", t: stamp(1, 18).t });
   list.push({ id: "pick", label: "시각 직접 고르기", t: null });
-  // 직접 고르기: 다음 정시부터 24시간(예보 파일이 48시간이라 24시간 뒤 출발에 12시간 주행까지 닿음)
+  // 직접 고르기: 다음 정시부터 내일 23시까지(버튼의 '내일 저녁 6시'와 같은 '오늘·내일' 범위, 서버도 같은 제한)
   const today = kst.getUTCDate();
-  const hours = Array.from({ length: 24 }, (_, i) => {
+  const left = 24 * 2 - kst.getUTCHours() - 1; // 다음 정시 ~ 내일 23시
+  const hours = Array.from({ length: left }, (_, i) => {
     const d = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate(), kst.getUTCHours() + 1 + i));
     const p = (n: number) => String(n).padStart(2, "0");
     return { t: `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(d.getUTCHours())}00`, label: `${d.getUTCDate() === today ? "오늘" : "내일"} ${d.getUTCHours()}시` };
@@ -193,7 +194,7 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
             className="h-10 min-w-0 rounded-lg border border-line bg-card px-2 text-[15px]">
             {deps.hours.map((h) => <option key={h.t} value={h.t}>{h.label}</option>)}
           </select>
-          <span className="text-[12px] text-faint">지금부터 24시간 안(기상청 단기예보가 닿는 범위)</span>
+          <span className="text-[12px] text-faint">오늘·내일 중(기상청 단기예보가 닿는 범위)</span>
         </div>
       )}
 
