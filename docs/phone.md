@@ -14,12 +14,12 @@
 | 첫 화면 `/` | 412 | 0px | 0 | 11px | 40px | 0 | 4140px |
 | 첫 화면 `/` | 768 | 0px | 0 | 11px | 40px | 0 | 3439px |
 | 첫 화면 `/` | 1280 | 0px | 0 | 11px | 40px | 0 | 3439px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 11892px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 10992px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 10602px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 10457px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 8498px |
-| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 8498px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 320 | 0px | 0 | 11px | 40px | 0 | 11936px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 360 | 0px | 0 | 11px | 40px | 0 | 11036px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 390 | 0px | 0 | 11px | 40px | 0 | 10646px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 412 | 0px | 0 | 11px | 40px | 0 | 10501px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 768 | 0px | 0 | 11px | 40px | 0 | 8524px |
+| 결과(예시 링크) `/?cars=hyundai-ioniq6,kia-ray-…` | 1280 | 0px | 0 | 11px | 40px | 0 | 8524px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 320 | 0px | 0 | 11px | 40px | 0 | 2911px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 360 | 0px | 0 | 11px | 40px | 0 | 2634px |
 | 차종 페이지 `/car/hyundai-ioniq6` | 390 | 0px | 0 | 11px | 40px | 0 | 2555px |
@@ -44,9 +44,9 @@
 | 소개·방법 `/about` | 412 | 0px | 0 | 12px | 40px | 0 | 3498px |
 | 소개·방법 `/about` | 768 | 0px | 0 | 12px | 40px | 0 | 2548px |
 | 소개·방법 `/about` | 1280 | 0px | 0 | 12px | 40px | 0 | 2548px |
-| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 320 | 0px | 0 | 12px | 40px | 0 | 1435px |
-| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 360 | 0px | 0 | 12px | 40px | 0 | 1363px |
-| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 390 | 0px | 0 | 12px | 40px | 0 | 1330px |
-| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 412 | 0px | 0 | 12px | 40px | 0 | 1314px |
-| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 768 | 0px | 0 | 12px | 40px | 0 | 1160px |
-| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 1280 | 0px | 0 | 12px | 40px | 0 | 1160px |
+| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 320 | 0px | 0 | 12px | 40px | 0 | 1571px |
+| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 360 | 0px | 0 | 12px | 40px | 0 | 1499px |
+| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 390 | 0px | 0 | 12px | 40px | 0 | 1466px |
+| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 412 | 0px | 0 | 12px | 40px | 0 | 1450px |
+| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 768 | 0px | 0 | 12px | 40px | 0 | 1260px |
+| 목적지 배터리 `/trip?car=hyundai-ioniq6` | 1280 | 0px | 0 | 12px | 40px | 0 | 1260px |

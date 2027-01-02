@@ -6,7 +6,7 @@ import { bestTrim } from "@/lib/charge";
 import { makeup, tripUse, type Seg } from "@/lib/trip";
 
 type Pick = { key: string; trim: string | null };
-type Place = { name: string; addr: string; lat: number; lng: number };
+type Place = { name: string; addr: string; kind?: string; lat: number; lng: number };
 type Spot = { label: string; lat: number; lng: number };
 type Trip = { km: number; min: number; depart: string | null; forecast: string | null; segs: Seg[] };
 const COLD = -7;
@@ -45,6 +45,7 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
   const [trip, setTrip] = useState<{ key: string; data?: Trip; err?: string } | null>(null);
   const [tries, setTries] = useState(0);
   const [slow, setSlow] = useState<string | null>(null);
+  const [geo, setGeo] = useState<"idle" | "busy" | "denied" | "fail">("idle");
 
   // 지역을 바꾸면 출발지도 그 지역으로
   const fk = from ? `${from.lat},${from.lng}` : "";
@@ -92,6 +93,23 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
     setFound(null);
   }
 
+  // 현재 위치를 출발지로: 좌표는 화면 상태에만 두고 길찾기 요청에만 씀(주소·저장소에 안 남김)
+  function locate() {
+    if (!navigator.geolocation) return setGeo("fail");
+    setGeo("busy");
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setGeo("idle");
+        setOrigin({ label: "현재 위치", lat: p.coords.latitude, lng: p.coords.longitude });
+        setEditing(dest ? null : "d");
+        setQ("");
+        setFound(null);
+      },
+      (e) => setGeo(e.code === e.PERMISSION_DENIED ? "denied" : "fail"),
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 },
+    );
+  }
+
   const data = cur?.data;
   const mk = data ? makeup(data.segs) : null;
 
@@ -115,11 +133,22 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
 
       {editing && (
         <form onSubmit={search} className="flex flex-col gap-2">
-          <label className="text-[13px] text-sub" htmlFor="trip-q">{editing === "o" ? "어디서 출발해요?" : "어디까지 가요?"} (역, 동네, 장소 이름)</label>
+          <label className="text-[13px] text-sub" htmlFor="trip-q">{editing === "o" ? "어디서 출발해요?" : "어디까지 가요?"} (장소 이름이나 도로명 주소)</label>
           <div className="flex gap-2">
-            <input id="trip-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={editing === "o" ? "예: 주문진읍" : "예: 강릉역, 서울역"} className="h-11 min-w-0 flex-1 rounded-md border border-line bg-card px-3 text-[16px]" />
+            <input id="trip-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={editing === "o" ? "예: 고려대학교 정문, 안암로 145" : "예: 강릉역, 경포해변"} className="h-11 min-w-0 flex-1 rounded-md border border-line bg-card px-3 text-[16px]" />
             <button type="submit" className="h-11 shrink-0 rounded-md bg-ink px-4 text-[15px] font-semibold text-white">찾기</button>
           </div>
+          {editing === "o" && (
+            <div className="flex flex-col gap-1">
+              <button type="button" onClick={locate} disabled={geo === "busy"} className="flex h-11 items-center justify-center gap-1.5 rounded-md border border-line bg-card text-[15px] font-medium hover:bg-bg disabled:opacity-60">
+                <span aria-hidden>◎</span>{geo === "busy" ? "위치 찾는 중…" : "현재 위치에서 출발"}
+              </button>
+              {geo === "denied" && <p role="alert" className="text-[13px] text-sub">위치 권한이 꺼져 있어요. 브라우저 설정에서 켜거나, 장소 이름으로 찾아 주세요.</p>}
+              {geo === "fail" && <p role="alert" className="text-[13px] text-sub">현재 위치를 찾지 못했어요. 장소 이름으로 찾아 주세요.</p>}
+              <p className="text-[12px] text-faint">현재 위치는 길을 찾는 데만 쓰고(카카오모빌리티 길찾기로 보냄) 저장하거나 주소에 남기지 않아요.</p>
+            </div>
+          )}
+          <p className="text-[12px] text-faint">딱 그 자리가 안 나오면 &lsquo;고려대 정문&rsquo; 대신 &lsquo;고려대학교 정문&rsquo;처럼 전체 이름이나 도로명 주소로 찾아 보세요.</p>
           {searchErr && <p role="alert" className="text-[13px] text-sub">{searchErr}</p>}
           {found && found.length === 0 && <p role="status" className="text-[13px] text-sub">&lsquo;{q}&rsquo;로 찾은 곳이 없어요. 역이나 동네 이름으로 다시 찾아 주세요.</p>}
           {found && found.length > 0 && (
@@ -127,7 +156,7 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
               {found.map((p, i) => (
                 <li key={i} className="border-t border-line first:border-0">
                   <button type="button" onClick={() => choose(p)} className="flex min-h-12 w-full flex-col justify-center py-1.5 text-left hover:bg-bg">
-                    <span className="text-[15px] font-medium">{p.name}</span>
+                    <span className="text-[15px] font-medium">{p.name}{p.kind && <span className="ml-1.5 text-[12px] font-normal text-sub">{p.kind}</span>}</span>
                     <span className="text-[12px] text-sub">{p.addr}</span>
                   </button>
                 </li>
@@ -185,7 +214,11 @@ export default function TripCheck({ cars, picks, from, standalone }: { cars: Car
                 {coldKm >= 1
                   ? <><strong className="text-cold">{partial ? "예보를 받은 " : ""}{Math.round(partial ? knownKm : data.km)}km 중 {Math.round(coldKm)}km</strong>가 영하 7도 이하 예보예요{coldRoads.length > 0 && <span className="text-sub">({coldRoads.slice(0, 2).join(", ")}{coldRoads.length > 2 ? " 등" : ""})</span>}.</>
                   : <>{partial ? `예보를 받은 ${Math.round(knownKm)}km에는` : "지나는 길에"} 영하 7도 이하 예보 구간이 없어요.</>}{" "}
-                <span className="text-sub">출발 {deg(first.temp!)} → 가장 추운 곳 {deg(coldest.temp!)}({coldest.name || "도로"}, 출발 {hm(coldest.at)} 뒤) → 도착 {deg(last.temp!)}</span>
+                <span className="text-sub">
+                  {deg(first.temp!) === deg(coldest.temp!) && deg(last.temp!) === deg(coldest.temp!)
+                    ? `지나는 길 내내 ${deg(coldest.temp!)} 예보`
+                    : `출발 ${deg(first.temp!)} → 가장 추운 곳 ${deg(coldest.temp!)}(${coldest.name || "도로"}, 출발 ${hm(coldest.at)} 뒤) → 도착 ${deg(last.temp!)}`}
+                </span>
               </p>
             ) : (
               <p className="text-[13px] text-sub">예보 기온을 받지 못해 모든 구간을 영하 7도로 보고 계산했어요.</p>
