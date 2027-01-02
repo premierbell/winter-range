@@ -1,4 +1,4 @@
-// 휴대폰 폭 점검: 화면 6개 × 폭 6가지를 Chrome(헤드리스)으로 열어 잰다. 의존성 없음(Node 22+ 내장 WebSocket, Chrome DevTools Protocol).
+// 휴대폰 폭 점검: 화면 7개 × 폭 6가지를 Chrome(헤드리스)으로 열어 잰다. 의존성 없음(Node 22+ 내장 WebSocket, Chrome DevTools Protocol).
 // 쓰는 법: npm run build && npx next start -p 3200 &  →  node scripts/phone_check.mjs [http://localhost:3200]
 // 결과: docs/phone.md(표), docs/screenshots/phone-*.png(390px 화면)
 import { spawn } from "node:child_process";
@@ -18,6 +18,7 @@ const PAGES = [
   ["지역 페이지", "/region/51150", "region"],
   ["질문 페이지", "/ask/long-distance", "ask"],
   ["소개·방법", "/about", "about"],
+  ["목적지 배터리", "/trip?car=hyundai-ioniq6", "trip-page"],
 ];
 
 const port = 9333;

@@ -7,7 +7,10 @@ export function SiteHeader() {
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-[760px] items-center justify-between px-5 py-3.5">
         <Link href="/" className="flex min-h-11 items-center text-[17px] font-bold">겨울 주행거리</Link>
-        <Link href="/about" className="flex min-h-11 items-center px-1 text-sm text-sub">소개·방법</Link>
+        <nav className="flex items-center gap-3">
+          <Link href="/trip" className="flex min-h-11 items-center px-1 text-sm text-sub">목적지 배터리</Link>
+          <Link href="/about" className="flex min-h-11 items-center px-1 text-sm text-sub">소개·방법</Link>
+        </nav>
       </div>
     </header>
   );

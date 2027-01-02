@@ -30,26 +30,30 @@ function departures(now = new Date()) {
 const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}시간 ${Math.round(min % 60)}분` : `${Math.round(min)}분`);
 const pct = (x: number) => Math.round(x * 100);
 
-export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: Pick[]; from: Spot }) {
-  const [origin, setOrigin] = useState<Spot>(from);
+/** standalone = /trip 페이지(출발지를 비워 두고 시작, 페이지 h1 아래 h2). 결과 화면에서는 사는 곳이 출발지 */
+export default function TripCheck({ cars, picks, from, standalone }: { cars: Car[]; picks: Pick[]; from?: Spot; standalone?: boolean }) {
+  const [origin, setOrigin] = useState<Spot | null>(from ?? null);
   const [dest, setDest] = useState<Spot | null>(null);
-  const [editing, setEditing] = useState<"o" | "d" | null>("d");
+  const [editing, setEditing] = useState<"o" | "d" | null>(from ? "d" : "o");
   const [q, setQ] = useState("");
   const [found, setFound] = useState<Place[] | null>(null);
   const [searchErr, setSearchErr] = useState<string | null>(null);
-  const [deps] = useState(() => departures());
+  // 출발 시각 목록은 지금 시각에 따라 달라서 브라우저에서 만든다(미리 만든 HTML에는 '지금'만)
+  const [deps, setDeps] = useState(() => [{ id: "now", label: "지금", t: null as string | null }]);
+  useEffect(() => { const t = setTimeout(() => setDeps(departures()), 0); return () => clearTimeout(t); }, []);
   const [dep, setDep] = useState(deps[0]);
   const [trip, setTrip] = useState<{ key: string; data?: Trip; err?: string } | null>(null);
   const [tries, setTries] = useState(0);
   const [slow, setSlow] = useState<string | null>(null);
 
   // 지역을 바꾸면 출발지도 그 지역으로
-  const [fromKey, setFromKey] = useState(`${from.lat},${from.lng}`);
-  if (fromKey !== `${from.lat},${from.lng}`) { setFromKey(`${from.lat},${from.lng}`); setOrigin(from); }
+  const fk = from ? `${from.lat},${from.lng}` : "";
+  const [fromKey, setFromKey] = useState(fk);
+  if (fromKey !== fk) { setFromKey(fk); if (from) setOrigin(from); }
 
-  const key = dest ? `${origin.lng},${origin.lat}|${dest.lng},${dest.lat}|${dep.t ?? "now"}|${tries}` : null;
+  const key = origin && dest ? `${origin.lng},${origin.lat}|${dest.lng},${dest.lat}|${dep.t ?? "now"}|${tries}` : null;
   useEffect(() => {
-    if (!key || !dest) return;
+    if (!key || !origin || !dest) return;
     let alive = true;
     const qs = new URLSearchParams({ o: `${origin.lng},${origin.lat}`, d: `${dest.lng},${dest.lat}` });
     if (dep.t) qs.set("t", dep.t);
@@ -82,8 +86,8 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
   }
   function choose(p: Place) {
     const s = { label: p.name, lat: p.lat, lng: p.lng };
-    if (editing === "o") setOrigin(s); else setDest(s);
-    setEditing(null);
+    // 출발지를 고르면 비어 있는 도착지로, 도착지를 고르면 비어 있는 출발지로 바로 넘어감
+    if (editing === "o") { setOrigin(s); setEditing(dest ? null : "d"); } else { setDest(s); setEditing(origin ? null : "o"); }
     setQ("");
     setFound(null);
   }
@@ -94,14 +98,16 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
   return (
     <section aria-labelledby="trip-title" className="flex flex-col gap-3 border-t-2 border-ink pt-5 pb-2">
       <div className="flex flex-col gap-1">
-        <h3 id="trip-title" className="text-[17px] font-bold">이 길 다녀오면 배터리 몇 %? 출발 시각 예보 기온으로</h3>
-        <p className="text-[13px] text-sub">갈 곳과 출발 시각을 고르면, 길을 10km씩 나눠 지날 때의 기상청 예보 기온과 고속도로·도심 거리로 배터리 사용량을 계산해요.</p>
+        {standalone
+          ? <h2 id="trip-title" className="text-[20px] font-bold">어디서 어디까지 가요?</h2>
+          : <h3 id="trip-title" className="text-[17px] font-bold">이 길 다녀오면 배터리 몇 %? 출발 시각 예보 기온으로</h3>}
+        {!standalone && <p className="text-[13px] text-sub">갈 곳과 출발 시각을 고르면, 길을 10km씩 나눠 지날 때의 기상청 예보 기온과 고속도로·도심 거리로 배터리 사용량을 계산해요.</p>}
       </div>
 
       <dl className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-y-2 border-ink text-[15px]">
         <dt className="py-2 text-[12px] text-sub">출발</dt>
-        <dd className="truncate py-2 font-bold">{origin.label}</dd>
-        <dd><button type="button" onClick={() => { setEditing(editing === "o" ? null : "o"); setFound(null); }} className="h-10 px-2 text-[13px] text-brand underline underline-offset-2">바꾸기</button></dd>
+        <dd className="truncate py-2 font-bold">{origin?.label ?? <span className="font-normal text-faint">아래에서 찾아 주세요</span>}</dd>
+        <dd>{origin && <button type="button" onClick={() => { setEditing(editing === "o" ? null : "o"); setFound(null); }} className="h-10 px-2 text-[13px] text-brand underline underline-offset-2">바꾸기</button>}</dd>
         <dt className="border-t border-dashed border-faint/60 py-2 text-[12px] text-sub">도착</dt>
         <dd className="truncate border-t border-dashed border-faint/60 py-2 font-bold">{dest?.label ?? <span className="font-normal text-faint">아래에서 찾아 주세요</span>}</dd>
         <dd className="border-t border-dashed border-faint/60">{dest && <button type="button" onClick={() => { setEditing(editing === "d" ? null : "d"); setFound(null); }} className="h-10 px-2 text-[13px] text-brand underline underline-offset-2">바꾸기</button>}</dd>
@@ -202,12 +208,13 @@ export default function TripCheck({ cars, picks, from }: { cars: Car[]; picks: P
                 ))}
               </div>
             </div>
-            <p className="flex justify-between gap-3 text-[11px] text-faint"><span className="truncate">{origin.label}</span><span className="truncate text-right">{dest?.label}</span></p>
+            <p className="flex justify-between gap-3 text-[11px] text-faint"><span className="truncate">{origin?.label}</span><span className="truncate text-right">{dest?.label}</span></p>
             <p className="text-[11px] text-faint">
               {fc && <>위 줄 <span className="text-cold">■</span> 영하 7도 이하 <span className="text-[#c9d6e0]">■</span> 영하 · </>}아래 줄 <span className="text-ink">■</span> 고속 <span className="text-[#a9b4bf]">■</span> 도심
             </p>
           </div>
 
+          {picks.length === 0 && <p className="text-[14px] text-sub">위에서 차를 고르면 차마다 배터리를 몇 % 쓰는지 나와요.</p>}
           <ul className="flex flex-col">
             {picks.map((p) => {
               const car = cars.find((c) => c.key === p.key);

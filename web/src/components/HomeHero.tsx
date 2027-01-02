@@ -116,6 +116,24 @@ export default function HomeHero() {
         </p>
       </div>
 
+      {/* 두 가지 질문으로 들어가는 입구: 평소 충전 주기(계산기) / 갈 곳까지 배터리(따로 열리는 /trip) */}
+      <nav aria-label="무엇이 궁금해요?" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <a href="#pick-title" className="flex min-h-[76px] items-center justify-between gap-3 rounded-md bg-ink px-4 py-3 text-white hover:bg-ink/90">
+          <span>
+            <span className="block text-[16px] font-bold">평소 며칠에 한 번 충전할까?</span>
+            <span className="text-[13px] text-white/75">내 차·사는 동네·하루 거리로</span>
+          </span>
+          <span aria-hidden className="text-[20px]">↓</span>
+        </a>
+        <Link href={`/trip?car=${EX.car}`} className="flex min-h-[76px] items-center justify-between gap-3 rounded-md border-2 border-ink px-4 py-3 hover:bg-line/40">
+          <span>
+            <span className="block text-[16px] font-bold">목적지까지 배터리 몇 % 쓸까?</span>
+            <span className="text-[13px] text-sub">출발지·도착지·출발 시각 예보 기온으로</span>
+          </span>
+          <span aria-hidden className="text-[20px]">›</span>
+        </Link>
+      </nav>
+
       {ask && askCars.length > 0 && (
         <div className="flex flex-col gap-1 border-t border-line pt-4">
           <h2 className="text-[17px] font-bold">AI가 추천한 차들로 다시 세면</h2>
@@ -143,9 +161,6 @@ export default function HomeHero() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <a href="#pick-title" className="inline-flex h-12 items-center bg-ink px-5 text-[15px] font-semibold text-white">
-          내 차·동네로 계산하기 ↓
-        </a>
         {/* 전체 새로 불러오기: 사이트 안 이동이면 상태째 남은 계산기가 주소를 다시 읽지 않는다 */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href={href} className="inline-flex h-12 items-center border-2 border-ink px-4 text-[15px] font-semibold">

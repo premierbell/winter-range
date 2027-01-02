@@ -54,6 +54,9 @@ export default async function CarPage({ params }: PageProps<"/car/[key]">) {
           <p className="text-[15px] leading-relaxed text-white/80">
             표시 주행거리는 <strong className="text-white">{labels}</strong>이지만 영하 7도에서는 이만큼이에요. 겨울에는 상온 인증값의 <strong className="text-white">{keep}</strong>가 남는 셈이에요.
           </p>
+          <Link href={`/trip?car=${key}`} className="mt-1 inline-flex min-h-11 items-center self-start rounded-md bg-white/10 px-3 text-[14px] font-medium text-white hover:bg-white/20">
+            이 차로 목적지까지 배터리 몇 %? ›
+          </Link>
         </section>
 
         <h2 className="mt-2 px-1 text-[18px] font-bold">우리 동네 겨울엔 며칠에 한 번 충전할까?</h2>
