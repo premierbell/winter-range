@@ -30,9 +30,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view forecast >/dev/null 2>&1 || gh release create forecast --prerelease --title "기상청 단기예보 기온(재가공, 자동 갱신)" --notes "길 계산(/api/trip)이 읽는 기상청 단기예보 기온 격자. 3시간마다 GitHub Actions가 덮어씀. 출처: 기상청 API허브 단기예보 격자, 겨울 주행거리가 재가공."
-          ls "$RUNNER_TEMP/fc" | head -1 >/dev/null
-          gh release upload forecast "$RUNNER_TEMP"/fc/*.txt --clobber
-          keep=$(ls "$RUNNER_TEMP/fc")
-          for a in $(gh release view forecast --json assets --jq '.assets[].name'); do
-            echo "$keep" | grep -qx "$a" || gh release delete-asset forecast "$a" -y
+          # 한 장씩 올리고, GitHub API가 실패하면(1/2 HTTP 500 실제) 그 장만 3번까지 다시
+          failed=0
+          for f in "$RUNNER_TEMP"/fc/*.txt; do
+            [ -e "$f" ] || { echo "받은 파일 없음 → 올리지 않음(지난 파일 유지)"; failed=1; break; }
+            for i in 1 2 3; do
+              gh release upload forecast "$f" --clobber && break
+              echo "다시 올림: $(basename "$f") ($i)"; sleep 5
+              [ "$i" = 3 ] && failed=1
+            done
           done
+          # 지나간 시각(1시간 전보다 앞)만 지움. 이번에 못 받은 앞날 시각은 지난 발표 파일이라도 남김
+          # (사이트는 파일 첫 줄 발표 시각을 보고, 더 새 발표가 필요하면 기상청에 직접 물음)
+          old=$(TZ=Asia/Seoul date -d '1 hour ago' +%Y%m%d%H)
+          for a in $(gh release view forecast --json assets --jq '.assets[].name'); do
+            h=${a#t}; h=${h%.txt}
+            if [ "$h" -lt "$old" ]; then gh release delete-asset forecast "$a" -y; fi
+          done
+          exit $failed
